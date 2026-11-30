@@ -1,0 +1,1909 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0"><link rel="preconnect" href="https://uqldklfumjopjzizdijb.supabase.co" crossorigin>
+<title>ShopNoz | Admin Dashboard</title>
+<link rel="stylesheet" href="css/admin.css?v=15">
+<script>
+/* ------------------------------------------------------------
+   BUILD GUARD — নতুন কোড এলে একবার নিজেই রিফ্রেশ হয়
+   ------------------------------------------------------------
+   Service Worker / ব্রাউজার ক্যাশে পুরনো admin.html ধরে রাখলে
+   নতুন ফিচার দেখা যেত না (আপলোড বাটন নেই, ইত্যাদি)।
+   BUILD বদলালেই ?b=<build> দিয়ে নতুন URL-এ একবার রিলোড হয়।
+   ------------------------------------------------------------ */
+(function () {
+  var BUILD = "b139";
+  try {
+    var seen = localStorage.getItem("shopnoz_admin_build");
+    if (seen !== BUILD) {
+      localStorage.setItem("shopnoz_admin_build", BUILD);
+      if (!/[?&]b=/.test(location.search)) {
+        location.replace(location.pathname + "?b=" + BUILD);
+      }
+    }
+  } catch (e) { /* private mode — চুপ */ }
+})();
+</script>
+<script>
+/* থিম আগেই বসাই — নাহলে পেজ লোডে এক ঝলক ভুল রঙ দেখাবে */
+(function(){
+  try{
+    var t = localStorage.getItem("shopnoz_admin_theme");
+    document.documentElement.setAttribute("data-theme", t === "light" ? "light" : "dark");
+  }catch(e){ document.documentElement.setAttribute("data-theme","dark"); }
+})();
+</script>
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/img/favicon-48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="assets/img/favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/img/favicon-192.png">
+<link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon-180.png">
+</head>
+<body>
+
+<div class="bg-orbs"><span class="orb o1"></span><span class="orb o2"></span><span class="orb o3"></span></div>
+
+<!-- ============ LOGIN ============ -->
+<button class="theme-btn floating" type="button" id="loginThemeBtn" aria-label="Toggle light / dark theme" title="Light / Dark">
+  <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 109 9 7 7 0 01-9-9z"/></svg>
+  <span class="tb-label">Theme</span>
+</button>
+
+<section id="loginBox" class="login-shell">
+  <div class="login-card">
+    <div class="brand">
+      <img class="brand-mark brand-logo" src="assets/img/shopnoz-logo.png" alt="ShopNoz logo" decoding="async" loading="lazy">
+      <span class="brand-text">Shop<span>Noz</span></span>
+      <span class="brand-tag">Admin</span>
+    </div>
+    <h1>Welcome back</h1>
+    <p class="sub">Sign in to manage orders, products and store revenue.</p>
+
+    <div id="secLoginCreds">
+      <label class="field">
+        <span>Email</span>
+        <input id="email" type="email" placeholder="admin@shopnoz.com" autocomplete="username">
+      </label>
+      <label class="field">
+        <span>Password</span>
+        <input id="password" type="password" placeholder="••••••••" autocomplete="current-password">
+      </label>
+    </div>
+
+    <p id="loginMsg" class="msg"></p>
+
+    <button id="loginBtn" class="btn gold block">Login</button>
+
+    <div id="secMfaStep" class="sec-mfa-step" hidden>
+      <label class="field">
+        <span>৬ সংখ্যার কোড</span>
+        <input id="secMfaCode" class="sec-code" type="text" inputmode="numeric" pattern="[0-9]*"
+               maxlength="6" autocomplete="one-time-code" placeholder="123456" spellcheck="false">
+      </label>
+      <button id="secMfaBtn" class="btn gold block" type="button">কোড দিন</button>
+      <p class="hint">Google Authenticator / Authy অ্যাপে কোড দেখুন</p>
+    </div>
+    <p class="hint">Authorized admin access only · contact the store owner for credentials</p>
+  </div>
+</section>
+
+<!-- ============ APP ============ -->
+<div id="app" class="app" hidden>
+  <aside class="sidebar">
+    <div class="side-head">
+      <a class="brand small" href="index.html" title="Storefront এ ফিরে যান">
+        <img class="brand-mark brand-logo" src="assets/img/shopnoz-logo.png" alt="ShopNoz logo" decoding="async" loading="lazy">
+        <span class="brand-text">Shop<span>Noz</span></span>
+      </a>
+      <button id="sideToggle" class="side-toggle" type="button" title="মেনু ছোট করো" aria-label="মেনু ছোট/বড় করো" aria-expanded="true">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14.7 6.3 9 12l5.7 5.7-1.4 1.4L6.2 12l7.1-7.1 1.4 1.4z"/></svg>
+      </button>
+    </div>
+
+    <nav>
+      <button class="nav-item active" data-tab="dashboard">
+        <svg viewBox="0 0 24 24"><path d="M4 13h6V4H4v9zm0 7h6v-5H4v5zm9 0h7V11h-7v9zm0-16v5h7V4h-7z"/></svg>
+        Dashboard
+      </button>
+      <button class="nav-item" data-tab="orders">
+        <svg viewBox="0 0 24 24"><path d="M7 4h10l2 4v12H5V8l2-4zm1.6 2l-1 2h8.8l-1-2H8.6zM8 12h8v2H8v-2z"/></svg>
+        Orders <span id="navOrderCount" class="pill">0</span>
+      </button>
+      
+      <button class="nav-item" data-tab="carts">
+        <svg viewBox="0 0 24 24"><path d="M7 4h2l1.2 4H20l-2 7H9.5L8 9H5V7h1.2L7 4zm2.6 6l1 4h6.8l1.1-4H9.6zM9 19a1.5 1.5 0 103 0 1.5 1.5 0 00-3 0zm6.5 0a1.5 1.5 0 103 0 1.5 1.5 0 00-3 0z"/></svg>
+        Carts <span id="navCartCount" class="pill" hidden>0</span>
+      </button>
+      <button class="nav-item" data-tab="payments">
+        <svg viewBox="0 0 24 24"><path d="M3 6h18v4H3V6zm0 6h18v6H3v-6zm3 3h5v2H6v-2z"/></svg>
+        Payments <span id="navPaymentCount" class="pill" hidden>0</span>
+      </button>
+      <button class="nav-item" data-tab="products">
+        <svg viewBox="0 0 24 24"><path d="M12 3l8 4.5v9L12 21l-8-4.5v-9L12 3zm0 2.3L6.3 8.5 12 11.7l5.7-3.2L12 5.3zM6 10v5.6l5 2.8v-5.6L6 10zm7 8.4l5-2.8V10l-5 2.8v5.6z"/></svg>
+        Products
+      </button>
+      <button class="nav-item" data-tab="stock">
+        <svg viewBox="0 0 24 24"><path d="M12 2 3 7v10l9 5 9-5V7l-9-5zm0 2.3 6.2 3.4L12 11.1 5.8 7.7 12 4.3zM5 9.4l6 3.3v6.9l-6-3.3V9.4zm8 10.2v-6.9l6-3.3v6.9l-6 3.3z"/></svg>
+        Stock
+        <span class="nav-badge" id="navStockCount" hidden>0</span>
+      </button>
+      <button class="nav-item" data-tab="categories">
+        <svg viewBox="0 0 24 24"><path d="M11 3l9 9-8 8-9-9V3h8zm-4 3a1.6 1.6 0 100 3.2A1.6 1.6 0 007 6z"/></svg>
+        Categories
+      </button>
+      <button class="nav-item" data-tab="banners">
+        <svg viewBox="0 0 24 24"><path d="M4 5h16v10H4V5zm2 2v6h12V7H6zm-2 10h16v2H4v-2z"/></svg>
+        Banners
+      </button>
+      <button class="nav-item" data-tab="seo">
+        <svg viewBox="0 0 24 24"><path d="M11 4a7 7 0 105 11.9l4 4 1.4-1.4-4-4A7 7 0 0011 4zm0 2a5 5 0 110 10 5 5 0 010-10z"/></svg>
+        SEO
+      </button>
+      <button class="nav-item" data-tab="pages">
+        <svg viewBox="0 0 24 24"><path d="M6 3h9l4 4v14H6V3zm2 2v14h8V8h-3V5H8zm2 6h4v2h-4v-2zm0 4h4v2h-4v-2z"/></svg>
+        Pages
+      </button>
+      <button class="nav-item" data-tab="coupons">
+        <svg viewBox="0 0 24 24"><path d="M4 8a2 2 0 012-2h12a2 2 0 012 2v2a2 2 0 000 4v2a2 2 0 01-2 2H6a2 2 0 01-2-2v-2a2 2 0 000-4V8zm5 1h2v2H9V9zm0 3h2v2H9v-2zm4-3h2v2h-2V9zm0 3h2v2h-2v-2z"/></svg>
+        Coupons
+      </button>
+      <button class="nav-item" data-tab="customers">
+        <svg viewBox="0 0 24 24"><path d="M9 12a3.5 3.5 0 100-7 3.5 3.5 0 000 7zm7 1a3 3 0 100-6 3 3 0 000 6zM3 20c0-3.3 2.7-5.5 6-5.5s6 2.2 6 5.5H3zm13 0c0-1.8-.6-3.3-1.6-4.4.7-.2 1.4-.3 2.1-.3 3 0 5.5 2 5.5 4.7H16z"/></svg>
+        Customers
+      </button>
+
+      <button class="nav-item" data-tab="reviews">
+        <svg viewBox="0 0 24 24"><path d="M12 3.5l2.6 5.4 5.9.8-4.3 4.2 1.1 5.9-5.3-2.9-5.3 2.9 1.1-5.9L3.5 9.7l5.9-.8L12 3.5z"/></svg>
+        Reviews
+      </button>
+      <button class="nav-item" data-tab="analytics">
+        <svg viewBox="0 0 24 24"><path d="M4 19h16v2H4v-2zM6 10h3v7H6v-7zm4.5-5h3v12h-3V5zM15 8h3v9h-3V8z"/></svg>
+        Analytics
+      </button>
+      <button class="nav-item" data-tab="errors">
+        <svg viewBox="0 0 24 24"><path d="M12 3l9 16H3L12 3zm0 3.3L6.4 17h11.2L12 6.3zM11 10h2v4h-2v-4zm0 5h2v2h-2v-2z"/></svg>
+        Client errors
+      </button>
+      <button class="nav-item" data-tab="settings">
+        <svg viewBox="0 0 24 24"><path d="M12 8a4 4 0 100 8 4 4 0 000-8zm9 4c0-.4 0-.8-.1-1.2l2-1.6-2-3.4-2.4 1a8 8 0 00-2-1.2L16 3H8l-.4 2.6a8 8 0 00-2 1.2l-2.4-1-2 3.4 2 1.6a8.6 8.6 0 000 2.4l-2 1.6 2 3.4 2.4-1a8 8 0 002 1.2L8 21h8l.4-2.6a8 8 0 002-1.2l2.4 1 2-3.4-2-1.6c.1-.4.1-.8.1-1.2z"/></svg>
+        Settings
+      </button>
+    </nav>
+
+    <div class="side-foot">
+      <div id="whoami" class="whoami">
+        <span class="avatar">A</span>
+        <span class="who-text"><b id="adminEmail">admin</b><small id="dataMode">Live data</small><span id="roleChip" class="role-chip" hidden></span></span>
+      </div>
+      <button id="logoutBtn" class="btn ghost tiny">Log out</button>
+    </div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div>
+        <h2 id="pageTitle">Dashboard</h2>
+        <p id="pageSub" class="sub">Store overview and performance</p>
+      </div>
+      <div class="top-actions">
+        <div class="search">
+          <svg viewBox="0 0 24 24"><path d="M10 4a6 6 0 104.2 10.3l4.3 4.3 1.4-1.4-4.3-4.3A6 6 0 0010 4zm0 2a4 4 0 110 8 4 4 0 010-8z"/></svg>
+          <input id="globalSearch" placeholder="Search orders, customers, products…">
+        </div>
+        <button id="themeBtn" class="theme-btn" type="button" aria-label="Toggle light / dark theme" title="Light / Dark">
+          <svg viewBox="0 0 24 24"><path d="M12 3a9 9 0 109 9 7 7 0 01-9-9z"/></svg>
+          <span class="tb-label">Theme</span>
+        </button>
+        <button id="newOrderBtn" class="btn gold" type="button">＋ New order</button>
+        <button id="exportBtn" class="btn ghost">Export CSV</button>
+      </div>
+    </header>
+
+    <div id="errorBanner" class="banner err" hidden>
+      ডেটা লোড করা যায়নি।
+      <button id="retryBtn" class="btn ghost tiny" type="button" style="margin-left:10px">Retry</button>
+    </div>
+
+    <!-- ---------- DASHBOARD ---------- -->
+    <section id="tab-dashboard" class="tab-panel">
+      <div class="kpis">
+        <article class="kpi">
+          <p class="kpi-label">Total Orders</p>
+          <h3 id="kpiOrders">0</h3>
+          <p class="kpi-foot"><span class="chip up" id="kpiOrdersSub">all time</span></p>
+        </article>
+        <article class="kpi">
+          <p class="kpi-label">Revenue</p>
+          <h3 id="kpiRevenue">৳0</h3>
+          <p class="kpi-foot"><span class="chip" id="kpiAvg">avg ৳0 / order</span></p>
+        </article>
+        <article class="kpi">
+          <p class="kpi-label">Pending</p>
+          <h3 id="kpiPending">0</h3>
+          <p class="kpi-foot"><span class="chip warn">needs action</span></p>
+        </article>
+        <article class="kpi">
+          <p class="kpi-label">Products</p>
+          <h3 id="kpiProducts">0</h3>
+          <p class="kpi-foot"><span class="chip up" id="kpiActive">0 active</span></p>
+        </article>
+        <article class="kpi">
+          <p class="kpi-label">Total Customers</p>
+          <h3 id="kpiCustomers">0</h3>
+          <p class="kpi-foot"><span class="chip" id="kpiCustomersSub">registered profiles</span></p>
+        </article>
+        <article class="kpi">
+          <p class="kpi-label">Pending Orders</p>
+          <h3 id="kpiPending2">0</h3>
+          <p class="kpi-foot"><span class="chip warn">awaiting action</span></p>
+        </article>
+        <article class="kpi">
+          <p class="kpi-label">Low Stock</p>
+          <h3 id="kpiLowStock">0</h3>
+          <p class="kpi-foot"><span class="chip warn" id="kpiLowStockSub">stock ≤ 3</span></p>
+        </article>
+        <article class="kpi">
+          <p class="kpi-label">Active Coupons</p>
+          <h3 id="kpiCoupons">0</h3>
+          <p class="kpi-foot"><span class="chip up" id="kpiCouponsSub">codes live</span></p>
+        </article>
+      </div>
+
+      <div class="grid-2">
+        <article class="panel">
+          <div class="panel-head">
+            <h4>Revenue · last 7 days</h4>
+            <span class="legend"><i class="dot gold"></i> Revenue</span>
+          </div>
+          <div id="barChart" class="chart"></div>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head"><h4>Order status</h4></div>
+          <div class="donut-wrap">
+            <div id="donut" class="donut"><span id="donutTotal">0<small>orders</small></span></div>
+            <ul id="donutLegend" class="donut-legend"></ul>
+          </div>
+        </article>
+      </div>
+
+      <article class="panel">
+        <div class="panel-head">
+          <h4>Recent orders</h4>
+          <button class="link" data-goto="orders">View all →</button>
+        </div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Order</th><th>Customer</th><th>Phone</th><th>Items</th><th>Total</th><th>Status</th><th>Date</th></tr></thead>
+            <tbody id="recentOrders"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- ---------- ORDERS ---------- -->
+    <section id="tab-orders" class="tab-panel" hidden>
+      <div class="ord-filter-card">
+        <div class="ord-filter-line">
+          <div class="filters" id="statusChips">
+            <button class="chip-btn active" data-status="all">All</button>
+            <button class="chip-btn" data-status="Pending">Pending</button>
+            <button class="chip-btn" data-status="Confirmed">Confirmed</button>
+            <button class="chip-btn" data-status="Packed">Packed</button>
+            <button class="chip-btn" data-status="Shipped">Shipped</button>
+            <button class="chip-btn" data-status="Delivered">Delivered</button>
+            <button class="chip-btn" data-status="Cancelled">Cancelled</button>
+          </div>
+
+          <div class="date-chips" id="dateChips">
+            <button class="chip-btn active" type="button" data-range="all">All</button>
+            <button class="chip-btn" type="button" data-range="today">Today</button>
+            <button class="chip-btn" type="button" data-range="7">7 days</button>
+            <button class="chip-btn" type="button" data-range="30">30 days</button>
+            <button class="chip-btn" type="button" data-range="month">This month</button>
+          </div>
+        </div>
+
+        <div class="ord-filter-foot">
+          <div class="date-inputs">
+            <input type="date" id="dateFrom" aria-label="Start date">
+            <span class="date-sep">—</span>
+            <input type="date" id="dateTo" aria-label="End date">
+            <button class="btn ghost tiny" type="button" id="dateClear">Clear</button>
+          </div>
+
+          <span class="ord-filter-count" id="ordCountText">—</span>
+          <button class="btn ghost tiny" type="button" id="ordFilterReset" hidden>Clear all filters</button>
+        </div>
+      </div>
+
+      <article class="panel">
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Order</th><th>Customer</th><th>Address</th><th>Items</th><th>Total</th><th>Payment</th><th>Status</th><th>Date</th><th></th></tr></thead>
+            <tbody id="orderRows"></tbody>
+          </table>
+        </div>
+        <p id="ordersEmpty" class="empty" hidden>No orders found.</p>
+
+        <div class="pager" id="ordersPager" hidden>
+          <span class="pager-info" id="ordersPageInfo">—</span>
+          <div class="pager-btns">
+            <button class="btn ghost tiny" id="ordersPrev" type="button">‹ Prev</button>
+            <button class="btn ghost tiny" id="ordersNext" type="button">Next ›</button>
+          </div>
+        </div>
+      </article>
+    </section>
+
+    <!-- ---------- COURIERS ---------- -->
+    <section id="tab-couriers" class="tab-panel" hidden>
+      <div id="crSetup" class="setup-note" hidden></div>
+
+      <article class="panel">
+        <div class="panel-head">
+          <h4 id="ctCourierFormTitle">কুরিয়ার যোগ করুন</h4>
+          <span class="legend">নাম · ফোন · ট্র্যাকিং লিংক</span>
+        </div>
+        <div id="ctCourierSetup" class="setup-note" hidden></div>
+
+        <form id="ctCourierForm" class="form-grid">
+          <label class="field span2" id="ctEditRow" hidden>
+            <span>আগের কুরিয়ার সম্পাদনা</span>
+            <select id="ctEditCourier">
+              <option value="">— নতুন কুরিয়ার যোগ করছি —</option>
+            </select>
+          </label>
+
+          <div class="span2 preset-row">
+            <span class="preset-label">কোন কুরিয়ার?</span>
+            <div class="preset-btns" id="ctPresetBtns">
+              <button type="button" class="preset-btn" data-preset="steadfast">Steadfast</button>
+              <button type="button" class="preset-btn" data-preset="pathao">Pathao</button>
+              <button type="button" class="preset-btn active" data-preset="custom">নিজে কনফিগ</button>
+            </div>
+          </div>
+
+          <label class="field span2" id="ctNameRow"><span>কুরিয়ারের নাম</span><input id="ctCourierName" placeholder="কুরিয়ারের নাম লিখুন" required></label>
+
+          <!-- প্রিসেট থেকে নিজে নিজে ভরে যায় — তাই লুকানো -->
+          <input type="hidden" id="ctCourierPhone" value="">
+          <input type="hidden" id="ctCourierTemplate" value="">
+
+          <div class="ct-api ct-api-off" id="ctApiNote">
+            <p class="ct-api-offline">
+              <b>API বুকিং বন্ধ।</b> কুরিয়ার অফিস/পোর্টালে বুক করে ট্র্যাকিং কোডটা অর্ডারের
+              “ট্র্যাকিং কোড” ঘরে বসিয়ে <b>শিপড</b> চাপুন — কাস্টমার ওই কোড দিয়েই ট্র্যাক করতে পারবে।
+            </p>
+          </div>
+
+          <details class="ct-api" id="ctApiBox" hidden>
+            <summary>API সংযোগ <span class="ct-api-sub">— অ্যাডভান্সড (দরকার নেই)</span></summary>
+
+            <div class="form-grid ct-api-grid">
+              <label class="field span2"><span>API base URL</span><input id="ctApiBase" placeholder="https://portal.packzy.com/api/v1" autocomplete="off"></label>
+              <label class="field"><span>API key / client id</span><input id="ctApiKey" placeholder="" autocomplete="off"></label>
+              <label class="field"><span>API secret</span><input id="ctApiSecret" type="password" placeholder="" autocomplete="new-password"></label>
+              <!-- Pathao-র অতিরিক্ত তথ্য ফর্মে দেখানো হয় না; মান থাকলে সংরক্ষিত থাকে -->
+              <label class="field"><span>Store ID <em class="ct-opt">Pathao</em></span><input id="ctStoreId" placeholder="123456" inputmode="numeric" autocomplete="off"></label>
+              <label class="field"><span>মার্চেন্ট ইমেইল <em class="ct-opt">Pathao</em></span><input id="ctApiUser" placeholder="you@example.com" autocomplete="off"></label>
+              <label class="field"><span>মার্চেন্ট পাসওয়ার্ড <em class="ct-opt">Pathao</em></span><input id="ctApiPass" type="password" placeholder="••••••••" autocomplete="new-password"></label>
+
+              <input type="hidden" id="ctBookingPath">
+              <input type="hidden" id="ctTrackingPath">
+              <input type="hidden" id="ctAuthType">
+              <input type="hidden" id="ctAuthHeader">
+
+              <div class="span2 switch-row">
+                <label class="switch"><input id="ctApiEnabled" type="checkbox"><span>API চালু</span></label>
+              </div>
+            </div>
+
+            <p class="ct-api-hint" id="ctApiHint"><b>Pathao:</b> Client ID + Client Secret (Merchant API Credentials) এবং Store ID, মার্চেন্ট ইমেইল, পাসওয়ার্ড — চারটাই লাগবে।<br><b>Steadfast / RedX:</b> শুধু key + secret যথেষ্ট; Pathao-র ঘরগুলো খালি রাখুন।</p>
+          </details>
+
+          <div class="span2 switch-row">
+            <label class="switch"><input id="ctCourierActive" type="checkbox" checked><span>সক্রিয়</span></label>
+          </div>
+          <div class="span2 ct-form-actions">
+            <button id="ctSaveCourier" class="btn gold" type="submit">যোগ করুন</button>
+            <button id="ctCourierCancel" class="btn ghost" type="button" hidden>বাতিল</button>
+          </div>
+          <p id="ctCourierMsg" class="msg span2"></p>
+        </form>
+      </article>
+
+
+    </section>
+
+    <!-- ---------- PAYMENTS (COD advance verification) ---------- -->
+    <section id="tab-payments" class="tab-panel" hidden>
+      <div id="codSetup" class="setup-note" hidden></div>
+
+      <div class="ord-filter-card adm-filter-card">
+        <div class="ord-filter-line">
+          <span class="ord-filter-label">Status</span>
+          <div class="filters" id="codStatusChips" role="group" aria-label="Status">
+            <button class="chip-btn active" type="button" data-cod-status="pending">Pending</button>
+            <button class="chip-btn" type="button" data-cod-status="approved">Approved</button>
+            <button class="chip-btn" type="button" data-cod-status="rejected">Rejected</button>
+            <button class="chip-btn" type="button" data-cod-status="all">All</button>
+          </div>
+
+          <span class="adm-filter-div" aria-hidden="true"></span>
+          <span class="ord-filter-label">Date</span>
+          <div class="date-chips" id="codDateChips" role="group" aria-label="Date">
+            <button class="chip-btn active" type="button" data-cod-range="all">All time</button>
+            <button class="chip-btn" type="button" data-cod-range="today">Today</button>
+            <button class="chip-btn" type="button" data-cod-range="7">7 days</button>
+            <button class="chip-btn" type="button" data-cod-range="30">30 days</button>
+            <button class="chip-btn" type="button" data-cod-range="custom">Custom</button>
+          </div>
+
+          <div class="adm-filter-search">
+            <div class="search">
+              <svg viewBox="0 0 24 24"><path d="M10 4a6 6 0 104.2 10.3l4.3 4.3 1.4-1.4-4.3-4.3A6 6 0 0010 4zm0 2a4 4 0 110 8 4 4 0 010-8z"/></svg>
+              <input id="codSearch" placeholder="Search…" aria-label="Search payments">
+            </div>
+          </div>
+
+          <button class="btn ghost tiny adm-filter-reset" type="button" id="codReset" hidden>Reset</button>
+        </div>
+
+        <div class="ord-filter-foot" id="codDateFoot" hidden>
+          <div class="date-inputs">
+            <input type="date" id="codFrom" aria-label="From date">
+            <span class="date-sep">—</span>
+            <input type="date" id="codTo" aria-label="To date">
+            <button class="btn ghost tiny" type="button" id="codDateClear">Clear</button>
+          </div>
+          <span class="ord-filter-count" id="codRangeText"></span>
+        </div>
+      </div>
+
+      <article class="panel">
+        <div class="panel-head">
+          <h4>COD advance payments <span id="codCount" class="pill">0</span></h4>
+          <span class="legend">cod_payments · approve / reject</span>
+        </div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Order</th><th>Amount</th><th>Method</th><th>TrxID</th><th>Sender</th><th>Status</th><th>Submitted</th><th></th></tr></thead>
+            <tbody id="codRows"></tbody>
+          </table>
+        </div>
+        <div id="codPager" class="pager"></div>
+        <p id="codEmpty" class="empty" hidden>No payments found.</p>
+      </article>
+
+    </section>
+
+    <!-- ---------- STOCK / LOW STOCK ALERT ---------- -->
+    <section id="tab-stock" class="tab-panel" hidden>
+      <div class="ord-filter-card adm-filter-card">
+        <div class="ord-filter-line">
+          <span class="ord-filter-label">Alert</span>
+          <div class="filters">
+            <button class="chip-btn" type="button" data-stk-filter="low">Low stock</button>
+            <button class="chip-btn" type="button" data-stk-filter="out">Out of stock</button>
+            <button class="chip-btn active" type="button" data-stk-filter="all">All products</button>
+          </div>
+
+          <span class="adm-filter-div" aria-hidden="true"></span>
+
+          <label class="stk-threshold">
+            <span>থ্রেশহোল্ড</span>
+            <input id="stkThreshold" type="number" min="0" max="999" step="1" value="5">
+            <span>বা তার কম</span>
+          </label>
+
+          <div class="adm-filter-search">
+            <div class="search">
+              <svg viewBox="0 0 24 24"><path d="M10 4a6 6 0 104.2 10.3l4.3 4.3 1.4-1.4-4.3-4.3A6 6 0 0010 4zm0 2a4 4 0 110 8 4 4 0 010-8z"/></svg>
+              <input id="stkSearch" placeholder="Search…" aria-label="Search products">
+            </div>
+          </div>
+
+          <button class="btn ghost tiny adm-filter-reset" type="button" id="stkRefresh">Refresh</button>
+        </div>
+      </div>
+
+      <div class="stk-kpis">
+        <article class="kpi stk-kpi"><p class="kpi-label">Low stock</p><h3 id="stkLow">0</h3><p class="kpi-foot"><span class="chip warn">attention</span></p></article>
+        <article class="kpi stk-kpi"><p class="kpi-label">Out of stock</p><h3 id="stkOut">0</h3><p class="kpi-foot"><span class="chip bad">unavailable</span></p></article>
+        <article class="kpi stk-kpi"><p class="kpi-label">Total units</p><h3 id="stkUnits">0</h3><p class="kpi-foot"><span class="chip">all products</span></p></article>
+      </div>
+
+      <article class="panel">
+        <div class="panel-head">
+          <h4>Stock levels <span id="stkCount" class="pill">0</span></h4>
+          <span class="legend">সবচেয়ে কম আগে</span>
+        </div>
+        <div class="table-wrap">
+          <table class="table stk-table">
+            <thead><tr><th>Product</th><th>SKU</th><th>Stock</th><th>Price</th><th>Quick adjust</th></tr></thead>
+            <tbody id="stkRows"></tbody>
+          </table>
+        </div>
+        <div id="stkPager" class="pager"></div>
+        <p id="stkEmpty" class="empty" hidden>এই ফিল্টারে কিছু নেই — সব স্টক ঠিক আছে ✅</p>
+      </article>
+    </section>
+
+    <section id="tab-products" class="tab-panel" hidden>
+      <div class="grid-2 products-layout">
+        <article class="panel">
+          <div class="panel-head">
+            <h4>Products <span id="productCount" class="pill">0</span></h4>
+            <button id="snAddProductBtn" class="btn gold tiny" type="button">＋ Add product</button>
+          </div>
+          <div id="productList" class="product-list"></div>
+        </article>
+      </div>
+
+      <article class="panel">
+        <div class="panel-head">
+          <h4>Products CSV <span id="csvRowCount" class="pill">0</span></h4>
+          <span class="legend">name, sku, price, old_price, category_label, stock, image_url, description, active</span>
+        </div>
+        <div class="ops-bar">
+          <button id="productsCsvExport" class="btn ghost" type="button">Export CSV</button>
+          <button id="productsCsvTemplate" class="btn ghost" type="button">Template download</button>
+          <button id="productsCsvPick" class="btn ghost" type="button">ইমপোর্ট (CSV)</button>
+          <input id="productsCsvFile" type="file" accept=".csv,text/csv" hidden>
+          <button id="productsCsvCommit" class="btn gold" type="button" disabled>Valid rows import করুন</button>
+        </div>
+        <p id="productsCsvMsg" class="msg"></p>
+        <div id="productsCsvPreview" class="table-wrap" hidden>
+          <table class="table">
+            <thead><tr><th>#</th><th>Name</th><th>SKU</th><th>Price</th><th>Old</th><th>Stock</th><th>Active</th><th>Status</th></tr></thead>
+            <tbody id="productsCsvRows"></tbody>
+          </table>
+        </div>
+      </article>
+    </section>
+
+    <!-- ---------- CATEGORIES ---------- -->
+    <section id="tab-categories" class="tab-panel" hidden>
+      <div class="grid-2 products-layout">
+        <article class="panel">
+          <div class="panel-head"><h4 id="categoryFormTitle">Add category</h4></div>
+          <form id="categoryForm" class="form-grid">
+            <label class="field span2"><span>Name</span><input id="cname" placeholder="Pakistani 3 Piece" required></label>
+            <label class="field span2"><span>Slug (auto from name if empty)</span><input id="cslug" placeholder="pakistani-3-piece"></label>
+            <label class="field"><span>Sort order</span><input id="csort" type="number" step="1" placeholder="0"></label>
+            <label class="field"><span>Image URL</span><input id="cimg" placeholder="https://… or assets/img/…"></label>
+            <div class="span2 switch-row">
+              <label class="switch"><input id="catActive" type="checkbox" checked><span>Active</span></label>
+            </div>
+            <button id="saveCategory" class="btn gold span2" type="submit">Add category</button>
+            <p id="categoryMsg" class="msg span2"></p>
+          </form>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head"><h4>Categories <span id="categoryCount" class="pill">0</span></h4></div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>Name</th><th>Slug</th><th>Products</th><th>Order</th><th>Status</th><th></th></tr></thead>
+              <tbody id="categoryRows"></tbody>
+            </table>
+          </div>
+          <p id="categoriesEmpty" class="empty" hidden>No categories yet.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ---------- BANNERS ---------- -->
+    <section id="tab-banners" class="tab-panel" hidden>
+      <div id="bannerSetup" class="setup-note" hidden></div>
+
+      <div class="grid-2 products-layout">
+        <article class="panel">
+          <div class="panel-head"><h4 id="bannerFormTitle">Add banner</h4></div>
+          <form id="bannerForm" class="form-grid">
+            <div class="field span2 bn-img-field">
+              <span>ব্যানার ছবি</span>
+              <div class="bn-img-row">
+                <div class="bn-img-prev" id="bPreview">
+                  <span class="bn-img-empty">ছবি নেই</span>
+                </div>
+                <div class="bn-img-controls">
+                  <input id="bimage" placeholder="https://… অথবা আপলোড করুন" required>
+                  <div class="bn-img-btns">
+                    <button id="bUploadBtn" class="btn ghost tiny" type="button">আপলোড</button>
+                    <button id="bClearBtn" class="btn ghost tiny" type="button" hidden>ছবি সরান</button>
+                    <input id="bFile" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+                  </div>
+                  <small id="bImgMsg" class="ops-hint"></small>
+                </div>
+              </div>
+            </div>
+            <p class="ct-note span2" style="margin:-4px 0 6px">ব্যানার এখন শুধু ছবি — টাইটেল/সাবটাইটেল লাগবে না। ছবির উপরে লেখা থাকলে সেটাই যথেষ্ট।</p>
+            <label class="field span2"><span>Link URL</span><input id="blink" placeholder="products.html?category=…"></label>
+            <label class="field"><span>Placement</span>
+              <select id="bplacement">
+                <option value="home_top">home_top</option>
+                <option value="home_mid">home_mid</option>
+                <option value="home_bottom">home_bottom</option>
+              </select>
+            </label>
+            <label class="field"><span>Sort order</span><input id="bsort" type="number" step="1" placeholder="0"></label>
+            <label class="field"><span>Starts at</span><input id="bstarts" type="datetime-local"></label>
+            <label class="field"><span>Ends at</span><input id="bends" type="datetime-local"></label>
+            <div class="span2 switch-row">
+              <label class="switch"><input id="bactive" type="checkbox" checked><span>Active</span></label>
+            </div>
+            <button id="saveBanner" class="btn gold span2" type="submit">Add banner</button>
+            <p id="bannerMsg" class="msg span2"></p>
+          </form>
+
+        </article>
+
+        <article class="panel">
+          <div class="panel-head"><h4>Banners <span id="bannerCount" class="pill">0</span></h4><span class="legend">layout · sort_order</span></div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>Banner</th><th>Placement</th><th>Sort</th><th>Schedule</th><th></th></tr></thead>
+              <tbody id="bannerRows"></tbody>
+            </table>
+          </div>
+          <p id="bannersEmpty" class="empty" hidden>No banners yet.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ---------- COUPONS ---------- -->
+    <section id="tab-coupons" class="tab-panel" hidden>
+      <div class="grid-2 products-layout">
+        <article class="panel">
+          <div class="panel-head"><h4 id="couponFormTitle">Add coupon</h4></div>
+          <form id="couponForm" class="form-grid">
+            <label class="field"><span>Code</span><input id="ccode" placeholder="EID25" required></label>
+            <label class="field"><span>Type</span>
+              <select id="ctype"><option value="percent">percent</option><option value="fixed">fixed</option></select>
+            </label>
+            <label class="field"><span>Value</span><input id="cvalue" type="number" min="0" step="1" placeholder="10" required></label>
+            <label class="field"><span>Min order (৳)</span><input id="cmin" type="number" min="0" step="1" placeholder="0"></label>
+            <label class="field"><span>Max uses (empty = unlimited)</span><input id="cmax" type="number" min="1" step="1" placeholder="100"></label>
+            <label class="field"><span>Expires at</span><input id="cexp" type="date"></label>
+            <div class="span2 switch-row">
+              <label class="switch"><input id="couponActive" type="checkbox" checked><span>Active</span></label>
+            </div>
+            <button id="saveCoupon" class="btn gold span2" type="submit">Add coupon</button>
+            <p id="couponMsg" class="msg span2"></p>
+          </form>
+
+          <div class="panel-head" style="margin-top:18px"><h4>Validate a code</h4></div>
+          <form id="couponCheckForm" class="form-grid">
+            <label class="field"><span>Code</span><input id="checkCode" placeholder="EID25"></label>
+            <label class="field"><span>Subtotal (৳)</span><input id="checkSubtotal" type="number" min="0" step="1" placeholder="3000"></label>
+            <button class="btn ghost span2" type="submit">Run coupon_check</button>
+            <p id="couponCheckMsg" class="msg span2"></p>
+          </form>
+        </article>
+
+        <article class="panel">
+          <div class="panel-head"><h4>Coupons <span id="couponCount" class="pill">0</span></h4></div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>Code</th><th>Type</th><th>Value</th><th>Min</th><th>Uses</th><th>Expires</th><th>Status</th><th></th></tr></thead>
+              <tbody id="couponRows"></tbody>
+            </table>
+          </div>
+          <p id="couponsEmpty" class="empty" hidden>No coupons yet.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ---------- SEO ---------- -->
+    <section id="tab-seo" class="tab-panel" hidden>
+      <div id="ctSeoSetup" class="setup-note" hidden></div>
+
+      <form id="ctSeoForm">
+        <div class="st-wrap">
+          <nav class="st-nav" id="seoNav" aria-label="SEO sections">
+            <button class="st-nav-item active" type="button" data-seo-goto="search">
+              <span class="st-nav-title">Search appearance</span>
+              <span class="st-nav-sub">টাইটেল · বর্ণনা · প্রিভিউ</span>
+            </button>
+            <button class="st-nav-item" type="button" data-seo-goto="tracking">
+              <span class="st-nav-title">Tracking &amp; analytics</span>
+              <span class="st-nav-sub">GA4 · GTM · Pixel</span>
+            </button>
+            <button class="st-nav-item" type="button" data-seo-goto="indexing">
+              <span class="st-nav-title">Indexing &amp; verification</span>
+              <span class="st-nav-sub">canonical · robots</span>
+            </button>
+          </nav>
+
+          <div class="st-body" id="seoBody">
+            <!-- ---------- ১. সার্চে যা দেখাবে ---------- -->
+            <div class="st-pane active" data-seo-pane="search">
+              <div class="st-pane-head">
+                <h3>Search appearance</h3>
+                <p>Google-এ ও শেয়ার কার্ডে ঠিক যা দেখাবে সেটাই এখানে ঠিক করুন</p>
+              </div>
+
+              <div class="settings-grid">
+                <article class="panel">
+                  <div class="panel-head"><h4>সাইটের টাইটেল ও বর্ণনা</h4><span class="legend">টাইটেল · বর্ণনা · ছবি</span></div>
+                  <div class="form-grid">
+                    <label class="field span2"><span>Site title</span><input id="ctSeoTitle" maxlength="120" placeholder="ShopNoz — Premium Pakistani &amp; Indian Dresses"></label>
+                    <label class="field span2"><span>Meta description</span><textarea id="ctSeoDesc" rows="3" maxlength="320" placeholder="দোকানের এক লাইনের বর্ণনা…"></textarea></label>
+                    <label class="field"><span>OG image</span><input id="ctSeoOg" placeholder="assets/img/shopnoz-logo.png"></label>
+                    <label class="field"><span>Theme color</span><input id="ctSeoTheme" maxlength="20" placeholder="#1b0d16"></label>
+                  </div>
+                  <p class="ct-note">শেয়ার করলে (Facebook/WhatsApp) OG image-টা দেখাবে — ফাঁকা রাখলে ডিফল্ট লোগো যাবে।</p>
+                </article>
+
+                <article class="panel">
+                  <div class="panel-head"><h4>Google preview</h4><span class="legend">title 60 · description 160</span></div>
+                  <div class="ct-serp">
+                    <span class="ct-serp-url" id="ctSerpUrl">https://shopnoz.com/index.html</span>
+                    <span class="ct-serp-title" id="ctSerpTitle">ShopNoz</span>
+                    <span class="ct-serp-desc" id="ctSerpDesc">Add a meta description to control the Google snippet.</span>
+                  </div>
+                  <div class="ct-counters">
+                    <span>Title <b id="ctSeoTitleCount" class="ct-count">0 / 60</b></span>
+                    <span>Description <b id="ctSeoDescCount" class="ct-count">0 / 160</b></span>
+                  </div>
+                  <p class="ct-note">সীমার বাইরের অংশ Google-এ কাটা যাবে — ৬০ / ১৬০ অক্ষরের ভিতরে রাখুন।</p>
+                </article>
+              </div>
+            
+              <div class="st-save">
+                              <button class="btn gold" type="button" data-seo-save="search">Search appearance সেভ করুন</button>
+                              <p class="msg" data-seo-msg="search"></p>
+                            </div>
+</div>
+
+            
+<!-- ---------- ২. ট্র্যাকিং ---------- -->
+            <div class="st-pane" data-seo-pane="tracking" hidden>
+              <div class="st-pane-head">
+                <h3>Tracking &amp; analytics</h3>
+                <p>কোন ট্র্যাকার চলবে — যেটা ব্যবহার করবেন না সেটা ফাঁকা রাখুন</p>
+              </div>
+
+              <article class="panel">
+                <div class="panel-head"><h4>Measurement IDs</h4><span class="legend">GA4 · GTM · Meta Pixel · CAPI</span></div>
+                <div class="form-grid">
+                  <label class="field"><span>GA4 measurement ID</span><input id="ctSeoGa4" maxlength="40" placeholder="G-XXXXXXXXXX" autocomplete="off"></label>
+                  <label class="field"><span>GTM container ID</span><input id="ctSeoGtm" maxlength="40" placeholder="GTM-XXXXXXX" autocomplete="off"></label>
+                  <label class="field"><span>Meta Pixel ID</span><input id="ctSeoPixel" maxlength="40" placeholder="1234567890" autocomplete="off"></label>
+                  <label class="field"><span>CAPI token</span><input id="ctSeoCapi" type="password" maxlength="400" placeholder="••••••••" autocomplete="new-password"></label>
+                </div>
+                <div class="seo-chip-row" id="ctSeoChips" aria-live="polite"></div>
+                <p class="ct-note">CAPI-র জন্য <code>meta-capi</code> Edge Function ডিপ্লয় করা লাগবে — না করলে Pixel-ই চলবে।</p>
+              </article>
+            
+              <div class="st-save">
+                              <button class="btn gold" type="button" data-seo-save="tracking">Tracking সেভ করুন</button>
+                              <p class="msg" data-seo-msg="tracking"></p>
+                            </div>
+</div>
+
+            
+<!-- ---------- ৩. ইনডেক্সিং ---------- -->
+            <div class="st-pane" data-seo-pane="indexing" hidden>
+              <div class="st-pane-head">
+                <h3>Indexing &amp; verification</h3>
+                <p>Google কোন ঠিকানা ইনডেক্স করবে, আর সাইটের মালিকানা প্রমাণ</p>
+              </div>
+
+              <article class="panel">
+                <div class="panel-head"><h4>Canonical ও robots</h4><span class="legend">canonical · robots · Search Console</span></div>
+                <div class="form-grid">
+                  <label class="field"><span>Canonical base</span><input id="ctSeoCanonical" placeholder="https://shopnoz.com"></label>
+                  <label class="field"><span>Robots</span><select id="ctSeoRobots">
+                    <option value="index,follow">index,follow</option>
+                    <option value="noindex,nofollow">noindex,nofollow</option>
+                  </select></label>
+                  <label class="field span2"><span>Search Console verification</span><input id="ctSeoSc" maxlength="300" placeholder="google-site-verification content code" autocomplete="off"></label>
+                </div>
+                <p class="ct-note">Canonical base-এ আপনার <b>আসল লাইভ ডোমেইন</b> দিন (এই মুহূর্তে সাইট netlify/টানেলে চললে সেটাই)। Search Console-এ শুধু <code>content</code> মানটুকু বসান, পুরো meta ট্যাগ নয়।</p>
+              </article>
+            
+              <div class="st-save">
+                              <button class="btn gold" type="button" data-seo-save="indexing">Indexing সেভ করুন</button>
+                              <p class="msg" data-seo-msg="indexing"></p>
+                            </div>
+</div>
+
+</div>
+        </div>
+
+        
+        <p class="ct-note">স্ট্যাটিক পেজগুলো (index / products / page) এই সেটিংস পড়ে <code>js/seo.js</code> দিয়ে meta, Open Graph আর canonical বসায়।</p>
+      </form>
+    </section>
+
+    <!-- ---------- HOMEPAGE SECTIONS ---------- -->
+    
+
+    <!-- ---------- PAGES ---------- -->
+    <section id="tab-pages" class="tab-panel" hidden>
+      <div id="ctPagesSetup" class="setup-note" hidden></div>
+      <article class="panel">
+        <div class="panel-head">
+          <h4>Site pages <span id="ctPageCount" class="pill">0</span></h4>
+          <span class="legend">site_pages · about / faq / contact / policy</span>
+        </div>
+        <div class="ops-bar">
+          <button id="ctPageNew" class="btn gold" type="button">＋ নতুন পেজ</button>
+        </div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Slug</th><th>Title</th><th>Status</th><th>Updated</th><th></th></tr></thead>
+            <tbody id="ctPageRows"></tbody>
+          </table>
+        </div>
+        <p id="ctPagesEmpty" class="empty" hidden>No pages yet.</p>
+        <p id="ctPageMsg" class="msg"></p>
+      </article>
+    </section>
+
+
+    <!-- ---------- CUSTOMERS ---------- -->
+    <section id="tab-customers" class="tab-panel" hidden>
+      <div class="filters">
+        <div class="search" style="flex:1">
+          <svg viewBox="0 0 24 24"><path d="M10 4a6 6 0 104.2 10.3l4.3 4.3 1.4-1.4-4.3-4.3A6 6 0 0010 4zm0 2a4 4 0 110 8 4 4 0 010-8z"/></svg>
+          <input id="customerSearch" placeholder="Search customers by name, phone or email…">
+        </div>
+        <button class="chip-btn active" data-crm-filter="all">All</button>
+        <button class="chip-btn" data-crm-filter="top">Top spenders</button>
+        <button class="chip-btn" data-crm-filter="repeat">Repeat buyers</button>
+        <button class="chip-btn" data-crm-filter="inactive">Inactive 30+ days</button>
+      </div>
+      <article class="panel">
+        <div class="panel-head"><h4>Customers <span id="customerCount" class="pill">0</span></h4><span class="legend">click a row for CRM drawer</span></div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Customer</th><th>Phone</th><th>Email</th><th>Orders</th><th>Total spent</th><th>Last order</th><th>Joined</th></tr></thead>
+            <tbody id="customerRows"></tbody>
+          </table>
+        </div>
+        <div id="customerPager" class="pager"></div>
+        <p id="customersEmpty" class="empty" hidden>No customers yet.</p>
+      </article>
+    </section>
+
+    <!-- ---------- ANALYTICS ---------- -->
+    <section id="tab-analytics" class="tab-panel" hidden>
+      <div id="anSetup" class="setup-note" hidden></div>
+      <div class="ord-filter-card adm-filter-card">
+        <div class="ord-filter-line">
+          <span class="ord-filter-label">Range</span>
+          <div class="filters" id="anRangeChips" role="group" aria-label="Range">
+            <button class="chip-btn active" type="button" data-an-range="7">7 days</button>
+            <button class="chip-btn" type="button" data-an-range="30">30 days</button>
+            <button class="chip-btn" type="button" data-an-range="90">90 days</button>
+            <button class="chip-btn" type="button" data-an-range="custom">Custom</button>
+          </div>
+          <p id="anMsg" class="msg" style="margin:0 0 0 auto"></p>
+        </div>
+
+        <div class="ord-filter-foot" id="anDateFoot" hidden>
+          <div class="date-inputs">
+            <input type="date" id="anFrom" aria-label="From date">
+            <span class="date-sep">—</span>
+            <input type="date" id="anTo" aria-label="To date">
+            <button class="btn ghost tiny" type="button" id="anApplyCustom">Apply</button>
+            <button class="btn ghost tiny" type="button" id="anDateClear">Clear</button>
+          </div>
+          <span class="ord-filter-count" id="anRangeText"></span>
+        </div>
+      </div>
+      <div class="kpis">
+        <article class="kpi"><p class="kpi-label" id="anLblOrders">Orders (30d)</p><h3 id="anKpiOrders">0</h3><p class="kpi-foot"><span class="chip">non-cancelled</span></p></article>
+        <article class="kpi"><p class="kpi-label" id="anLblRevenue">Revenue (30d)</p><h3 id="anKpiRevenue">৳0</h3><p class="kpi-foot"><span class="chip up">lifetime below</span></p></article>
+        <article class="kpi"><p class="kpi-label" id="anLblAov">AOV (30d)</p><h3 id="anKpiAov">৳0</h3><p class="kpi-foot"><span class="chip" id="anKpiAovSub">per order</span></p></article>
+        <article class="kpi"><p class="kpi-label">Repeat rate</p><h3 id="anKpiRepeat">0%</h3><p class="kpi-foot"><span class="chip" id="anKpiRepeatSub">2+ orders</span></p></article>
+        <article class="kpi"><p class="kpi-label">New customers</p><h3 id="anKpiNew">0</h3><p class="kpi-foot"><span class="chip" id="anKpiNewSub">first order 30d</span></p></article>
+      </div>
+      <article class="panel">
+        <div class="panel-head"><h4>Revenue trend</h4><span class="legend">sales_daily · plain SVG</span></div>
+        <div id="anChart" class="an-chart"></div>
+      </article>
+      <div class="grid-2 products-layout" style="margin-top:16px">
+        <article class="panel">
+          <div class="panel-head"><h4>Top products</h4><span class="legend">top_products</span></div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>Product</th><th>Qty</th><th>Revenue</th></tr></thead>
+              <tbody id="anTopRows"></tbody>
+            </table>
+          </div>
+          <p id="anTopEmpty" class="empty" hidden>No product sales yet.</p>
+        </article>
+        <article class="panel">
+          <div class="panel-head"><h4>Category revenue</h4><span class="legend">category_revenue</span></div>
+          <div class="table-wrap">
+            <table class="table">
+              <thead><tr><th>Category</th><th>Orders</th><th>Revenue</th></tr></thead>
+              <tbody id="anCatRows"></tbody>
+            </table>
+          </div>
+          <p id="anCatEmpty" class="empty" hidden>No category sales yet.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- ---------- ABANDONED CARTS ---------- -->
+    <section id="tab-carts" class="tab-panel" hidden>
+      <div id="ct2Setup" class="setup-note" hidden></div>
+      <div class="ord-filter-card adm-filter-card">
+        <div class="ord-filter-line">
+          <span class="ord-filter-label">Stage</span>
+          <div class="filters" id="ct2StageChips" role="group" aria-label="Stage">
+            <button class="chip-btn active" type="button" data-ct2-stage="all">All</button>
+            <button class="chip-btn" type="button" data-ct2-stage="cart">Cart</button>
+            <button class="chip-btn" type="button" data-ct2-stage="checkout">Checkout</button>
+          </div>
+
+          <span class="adm-filter-div" aria-hidden="true"></span>
+          <span class="ord-filter-label">Date</span>
+          <div class="date-chips" id="ct2DateChips" role="group" aria-label="Date">
+            <button class="chip-btn active" type="button" data-ct2-range="all">All time</button>
+            <button class="chip-btn" type="button" data-ct2-range="today">Today</button>
+            <button class="chip-btn" type="button" data-ct2-range="7">7 days</button>
+            <button class="chip-btn" type="button" data-ct2-range="30">30 days</button>
+            <button class="chip-btn" type="button" data-ct2-range="stale">24h+</button>
+            <button class="chip-btn" type="button" data-ct2-range="custom">Custom</button>
+          </div>
+
+          <div class="adm-filter-search">
+            <div class="search">
+              <svg viewBox="0 0 24 24"><path d="M10 4a6 6 0 104.2 10.3l4.3 4.3 1.4-1.4-4.3-4.3A6 6 0 0010 4zm0 2a4 4 0 110 8 4 4 0 010-8z"/></svg>
+              <input id="ct2Search" placeholder="Search…" aria-label="Search carts">
+            </div>
+          </div>
+
+          <button class="btn ghost tiny adm-filter-reset" type="button" id="ct2Reset" hidden>Reset</button>
+        </div>
+
+        <div class="ord-filter-foot ct2-date-foot" id="ct2DateFoot" hidden>
+          <div class="date-inputs">
+            <input type="date" id="ct2From" aria-label="From date">
+            <span class="date-sep">—</span>
+            <input type="date" id="ct2To" aria-label="To date">
+            <button class="btn ghost tiny" type="button" id="ct2DateClear">Clear</button>
+          </div>
+          <span class="ord-filter-count" id="ct2RangeText"></span>
+        </div>
+      </div>
+      <article class="panel">
+        <div class="panel-head"><h4>Carts <span id="ct2Count" class="pill">0</span></h4><span class="legend">অর্ডার হয়নি — Customer details</span></div>
+        <div class="table-wrap">
+          <table class="table ct2-table">
+            <thead><tr><th>Customer</th><th>Area</th><th>Items</th><th>Subtotal</th><th>Stage</th><th>Updated</th><th></th></tr></thead>
+            <tbody id="ct2Rows"></tbody>
+          </table>
+        </div>
+        <p id="ct2Empty" class="empty" hidden>No carts in this filter.</p>
+        <p id="ct2Msg" class="msg"></p>
+      </article>
+    </section>
+
+    <!-- ---------- REVIEWS ---------- -->
+    <section id="tab-reviews" class="tab-panel" hidden>
+      <div class="filters rv-bar">
+        <button class="chip-btn active" data-review-filter="all">All</button>
+        <button class="chip-btn" data-review-filter="pending">Pending</button>
+        <button class="chip-btn" data-review-filter="approved">Approved</button>
+        <button class="btn gold rv-add" type="button" id="addReviewBtn">＋ Add review</button>
+      </div>
+      <article class="panel">
+        <div class="panel-head"><h4>Reviews <span id="reviewCount" class="pill">0</span></h4></div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Product</th><th>Rating</th><th>Comment</th><th>Status</th><th>Date</th><th></th></tr></thead>
+            <tbody id="reviewRows"></tbody>
+          </table>
+        </div>
+        <p id="reviewsEmpty" class="empty" hidden>No reviews yet.</p>
+      </article>
+    </section>
+
+    <!-- ---------- AUDIT ---------- -->
+    
+
+    <!-- ---------- CLIENT ERRORS ---------- -->
+    <section id="tab-errors" class="tab-panel" hidden>
+      <div id="errorsSetup" class="setup-note" hidden></div>
+      <div class="filters">
+        <div class="search" style="flex:1;min-width:220px">
+          <svg viewBox="0 0 24 24"><path d="M10 4a6 6 0 104.2 10.3l4.3 4.3 1.4-1.4-4.3-4.3A6 6 0 0010 4zm0 2a4 4 0 110 8 4 4 0 010-8z"/></svg>
+          <input id="errorSearch" placeholder="Search message, URL or user agent…">
+        </div>
+        <button id="errorsDeleteAll" class="btn ghost" type="button">Delete all</button>
+      </div>
+      <article class="panel">
+        <div class="panel-head">
+          <h4>Client errors <span id="errorCount" class="pill">0</span></h4>
+          <span class="legend">client_errors · latest 200 · click a message for the stack</span>
+        </div>
+        <div class="table-wrap">
+          <table class="table">
+            <thead><tr><th>Time</th><th>Message</th><th>URL</th><th>User agent</th></tr></thead>
+            <tbody id="errorRows"></tbody>
+          </table>
+        </div>
+        <p id="errorsEmpty" class="empty" hidden>No client errors logged.</p>
+      </article>
+    </section>
+
+    <!-- ---------- SETTINGS ---------- -->
+    <section id="tab-settings" class="tab-panel" hidden>
+      <div class="st-wrap">
+        <nav class="st-nav" id="stNav" aria-label="Settings sections">
+          <button class="st-nav-item active" type="button" data-st="store">
+            <span class="st-nav-title">Store information</span>
+            <span class="st-nav-sub">নাম, যোগাযোগ, সোশ্যাল</span>
+          </button>
+          <button class="st-nav-item" type="button" data-st="storefront">
+            <span class="st-nav-title">Storefront</span>
+            <span class="st-nav-sub">ঘোষণা বার</span>
+          </button>
+          <button class="st-nav-item" type="button" data-st="hero">
+            <span class="st-nav-title">Homepage hero</span>
+            <span class="st-nav-sub">হোমপেজের বড় লেখা</span>
+          </button>
+          <button class="st-nav-item" type="button" data-st="delivery">
+            <span class="st-nav-title">Delivery &amp; charges</span>
+            <span class="st-nav-sub">চার্জ ও জোন</span>
+          </button>
+          <button class="st-nav-item" type="button" data-st="payments">
+            <span class="st-nav-title">Payments</span>
+            <span class="st-nav-sub">bKash / Nagad</span>
+          </button>
+                    <button class="st-nav-item" type="button" data-st="security">
+            <span class="st-nav-title">Security &amp; team</span>
+            <span class="st-nav-sub">2FA ও অ্যাডমিন</span>
+          </button>
+          <button class="st-nav-item" type="button" data-st="backup">
+            <span class="st-nav-title">Backup &amp; data</span>
+            <span class="st-nav-sub">এক্সপোর্ট / ইমপোর্ট</span>
+          </button>
+          <button class="st-nav-item" type="button" data-st="fraud">
+            <span class="st-nav-title">Fraud check</span>
+            <span class="st-nav-sub">কাস্টমার যাচাই API</span>
+          </button>
+        </nav>
+        <div class="st-body" id="stBody">
+        <div class="st-pane active" data-st-pane="store">
+          <div class="st-pane-head">
+            <h3>Store information</h3>
+            <p>নাম, যোগাযোগ ও সোশ্যাল — ফুটার, ইনভয়েস ও কাস্টমার মেসেজে ব্যবহৃত</p>
+          </div>
+          <div class="settings-grid">
+          <article class="panel">
+                              <div class="panel-head"><h4>Store</h4><span class="legend">ফুটার, ইনভয়েস ও কাস্টমার মেসেজে</span></div>
+                              <form class="form-grid settings-form" data-key="store">
+                                <label class="field"><span>Store name</span><input data-field="name" placeholder="ShopNoz"></label>
+                                <label class="field"><span>Phone</span><input data-field="phone" placeholder="+8801XXXXXXXXX"></label>
+                                <label class="field"><span>WhatsApp</span><input data-field="whatsapp" placeholder="+8801XXXXXXXXX"></label>
+                                <label class="field"><span>Email</span><input data-field="email" placeholder="hello@shopnoz.com"></label>
+                                <label class="field span2"><span>Address</span><input data-field="address" placeholder="Dhaka, Bangladesh"></label>
+                                <button class="btn gold span2" type="submit">Save store</button>
+                                <p class="msg span2" id="msg-store"></p>
+                              </form>
+                            </article>
+
+          <article class="panel">
+                              <div class="panel-head"><h4>Social links</h4><span class="legend">ফুটারের সোশ্যাল আইকন</span></div>
+                              <form class="form-grid settings-form" data-key="social">
+                                <label class="field"><span>Facebook</span><input data-field="facebook" placeholder="https://facebook.com/…"></label>
+                                <label class="field"><span>Instagram</span><input data-field="instagram" placeholder="https://instagram.com/…"></label>
+                                <label class="field span2"><span>TikTok</span><input data-field="tiktok" placeholder="https://tiktok.com/@…"></label>
+                                <button class="btn gold span2" type="submit">Save social</button>
+                                <p class="msg span2" id="msg-social"></p>
+                              </form>
+                            </article>
+          </div>
+        </div>
+
+        <div class="st-pane" data-st-pane="storefront" hidden>
+          <div class="st-pane-head">
+            <h3>Storefront</h3>
+            <p>সাইটের উপরে দেখানো ঘোষণা বার</p>
+          </div>
+          <div class="settings-grid">
+          <article class="panel">
+                              <div class="panel-head"><h4>Notice bar</h4><span class="legend">হোমপেজের উপরে</span></div>
+                              <form class="form-grid settings-form" data-key="notice">
+                                <div class="span2 switch-row">
+                                  <label class="switch"><input data-field="enabled" data-type="bool" type="checkbox"><span>Show notice on storefront</span></label>
+                                </div>
+                                <label class="field span2"><span>Notice text</span><input data-field="text" placeholder="Free delivery on orders over ৳2000"></label>
+                                <button class="btn gold span2" type="submit">Save notice</button>
+                                <p class="msg span2" id="msg-notice"></p>
+                              </form>
+                            </article>
+
+
+
+                            <article class="panel" id="noticeLiveCard">
+                              <div class="panel-head">
+                                <h4>Live notice</h4>
+                                <span class="legend">সাইটে এখন যা দেখানো হচ্ছে</span>
+                              </div>
+                              <div class="nl-body" id="noticeLiveBody">
+                                <p class="nl-empty">লোড হচ্ছে…</p>
+                              </div>
+                              <div class="nl-actions" id="noticeLiveActions" hidden>
+                                <button class="btn ghost tiny" type="button" id="noticeEditBtn">Edit</button>
+                                <button class="btn ghost tiny nl-danger" type="button" id="noticeDeleteBtn">Delete</button>
+                              </div>
+                            </article>
+          </div>
+        </div>
+
+        <div class="st-pane" data-st-pane="hero" hidden>
+          <div class="st-pane-head">
+            <h3>Homepage hero</h3>
+            <p>হোমপেজের উপরে বড় শিরোনাম, ব্যাজ আর এক লাইনের বর্ণনা</p>
+          </div>
+
+          <div class="settings-grid" data-st-grid="hero">
+            <article class="panel">
+              <form class="settings-form" data-key="hero">
+                <div class="field span2 hero-row">
+                  <span>Badge text <small class="muted-sm">— উপরে ছোট লেবেল</small></span>
+                  <input data-field="badge" data-type="text" placeholder="Premium Clothing Store">
+                  <label class="hero-toggle"><input type="checkbox" data-field="showBadge" data-type="bool" checked><i></i>দেখাবে</label>
+                </div>
+
+                <div class="field hero-row">
+                  <span>Title (সাদা অংশ)</span>
+                  <input data-field="title" data-type="text" placeholder="ShopNoz">
+                  <label class="hero-toggle"><input type="checkbox" data-field="showTitle" data-type="bool" checked><i></i>দেখাবে</label>
+                </div>
+
+                <div class="field hero-row">
+                  <span>Highlight (সোনালি অংশ)</span>
+                  <input data-field="highlight" data-type="text" placeholder="Luxury Collection">
+                  <label class="hero-toggle"><input type="checkbox" data-field="showHighlight" data-type="bool" checked><i></i>দেখাবে</label>
+                </div>
+
+                <div class="field span2 hero-row">
+                  <span>Subtitle <small class="muted-sm">— নিচের এক লাইন</small></span>
+                  <input data-field="subtitle" data-type="text" placeholder="Pakistani luxury wear, 3 piece, chiffon and premium party collection.">
+                  <label class="hero-toggle"><input type="checkbox" data-field="showSubtitle" data-type="bool" checked><i></i>দেখাবে</label>
+                </div>
+
+                <div class="span2 hero-actions">
+                  <button class="btn gold" type="submit">Save hero</button>
+                  <button class="btn ghost" type="button" id="heroResetBtn">Reset</button>
+                  <small class="muted-sm">“দেখাবে” টিক তুলে দিলে ওই অংশটা সাইট থেকে সরে যাবে</small>
+                </div>
+                <p class="msg span2" id="msg-hero"></p>
+              </form>
+            </article>
+          </div>
+        </div>
+
+        <div class="st-pane" data-st-pane="delivery" hidden>
+          <div class="st-pane-head">
+            <h3>Delivery &amp; charges</h3>
+            <p>ডিফল্ট ডেলিভারি চার্জ</p>
+          </div>
+          <div class="settings-grid">
+          <article class="panel">
+                              <div class="panel-head"><h4>Delivery</h4><span class="legend">ডিফল্ট চার্জ</span></div>
+                              <form class="form-grid settings-form" data-key="delivery">
+                                <label class="field"><span>Inside Dhaka (৳)</span><input data-field="inside_dhaka" data-type="number" type="number" min="0" step="1"></label>
+                                <label class="field"><span>Outside Dhaka (৳)</span><input data-field="outside_dhaka" data-type="number" type="number" min="0" step="1"></label>
+                                <label class="field span2"><span>Free delivery over (৳)</span><input data-field="free_over" data-type="number" type="number" min="0" step="1"></label>
+                                <button class="btn gold span2" type="submit">Save delivery</button>
+                                <p class="msg span2" id="msg-delivery"></p>
+                              </form>
+                            </article>
+
+          <!-- Delivery zones সেকশন সরানো হয়েছে (Owner-এর অনুরোধে) -->
+          </div>
+        </div>
+
+        <div class="st-pane" data-st-pane="payments" hidden>
+          <div class="st-pane-head">
+            <h3>Payments</h3>
+            <p>bKash / Nagad অগ্রিম টাকা নেওয়ার অ্যাকাউন্ট</p>
+          </div>
+          <div class="settings-grid">
+          <article class="panel span-all">
+                              <div class="panel-head"><h4 id="payAccFormTitle">Payment accounts</h4><span class="legend">bKash / Nagad অগ্রিম</span></div>
+                              <div id="payAccSetup" class="setup-note" hidden></div>
+                              <form id="payAccountForm" class="form-grid">
+                                <label class="field"><span>Method</span>
+                                  <select id="paMethod"><option value="bkash">bkash</option><option value="nagad">nagad</option></select>
+                                </label>
+                                <label class="field"><span>Number</span><input id="paNumber" placeholder="01712345678" inputmode="numeric" autocomplete="off"></label>
+                                <label class="field"><span>Account type</span><input id="paType" placeholder="personal / agent / merchant"></label>
+                                <label class="field"><span>Active</span>
+                                  <span class="switch-row"><label class="switch"><input id="paActive" type="checkbox" checked><span>Visible on checkout</span></label></span>
+                                </label>
+                                <label class="field span2"><span>Instructions</span><input id="paInstructions" placeholder="Send Money → exact amount → copy TrxID"></label>
+
+                                <div class="span2 pa-multi-head">
+                                  <div>
+                                    <b>একসাথে আরও নম্বর</b>
+                                    <small class="muted-sm">একবারে কয়েকটা bKash / Nagad নম্বর যোগ করতে পারবেন</small>
+                                  </div>
+                                  <button id="paAddRow" class="btn ghost tiny" type="button">＋ আরেকটা নম্বর</button>
+                                </div>
+                                <div class="span2 pa-extra" id="paExtraRows"></div>
+
+                                <button id="savePayAccount" class="btn gold" type="submit">Add account</button>
+                                <button id="cancelPayAccount" class="btn ghost" type="button" hidden>Cancel edit</button>
+                                <p id="payAccountMsg" class="msg span2"></p>
+                              </form>
+                              <div class="table-wrap" style="margin-top:14px">
+                                <table class="table">
+                                  <thead><tr><th>Method</th><th>Number</th><th>Type</th><th>Instructions</th><th>Status</th><th></th></tr></thead>
+                                  <tbody id="payAccountRows"></tbody>
+                                </table>
+                              </div>
+                              <p id="payAccountsEmpty" class="empty" hidden>No payment accounts.</p>
+                            </article>
+          </div>
+        </div>
+
+        
+
+        <div class="st-pane" data-st-pane="security" hidden>
+          <div class="st-pane-head">
+            <h3>Security &amp; team</h3>
+            <p>2FA সুরক্ষা ও অ্যাডমিন অ্যাকাউন্ট</p>
+          </div>
+          <div class="settings-grid">
+          <article class="panel span-all" id="secTfaPanel">
+                              <div class="panel-head"><h4>Two-factor authentication (2FA)</h4><span class="legend">Authenticator অ্যাপ দিয়ে</span></div>
+                              <div id="secTfaSetup" class="setup-note" hidden></div>
+                              <p class="small" id="secTfaStatus">লোড হচ্ছে…</p>
+
+                              <div id="secTfaOff" hidden>
+                                <p class="ct-note">পাসওয়ার্ডের পর অতিরিক্ত সুরক্ষা — প্রতিবার লগইনে অ্যাপের ৬ সংখ্যার কোড লাগবে।</p>
+                                <button class="btn gold" id="secTfaEnable" type="button">2FA চালু করুন</button>
+                              </div>
+
+                              <div id="secTfaEnroll" hidden>
+                                <p class="ct-note">Authenticator অ্যাপ খুলুন → <b>Enter a setup key</b> → নিচের সিক্রেট পেস্ট করুন → <b>Time-based</b> নির্বাচন করুন। QR/সিক্রেট কোনো বাইরের সার্ভিসে পাঠানো হয় না।</p>
+                                <div class="field">
+                                  <span>Secret (base32)</span>
+                                  <div class="sec-copy-row">
+                                    <input id="secTfaSecret" class="sec-mono" readonly autocomplete="off" spellcheck="false">
+                                    <button class="btn ghost tiny" id="secTfaCopySecret" type="button">কপি</button>
+                                  </div>
+                                </div>
+                                <div class="field">
+                                  <span>otpauth:// URI</span>
+                                  <div class="sec-copy-row">
+                                    <input id="secTfaUri" class="sec-mono" readonly autocomplete="off" spellcheck="false">
+                                    <button class="btn ghost tiny" id="secTfaCopyUri" type="button">কপি</button>
+                                  </div>
+                                </div>
+                                <div class="field">
+                                  <span>৬ সংখ্যার কোড</span>
+                                  <input id="secTfaCode" class="sec-code" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="one-time-code" placeholder="123456">
+                                </div>
+                                <button class="btn gold" id="secTfaConfirm" type="button">যাচাই করে চালু করুন</button>
+                              </div>
+
+                              <div id="secTfaOn" hidden>
+                                <p><span class="chip up" id="secTfaChip">সক্রিয়</span></p>
+                                <div class="field">
+                                  <span>বর্তমান ৬ সংখ্যার কোড</span>
+                                  <input id="secTfaDisableCode" class="sec-code" type="text" inputmode="numeric" pattern="[0-9]*" maxlength="6" autocomplete="one-time-code" placeholder="123456">
+                                </div>
+                                <button class="btn ghost" id="secTfaDisable" type="button">2FA বন্ধ করুন</button>
+                              </div>
+
+                              <p class="msg" id="secTfaMsg"></p>
+                            </article>
+
+          <article class="panel span-all" id="secAdminsPanel">
+                              <div class="panel-head"><h4>Admin accounts</h4><span class="legend">রোল ও অ্যাক্সেস</span></div>
+                              <div id="secAdminsSetup" class="setup-note" hidden></div>
+                              <div class="table-wrap">
+                                <table class="table">
+                                  <thead><tr><th>Email</th><th>Role</th><th>2FA</th><th>Last sign-in</th><th></th></tr></thead>
+                                  <tbody id="secAdminRows"><tr><td colspan="5" class="small">লোড হচ্ছে…</td></tr></tbody>
+                                </table>
+                              </div>
+                              <p class="msg" id="secAdminsMsg"></p>
+
+                              <form class="form-grid" id="secAdminAddForm">
+                                <label class="field"><span>Email</span><input id="secAdminEmail" type="email" autocomplete="off" placeholder="staff@shopnoz.com" required></label>
+                                <label class="field"><span>Password (min 8)</span><input id="secAdminPassword" type="password" autocomplete="new-password" minlength="8" placeholder="••••••••" required></label>
+                                <label class="field"><span>Role</span>
+                                  <select id="secAdminRole">
+                                    <option value="owner">owner</option>
+                                    <option value="manager" selected>manager</option>
+                                    <option value="staff">staff</option>
+                                  </select>
+                                </label>
+                                <div class="field sec-submit-field">
+                                  <span>&nbsp;</span>
+                                  <button class="btn gold" type="submit">＋ নতুন অ্যাডমিন</button>
+                                </div>
+                                <p class="msg span2" id="secAdminAddMsg"></p>
+                              </form>
+                              <p class="ct-note">নিজের লগইন করা অ্যাকাউন্ট সরানো যাবে না। পাসওয়ার্ড শুধু একবার পাঠানো হয় — কোথাও সেভ হয় না।</p>
+                            </article>
+          </div>
+        </div>
+
+        <div class="st-pane" data-st-pane="backup" hidden>
+          <div class="st-pane-head">
+            <h3>Backup &amp; data</h3>
+            <p>ডেটা এক্সপোর্ট, ইমপোর্ট ও ব্যাকআপ</p>
+          </div>
+          <div class="settings-grid">
+          <article class="panel span-all" id="secBackupPanel">
+                              <div class="panel-head"><h4>Backup</h4><span class="legend">এক্সপোর্ট / ইমপোর্ট</span></div>
+
+                              <div class="bk-grid">
+                                <section class="bk-card">
+                                  <div class="bk-card-head">
+                                    <span class="bk-icon">⬇</span>
+                                    <div>
+                                      <h5>ব্যাকআপ ডাউনলোড</h5>
+                                      <p>দোকানের সব ডেটা এক JSON ফাইলে</p>
+                                    </div>
+                                  </div>
+                                  <ul class="bk-chips" id="bkTableChips"></ul>
+                                  <button class="btn gold bk-action" type="button" id="bkExport">⬇ Export JSON</button>
+                                  <p class="bk-meta" id="bkLastExport">এখনো এক্সপোর্ট করা হয়নি</p>
+                                </section>
+
+                                <section class="bk-card bk-card-warn">
+                                  <div class="bk-card-head">
+                                    <span class="bk-icon">⬆</span>
+                                    <div>
+                                      <h5>ব্যাকআপ থেকে রিস্টোর</h5>
+                                      <p>একই id-র রেকর্ড ওভাররাইট হবে</p>
+                                    </div>
+                                  </div>
+
+                                  <label class="bk-drop" id="bkDrop" for="bkImportFile">
+                                    <input type="file" id="bkImportFile" accept="application/json,.json">
+                                    <svg viewBox="0 0 24 24" class="bk-drop-icon"><path d="M12 3l4 4h-3v6h-2V7H8l4-4zM5 14h2v5h10v-5h2v7H5v-7z"/></svg>
+                                    <span class="bk-drop-title">ফাইল টেনে ছাড়ুন</span>
+                                    <span class="bk-drop-sub" id="bkFileName">অথবা ক্লিক করে বেছে নিন · .json</span>
+                                  </label>
+
+                                  <button class="btn bk-action" type="button" id="bkImport" disabled>⬆ Import</button>
+                                  <p class="bk-meta">রিস্টোরের আগে বর্তমান ব্যাকআপ ডাউনলোড করে রাখুন</p>
+                                </section>
+                              </div>
+
+                              <p class="msg" id="bkMsg"></p>
+
+                              <div class="bk-report" id="bkReport" hidden>
+                                <div class="bk-report-head">
+                                  <h5>রিস্টোর রিপোর্ট</h5>
+                                  <span class="legend">কোন টেবিলে কী হয়েছে</span>
+                                </div>
+                                <div class="table-wrap">
+                                  <table class="table">
+                                    <thead><tr><th>Table</th><th>সফল</th><th>ব্যর্থ</th><th>কারণ</th></tr></thead>
+                                    <tbody id="bkReportRows"></tbody>
+                                  </table>
+                                </div>
+                              </div>
+
+                              <p class="bk-note">ফ্রি প্ল্যানে Supabase নিজে কোনো ব্যাকআপ রাখে না। তাই মাসে অন্তত একবার <b>Export</b> চেপে ফাইলটা Google Drive বা পেনড্রাইভে রেখে দিন — ডেটা হারালে এটাই একমাত্র উদ্ধারপথ।</p>
+
+                    
+                            </article>
+          </div>
+        </div>
+        <div class="st-pane" data-st-pane="fraud" hidden>
+          <div class="st-pane-head">
+            <h3>Fraud check</h3>
+            <p>কাস্টমারের ফোন দিয়ে বাইরের API-তে যাচাই — ফাঁকা রাখলে নিজের অর্ডার হিস্ট্রি দিয়েই চলবে</p>
+          </div>
+
+          <article class="panel">
+            <div class="panel-head"><h4>API সংযোগ</h4><span class="legend">ঐচ্ছিক</span></div>
+
+            <form id="frForm" class="form-grid">
+              <div class="span2 switch-row">
+                <label class="switch"><input id="frEnabled" type="checkbox"><span>বাইরের API ব্যবহার করব</span></label>
+              </div>
+
+              <label class="field span2"><span>API URL</span>
+                <input id="frUrl" placeholder="https://api.example.com/check" autocomplete="off">
+              </label>
+
+              <label class="field"><span>Method</span>
+                <select id="frMethod"><option value="GET">GET</option><option value="POST">POST</option></select>
+              </label>
+
+              <label class="field"><span>ফোন প্যারামিটারের নাম</span>
+                <input id="frParam" placeholder="phone" autocomplete="off">
+              </label>
+
+              <label class="field"><span>API key হেডারের নাম</span>
+                <input id="frKeyHeader" placeholder="x-api-key" autocomplete="off">
+              </label>
+
+              <label class="field"><span>API key</span>
+                <input id="frKeyValue" type="password" placeholder="••••••••" autocomplete="new-password">
+              </label>
+
+              <label class="field"><span>মোট অর্ডার — রেসপন্স ফিল্ড</span>
+                <input id="frTotalPath" placeholder="data.total" autocomplete="off">
+              </label>
+
+              <label class="field"><span>বাতিল/রিটার্ন — রেসপন্স ফিল্ড</span>
+                <input id="frBadPath" placeholder="data.cancelled" autocomplete="off">
+              </label>
+
+              <div class="span2 ct-form-actions">
+                <button class="btn gold" type="submit">সেভ করুন</button>
+                <button class="btn ghost" type="button" id="frTest">টেস্ট কল</button>
+              </div>
+              <p id="frMsg" class="msg span2"></p>
+            </form>
+
+            <p class="ct-note">কল হয় ব্রাউজার থেকে — API-তে <b>CORS</b> খোলা না থাকলে ব্যর্থ হবে, তখন নিজের অর্ডার হিস্ট্রি দিয়ে ফল দেখাবে।</p>
+          </article>
+        </div>
+        </div>
+      </div>
+    </section>
+  <!-- WhatsApp compose — পাঠানোর আগে লেখা এডিট -->
+  <div class="wa-modal" id="waCompose" hidden>
+    <div class="wa-card" role="dialog" aria-modal="true" aria-labelledby="waTitle">
+      <div class="wa-head">
+        <div>
+          <h4 id="waTitle">WhatsApp মেসেজ</h4>
+          <p id="waTo" class="wa-to">—</p>
+        </div>
+        <button class="wa-x" type="button" data-wa-close aria-label="Close">&times;</button>
+      </div>
+
+      <label class="wa-label" for="waText">মেসেজ — পাঠানোর আগে নিজের মতো সাজিয়ে নিন</label>
+      <textarea id="waText" class="wa-text" rows="6" spellcheck="true"></textarea>
+
+      <p class="wa-hint" id="waHint"></p>
+
+      <div class="wa-actions">
+        <button class="btn gold" type="button" id="waSendBtn">WhatsApp-এ পাঠান</button>
+        <button class="btn ghost" type="button" id="waCopyBtn">Copy</button>
+        <button class="btn ghost" type="button" id="waResetBtn">Reset</button>
+        <button class="btn ghost" type="button" data-wa-close>Cancel</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add review -->
+  <div class="rv-modal" id="reviewModal" hidden>
+    <div class="rv-card" role="dialog" aria-modal="true" aria-labelledby="rvTitle">
+      <div class="rv-head">
+        <h4 id="rvTitle">রিভিউ যোগ করুন</h4>
+        <button class="rv-x" type="button" data-rv-close aria-label="Close">&times;</button>
+      </div>
+
+      <form id="reviewForm" class="rv-form" data-key="review">
+        <label class="field span2">
+          <span>Product <small class="muted-sm">— কোন পণ্যের রিভিউ</small></span>
+          <select id="rvProduct" required><option value="">— পণ্য বাছুন —</option></select>
+        </label>
+
+        <label class="field">
+          <span>Customer name</span>
+          <input id="rvName" placeholder="Nusrat J." required>
+        </label>
+
+        <label class="field">
+          <span>Rating</span>
+          <select id="rvRating">
+            <option value="5">★★★★★ · 5</option>
+            <option value="4">★★★★☆ · 4</option>
+            <option value="3">★★★☆☆ · 3</option>
+            <option value="2">★★☆☆☆ · 2</option>
+            <option value="1">★☆☆☆☆ · 1</option>
+          </select>
+        </label>
+
+        <label class="field span2">
+          <span>Comment</span>
+          <textarea id="rvComment" rows="4" placeholder="কাপড়ের কোয়ালিটি অসাধারণ…" required></textarea>
+        </label>
+
+        <div class="span2 rv-foot">
+          <label class="switch"><input id="rvApproved" type="checkbox" checked><span>সাথে সাথেই লাইভ দেখাবে</span></label>
+          <button class="btn gold" type="submit">Save review</button>
+          <button class="btn ghost" type="button" data-rv-close>Cancel</button>
+        </div>
+        <p class="msg span2" id="rvMsg"></p>
+      </form>
+    </div>
+  </div>
+
+  </main>
+</div>
+
+<!-- ---------- ORDER DETAIL DRAWER ---------- -->
+<div id="orderModal" class="modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-label="Order details">
+    <div class="modal-head">
+      <h3>Order details</h3>
+      <button id="orderModalClose" class="icon-btn" type="button" title="Close">✕</button>
+    </div>
+    <div id="orderModalBody" class="modal-body"></div>
+  </div>
+</div>
+
+<!-- ---------- MANUAL ORDER MODAL ---------- -->
+<div id="manualOrderModal" class="modal" hidden>
+  <div class="modal-card ops-modal" role="dialog" aria-modal="true" aria-label="Manual order">
+    <div class="modal-head">
+      <h3>নতুন অর্ডার (ম্যানুয়াল)</h3>
+      <button id="manualOrderClose" class="icon-btn" type="button" title="Close">✕</button>
+    </div>
+    <div class="modal-body">
+      <form id="manualOrderForm" class="ops-form" novalidate>
+        <div class="form-grid">
+          <label class="field"><span>কাস্টমারের নাম</span><input id="mName" placeholder="রহিমা আক্তার" autocomplete="name"></label>
+          <label class="field"><span>ফোন</span><input id="mPhone" inputmode="tel" placeholder="01712345678" autocomplete="tel"></label>
+          <label class="field span2"><span>ঠিকানা</span><input id="mAddress" placeholder="বাসা / রোড / এলাকা"></label>
+          <label class="field"><span>শহর</span><input id="mCity" placeholder="ঢাকা"></label>
+          <label class="field"><span>এলাকা</span><input id="mArea" placeholder="মিরপুর"></label>
+          <label class="field"><span>পেমেন্ট মেথড</span>
+            <select id="mPay">
+              <option value="cod">COD</option>
+              <option value="bkash">bKash</option>
+              <option value="nagad">Nagad</option>
+              <option value="bank">Bank</option>
+            </select>
+          </label>
+          <label class="field"><span>নোট</span><input id="mNote" placeholder="কল করে অর্ডার…"></label>
+        </div>
+
+        <div class="ops-picker">
+          <div class="panel-head">
+            <h4>প্রোডাক্ট যোগ করুন</h4>
+            <span id="mPickerCount" class="legend">0 lines</span>
+          </div>
+          <div class="ops-picker-row">
+            <label class="field"><span>খুঁজুন</span><input id="mProductSearch" placeholder="নাম / SKU"></label>
+            <label class="field"><span>প্রোডাক্ট</span><select id="mProductSelect"><option value="">— প্রোডাক্ট —</option></select></label>
+            <label class="field ops-size"><span>সাইজ</span><select id="mSize"><option value="">—</option></select></label>
+            <label class="field ops-qty"><span>Qty</span><input id="mQty" type="number" min="1" max="50" step="1" value="1"></label>
+            <button id="mAddLine" class="btn ghost" type="button">＋ লাইন</button>
+          </div>
+          <div class="table-wrap">
+            <table class="table ops-lines">
+              <thead><tr><th>প্রোডাক্ট</th><th>সাইজ</th><th>Qty</th><th>ইউনিট</th><th>মোট</th><th></th></tr></thead>
+              <tbody id="mLines"></tbody>
+            </table>
+          </div>
+          <p id="mLinesEmpty" class="empty" hidden>এখনো কোনো প্রোডাক্ট যোগ করা হয়নি।</p>
+        </div>
+
+        <div class="ops-totals">
+          <label class="field"><span>ডেলিভারি চার্জ (৳)</span><input id="mDeliveryFee" type="number" min="0" step="1" value="0"></label>
+          <label class="field"><span>ডিসকাউন্ট (৳)</span><input id="mDiscount" type="number" min="0" step="1" value="0"></label>
+          <div class="ops-total-box">
+            <div><span>Subtotal</span><b id="mSubtotal">৳0</b></div>
+            <div><span>Delivery</span><b id="mDeliveryPreview">৳0</b></div>
+            <div><span>Discount</span><b id="mDiscountPreview">৳0</b></div>
+            <div class="grand"><span>Total</span><b id="mTotal">৳0</b></div>
+          </div>
+        </div>
+
+        <div class="ops-actions">
+          <button id="mSubmit" class="btn gold" type="submit">অর্ডার তৈরি করুন</button>
+          <button id="mReset" class="btn ghost" type="button">Clear</button>
+        </div>
+        <p id="mMsg" class="msg"></p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ---------- SITE PAGE DRAWER ---------- -->
+<div id="ctPageModal" class="modal" hidden>
+  <div class="modal-card ct-drawer" role="dialog" aria-modal="true" aria-label="Page editor">
+    <div class="modal-head">
+      <h3 id="ctPageModalTitle">New page</h3>
+      <button id="ctPageClose" class="icon-btn" type="button" title="Close">✕</button>
+    </div>
+    <div class="modal-body">
+      <form id="ctPageForm" class="form-grid">
+        <label class="field"><span>Title</span><input id="ctPageTitle" placeholder="আমাদের সম্পর্কে"></label>
+        <label class="field"><span>Slug (create only)</span><input id="ctPageSlug" placeholder="about"></label>
+        <div class="field span2 ct-md-field">
+          <span>Body (mini-markdown)</span>
+          <textarea id="ctPageBody" rows="10" placeholder="## শিরোনাম&#10;&#10;প্যারা…&#10;&#10;- লিস্ট আইটেম&#10;&#10;**বোল্ড**"></textarea>
+          <div class="ct-md-bar">
+            <button id="ctPagePreviewBtn" class="btn ghost tiny" type="button">preview</button>
+            <small class="legend">## heading · **bold** · - list · [link](url)</small>
+          </div>
+          <div id="ctPagePreview" class="ct-md-preview" hidden></div>
+        </div>
+        <label class="field"><span>Meta title</span><input id="ctPageMetaTitle" placeholder="About ShopNoz"></label>
+        <label class="field"><span>Meta description</span><input id="ctPageMetaDesc" placeholder="160 অক্ষরের ভিতরে…"></label>
+        <div class="span2 switch-row">
+          <label class="switch"><input id="ctPageActive" type="checkbox" checked><span>Active</span></label>
+        </div>
+        <div class="span2 ct-form-actions">
+          <button class="btn gold" type="submit">Save page</button>
+          <button id="ctPageDelete" class="btn ghost" type="button" hidden>Delete</button>
+          <button id="ctPageCancel" class="btn ghost" type="button">Close</button>
+        </div>
+        <p id="ctPageEditorMsg" class="msg span2"></p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ---------- CUSTOMER CRM DRAWER ---------- -->
+<div id="crmDrawer" class="modal" hidden>
+  <div class="modal-card crm-drawer-card" role="dialog" aria-modal="true" aria-label="Customer CRM">
+    <div class="modal-head">
+      <h3 id="crmDrawerTitle">Customer</h3>
+      <button id="crmDrawerClose" class="icon-btn" type="button" title="Close">✕</button>
+    </div>
+    <div id="crmDrawerBody" class="modal-body"></div>
+  </div>
+</div>
+
+<!-- ---------- COURIER API CONFIG DRAWER ---------- -->
+<div id="crEditModal" class="modal" hidden>
+  <div class="modal-card cr-drawer" role="dialog" aria-modal="true" aria-label="Courier API config">
+    <div class="modal-head">
+      <h3 id="crEditTitle">কুরিয়ার API কনফিগ</h3>
+      <button id="crEditClose" class="icon-btn" type="button" title="Close">✕</button>
+    </div>
+    <div class="modal-body">
+      <form id="crEditForm" class="form-grid" novalidate>
+        <div class="span2 cr-sec">
+          <h4>কুরিয়ার তথ্য</h4>
+          <p class="muted-sm">ফোন ও ট্র্যাকিং টেমপ্লেট <code>couriers</code> টেবিলে সেভ হয়।</p>
+        </div>
+        <label class="field"><span>কুরিয়ার ফোন</span><input id="crPhone" inputmode="tel" placeholder="01XXXXXXXXX"></label>
+        <label class="field"><span>Tracking URL template</span><input id="crTrackingTemplate" placeholder="https://example.com/track?id={code}"></label>
+
+        <div class="span2 cr-sec">
+          <h4>API কনফিগ</h4>
+          <p class="muted-sm">কী/সিক্রেট সেভের পর আর দেখানো হয় না — শুধু শেষ ৪ অক্ষর।</p>
+        </div>
+        <label class="field span2"><span>API base URL</span><input id="crApiBase" type="url" placeholder="https://api.pathao.com" autocomplete="off"></label>
+        <label class="field"><span>Auth type</span>
+          <select id="crAuthType">
+            <option value="header">header (API key header)</option>
+            <option value="bearer">bearer (Authorization: Bearer)</option>
+            <option value="basic">basic (key:secret)</option>
+          </select>
+        </label>
+        <label class="field"><span>Auth header</span><input id="crAuthHeader" placeholder="Api-Key" autocomplete="off"></label>
+        <label class="field"><span>API key</span><input id="crApiKey" type="password" autocomplete="new-password" placeholder="খালি রাখলে অপরিবর্তিত"></label>
+        <label class="field"><span>API secret</span><input id="crApiSecret" type="password" autocomplete="new-password" placeholder="খালি রাখলে অপরিবর্তিত"></label>
+        <label class="field"><span>Store ID</span><input id="crStoreId" placeholder="store / merchant id" autocomplete="off"></label>
+        <label class="field"><span>Booking method</span>
+          <select id="crBookingMethod">
+            <option value="POST">POST</option>
+            <option value="PUT">PUT</option>
+            <option value="PATCH">PATCH</option>
+            <option value="GET">GET</option>
+          </select>
+        </label>
+        <label class="field"><span>Booking path</span><input id="crBookingPath" placeholder="/api/orders"></label>
+        <label class="field"><span>Tracking path (dot path)</span><input id="crTrackingPath" placeholder="data.consignment_id"></label>
+        <label class="field"><span>Test path (ঐচ্ছিক)</span><input id="crTestPath" placeholder="/api/auth-test"></label>
+        <label class="field"><span>Notes</span><input id="crNotes" placeholder="অভ্যন্তরীণ নোট"></label>
+        <div class="span2 switch-row">
+          <label class="switch"><input id="crEnabled" type="checkbox"><span>API বুকিং চালু (enabled)</span></label>
+        </div>
+
+        <div class="field span2 cr-json-field">
+          <span>payload_template (JSON)</span>
+          <textarea id="crPayload" rows="12" spellcheck="false" placeholder='{ "recipient_name": "{{name}}", "recipient_phone": "{{phone}}" }'></textarea>
+          <p id="crPayloadErr" class="msg cr-err" hidden></p>
+        </div>
+
+        <div class="span2 ct-form-actions">
+          <button id="crSaveBtn" class="btn gold" type="submit">সেভ করুন</button>
+          <button id="crEditCancel" class="btn ghost" type="button">বাতিল</button>
+        </div>
+        <p id="crEditMsg" class="msg span2"></p>
+      </form>
+    </div>
+  </div>
+</div>
+
+<!-- ---------- COURIER PAYLOAD PREVIEW ---------- -->
+<div id="crPreviewModal" class="modal" hidden>
+  <div class="modal-card cr-drawer" role="dialog" aria-modal="true" aria-label="Payload preview">
+    <div class="modal-head">
+      <h3 id="crPreviewTitle">Payload preview</h3>
+      <button id="crPreviewClose" class="icon-btn" type="button" title="Close">✕</button>
+    </div>
+    <div class="modal-body">
+      <div class="form-grid">
+        <label class="field"><span>টেস্ট অর্ডার</span>
+          <select id="crPreviewOrder"></select>
+          <input id="crPreviewOrderInput" placeholder="SN-SAMPLE-0001" hidden autocomplete="off">
+        </label>
+        <div class="field cr-preview-run">
+          <span>&nbsp;</span>
+          <button id="crPreviewRun" class="btn gold" type="button">Preview payload</button>
+        </div>
+      </div>
+      <p id="crPreviewMsg" class="msg"></p>
+      <pre id="crPreviewOut" class="cr-pre" hidden></pre>
+      <p class="ct-note">Dry run কুরিয়ারে কিছু পাঠায় না — শুধু endpoint ও তৈরি হওয়া JSON দেখায়। সার্ভার একটি <code>pending</code> বুকিং লগ যোগ করতে পারে। Preview করতে কুরিয়ারের API চালু (enabled) থাকতে হবে।</p>
+    </div>
+  </div>
+</div>
+
+<!-- ---------- COURIER BOOKING LOG DETAIL ---------- -->
+<div id="crBookingModal" class="modal" hidden>
+  <div class="modal-card" role="dialog" aria-modal="true" aria-label="Booking log detail">
+    <div class="modal-head">
+      <h3 id="crBookingTitle">বুকিং লগ</h3>
+      <button id="crBookingClose" class="icon-btn" type="button" title="Close">✕</button>
+    </div>
+    <div class="modal-body cr-booking-body">
+      <p id="crBookingMeta" class="muted-sm"></p>
+      <p id="crBookingError" class="msg cr-err" hidden></p>
+      <h4 class="od-title">Request</h4>
+      <pre id="crBookingReq" class="cr-pre"></pre>
+      <h4 class="od-title">Response</h4>
+      <pre id="crBookingRes" class="cr-pre"></pre>
+    </div>
+  </div>
+</div>
+
+<script type="module" src="js/admin-stock.js?v=8"></script>
+<script src="js/admin-order-region.js?v=1"></script>
+<script type="module" src="js/admin.js?v=23"></script>
+  <script src="js/admin-product-edit.js?v=5"></script>
+<script type="module" src="js/admin-cod.js?v=5"></script>
+<script type="module" src="js/admin-banners.js?v=6"></script>
+  <script type="module" src="js/admin-ops.js?v=4"></script>
+  <script type="module" src="js/admin-errors.js"></script>
+  <script type="module" src="js/admin-content.js?v=6"></script>
+<script type="module" src="js/admin-backup.js"></script>
+<script type="module" src="js/admin-settings-nav.js"></script>
+<script type="module" src="js/admin-seo-nav.js"></script>
+<script type="module" src="js/admin-sidebar.js"></script>
+<script type="module" src="js/admin-theme.js?v=3"></script>
+<script type="module" src="js/admin-notice-live.js?v=2"></script>
+<script type="module" src="js/admin-alerts.js"></script>
+  <script type="module" src="js/admin-courier.js"></script>
+  <script type="module" src="js/admin-crm.js"></script>
+  <script type="module" src="js/admin-analytics.js?v=11"></script>
+  <script type="module" src="js/admin-security.js?v=5"></script>
+  <script type="module" src="js/password-eye.js"></script>
+
+<!-- Product editor modal (add / edit) -->
+<div class="sn-modal" id="productModal" hidden>
+  <div class="sn-modal-backdrop" data-pm-close></div>
+  <div class="sn-modal-card" role="dialog" aria-modal="true" aria-labelledby="snPmTitle">
+    <div class="sn-modal-head">
+      <h3 id="snPmTitle">Add product</h3>
+      <button class="sn-modal-x" type="button" data-pm-close aria-label="Close">&times;</button>
+    </div>
+    <div class="sn-modal-body">
+      <article class="panel sn-modal-panel">
+          <div class="panel-head"><h4 id="productFormTitle">Add product</h4></div>
+          <form id="productForm" class="form-grid">
+            <label class="field"><span>Name</span><input id="pname" placeholder="Azure Snow Pakistani Set" required></label>
+            <label class="field"><span>Product code <small class="muted-sm">— Quick Details-এ দেখাবে, সার্চেও মিলবে</small></span><input id="psku" placeholder="SN-016 (খালি রাখলে অটো হবে)"></label>
+            <label class="field"><span>Price (৳)</span><input id="pprice" type="number" min="0" step="1" placeholder="3490" required></label>
+            <label class="field"><span>Old price (৳)</span><input id="pold" type="number" min="0" step="1" placeholder="4200"></label>
+            <label class="field"><span>Stock</span><input id="pstock" type="number" min="0" step="1" placeholder="12"></label>
+            <label class="field"><span>Category</span><select id="pcat"><option value="">— none —</option></select></label>
+            <label class="field"><span>Badge text</span><input id="pbadge" placeholder="New / Best seller"></label>
+            <div class="field span2 ops-image-field">
+              <span>ছবি <small class="muted-sm">— প্রথমটা মেইন ছবি, বাকিগুলো গ্যালারি</small> <span id="pImgCount" class="muted-sm"></span></span>
+
+              <div class="ops-gallery" id="pGallery">
+                <p class="ops-empty">এখনো কোনো ছবি নেই</p>
+              </div>
+
+              <div class="ops-image-row">
+                <input id="pimg" placeholder="https://… বা assets/img/…">
+                <button id="pimgAddUrl" class="btn ghost tiny" type="button">＋ URL</button>
+                <button id="pimgUploadBtn" class="btn ghost tiny" type="button">আপলোড</button>
+                <input id="pimgFile" type="file" accept="image/jpeg,image/png,image/webp" multiple hidden>
+              </div>
+
+              <small id="pimgMsg" class="ops-hint"></small>
+            </div>
+            <label class="field"><span>Sizes (comma separated)</span><input id="psizes" placeholder="M, L, XL"></label>
+            <div class="field field-colors">
+              <span>Colors <small class="muted-sm">— Quick Details-এ যেগুলো দেখাবে</small></span>
+              <input id="pcolors" type="hidden">
+              <div class="color-editor" id="colorEditor">
+                <div class="color-selected" id="colorSelected"></div>
+                <div class="color-presets" id="colorPresets"></div>
+                <div class="color-custom">
+                  <input id="colorCustomInput" type="text" placeholder="নতুন রঙের নাম (যেমন: Sea Foam)" autocomplete="off">
+                  <span class="color-hex-pick" title="রঙের কোড — swatch ঠিক এই রঙই দেখাবে">
+                    <input id="colorCustomHex" type="color" value="#96c7b4" aria-label="রঙের কোড বাছুন">
+                    <input id="colorCustomHexText" type="text" placeholder="#RRGGBB" maxlength="7" spellcheck="false" autocomplete="off" aria-label="রঙের কোড (hex)">
+                  </span>
+                  <button type="button" class="btn ghost" id="colorAddBtn">Add</button>
+                </div>
+                <p class="color-hex-help">নাম লিখে <b>Add</b> করুন — পাশের রঙ বাছাই করে বা <code>#RRGGBB</code> কোড টাইপ করে ওই রঙের আসল শেডটা ঠিক করে দিন। উপরের চিপে রঙে ক্লিক করেও কোড বদলানো যায়।</p>
+              </div>
+
+              <!-- প্রতি রঙের ছোট বর্ণনা — specs.color_notes এ জমা হয় -->
+              <div class="color-notes-wrap">
+                <span class="color-notes-title">রঙের বর্ণনা <small class="muted-sm">— প্রতিটি রঙের জন্য ছোট বর্ণনা (ঐচ্ছিক), Quick Details-এ swatch-এর নিচে দেখাবে</small></span>
+                <div class="color-notes" id="colorNotesEditor"></div>
+              </div>
+            </div>
+            <label class="field"><span>Fabric</span><input id="pfabric" placeholder="Cotton lawn / Silk"></label>
+            <label class="field"><span>Delivery time</span><input id="pdelivery" placeholder="3–5 Days"></label>
+            <label class="field"><span>COD available</span>
+              <select id="pcod">
+                <option value="yes">Yes — COD Available</option>
+                <option value="no">No — COD Not Available</option>
+              </select>
+            </label>
+            <label class="field"><span>Fit note</span><input id="pfit" placeholder="Runs true to size / relaxed fit"></label>
+            <label class="field"><span>Stretch</span>
+              <select id="pstretch">
+                <option value="">— none —</option>
+                <option value="none">none</option>
+                <option value="slight">slight</option>
+                <option value="high">high</option>
+              </select>
+            </label>
+            <label class="field span2"><span>Measurements (one "size: bust-waist-hip" per line)</span><textarea id="pmeasure" rows="3" placeholder="M: 36-28-38&#10;L: 38-30-40&#10;XL: 40-32-42"></textarea></label>
+            <label class="field span2"><span>Video URL</span><input id="pvideo" placeholder="https://… (YouTube / MP4)"></label>
+            <label class="field span2"><span>Size guide (textarea)</span><textarea id="psizeguide" rows="3" placeholder="M · Bust 38&quot; · Length 42&quot;"></textarea></label>
+            <label class="field span2"><span>Specs (one "key: value" per line)</span><textarea id="pspecs" rows="3" placeholder="Fabric: Cotton lawn&#10;Pieces: 3&#10;Care: Hand wash"></textarea></label>
+            <label class="field"><span>Sort order</span><input id="psort" type="number" step="1" placeholder="0"></label>
+            <label class="field"><span>Description</span><input id="pdesc" placeholder="Short description"></label>
+            <div class="span2 switch-row">
+              <label class="switch"><input id="pactive" type="checkbox" checked><span>Active</span></label>
+              <label class="switch"><input id="pfeatured" type="checkbox"><span>Featured</span></label>
+              <label class="switch"><input id="pnew" type="checkbox"><span>New arrival</span></label>
+            </div>
+
+            <!-- variants (product_variants) — edit mode only -->
+            <div class="span2 ct-variants" id="ctVariantsBlock">
+              <div class="panel-head ct-var-head">
+                <h4>Variants — সাইজ / কালার স্টক</h4>
+                <span class="legend">product_variants · optional</span>
+              </div>
+              <div id="ctVariantsSetup" class="setup-note" hidden></div>
+              <div id="ctColorChips" class="ct-chips"></div>
+              <div class="table-wrap">
+                <table class="table ct-var-table">
+                  <thead><tr><th>Size</th><th>Color</th><th>Stock</th><th>Price (৳)</th><th></th></tr></thead>
+                  <tbody id="ctVariantRows"></tbody>
+                </table>
+              </div>
+              <datalist id="ctSizeOptions"></datalist>
+              <datalist id="ctColorOptions"></datalist>
+              <div class="ct-var-actions">
+                <button id="ctVariantAdd" class="btn ghost tiny" type="button">＋ ভ্যারিয়েন্ট</button>
+                <span class="legend">stock ≥ 0 · price খালি থাকলে product price</span>
+              </div>
+              <p id="ctVariantMsg" class="msg"></p>
+            </div>
+
+            <button id="addProduct" class="btn gold span2" type="submit">Add product</button>
+            <p id="productMsg" class="msg span2"></p>
+          </form>
+        </article>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,16 @@
+# ডিপ্লয়ে যাবে না — শুধু লোকাল/রেপো ফাইল
+supabase/
+_shots/
+node_modules/
+.git/
+.gitignore
+deliverables/
+serve.py
+scripts/
+docs/
+snippets/
+*.md
+*.log
+*.zip
+.env
+.env.*

@@ -1,0 +1,41 @@
+# dependencies
+node_modules/
+package-lock.json
+
+# env / secrets
+.env
+.env.*
+!.env.example
+serviceAccount.json
+*.serviceaccount.json
+
+# build / tooling
+.vercel/
+.netlify/
+dist/
+build/
+
+# OS / editor
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
+
+# logs
+*.log
+npm-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+# local temp
+__pycache__/
+*.pyc
+legacy-export/
+orders.json
+users.json
+deliverables/
+
+# sensitive project files (repo PUBLIC হলে যেন না যায়)
+supabase/
+SECURITY-AUDIT.md
+serve.py

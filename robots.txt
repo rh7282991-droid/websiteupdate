@@ -1,0 +1,19 @@
+User-agent: *
+Allow: /
+
+# ব্যক্তিগত / লেনদেনের পেজ — index হবে না
+Disallow: /admin
+Disallow: /admin.html
+Disallow: /profile
+Disallow: /profile.html
+Disallow: /checkout
+Disallow: /checkout.html
+Disallow: /cart
+Disallow: /cart.html
+Disallow: /wishlist
+Disallow: /wishlist.html
+Disallow: /offline.html
+
+# সাইটম্যাপ — আসল ডোমেইনে ডিপ্লয়ের পর নিচের লাইনটার # তুলে ডোমেইন বসান
+# (robots.txt-এ Sitemap অবশ্যই পুরো URL হতে হয়, আপেক্ষিক পাথ কাজ করে না)
+Sitemap: https://shopnoz.vercel.app/sitemap.xml

@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0"><link rel="preconnect" href="https://uqldklfumjopjzizdijb.supabase.co" crossorigin>
+<title>ShopNoz | Order Tracking</title>
+<meta name="description" content="Track your ShopNoz orders — just enter your mobile number to see delivery status, timeline and payment details for all your orders in one place.">
+<meta name="theme-color" content="#1b0d16">
+<link rel="stylesheet" href="css/main.css">
+<link rel="stylesheet" href="css/products.css">
+<link rel="stylesheet" href="css/menu-premium.css?v=2">
+
+<!-- ShopNoz analytics + consent (snippet: snippets/head-analytics.html) -->
+<script>
+  window.SHOPNOZ_ANALYTICS = {
+    ga4: "",        /* "G-XXXXXXXXXX" */
+    gtm: "",        /* "GTM-XXXXXXX"  */
+    metaPixel: "",  /* "1234567890"  */
+    debug: false
+  };
+</script>
+<script src="js/analytics.js" defer></script>
+<script src="js/cookie-consent.js" defer></script>
+<script src="js/ecom-events.js" defer></script>
+
+<style>
+  /* ------------------------------------------------------------------
+     Track page — local layer only (customer-facing palette from main.css)
+     ------------------------------------------------------------------ */
+  .track-layout{
+    display:grid;
+    grid-template-columns:minmax(0,1fr);
+    gap:1.125rem;
+    align-items:start;
+    max-width:52rem;
+    margin-inline:auto;
+  }
+  .track-card{padding:1.25rem}
+  @media(min-width:640px){.track-card{padding:1.6rem}}
+
+  /* form */
+  .field{display:block;margin:0 0 .35rem}
+  .field > span{
+    display:block;margin:0 0 .45rem .2rem;
+    font-size:.74rem;font-weight:800;letter-spacing:.02em;color:var(--muted);
+  }
+  .field .field-req{color:var(--gold);font-weight:900}
+  .field input{
+    width:100%;margin:0;padding:.9rem .95rem;border-radius:.85rem;
+    border:1px solid rgba(255,255,255,.13);background:rgba(255,255,255,.055);
+    color:#fff;font:700 .95rem/1.4 Inter,"Noto Sans Bengali","Hind Siliguri",Arial,sans-serif;
+    outline:none;transition:border-color .18s ease,box-shadow .18s ease;
+    text-transform:none;
+  }
+  #phone{letter-spacing:.06em}
+  .field input::placeholder{color:#7f7f8a;font-weight:600;letter-spacing:0;text-transform:none}
+  .field input:focus{border-color:rgba(216,178,92,.55);box-shadow:0 0 0 .22rem rgba(216,178,92,.12)}
+  .field input[aria-invalid="true"]{
+    border-color:rgba(255,91,132,.55);box-shadow:0 0 0 .22rem rgba(255,91,132,.12);
+  }
+  .track-error{
+    margin:0 0 .7rem .2rem;font-size:.78rem;font-weight:800;line-height:1.5;color:#ff8fab;
+  }
+  .track-error:empty{display:none;margin:0}
+  .track-alert{
+    margin:.9rem 0 0;padding:.85rem 1rem;border-radius:.9rem;
+    border:1px solid rgba(255,91,132,.32);background:rgba(255,91,132,.10);
+    color:#ffc2d2;font-size:.85rem;font-weight:700;line-height:1.65;
+  }
+  .track-alert[hidden]{display:none}
+  .track-hint{margin:.85rem 0 0;color:#8f8f9a;font-size:.75rem;line-height:1.65}
+  .track-last{
+    margin:.9rem 0 0;padding:.55rem .75rem;border-radius:.7rem;
+    border:1px dashed rgba(216,178,92,.28);background:rgba(216,178,92,.06);
+    color:#e9d39c;font-size:.74rem;font-weight:700;line-height:1.55;
+  }
+  .track-last[hidden]{display:none}
+
+  .btn.track-submit{
+    width:100%;margin-top:.55rem;gap:.6rem;
+    background:linear-gradient(180deg,#f2d78f,#d8b25c);color:#191104;
+    border:1px solid rgba(255,236,190,.5);
+    box-shadow:0 14px 30px rgba(216,178,92,.20);
+    font-family:Inter,"Noto Sans Bengali","Hind Siliguri",Arial,sans-serif;
+  }
+  .btn.track-submit:disabled{opacity:.72;cursor:progress}
+  .spinner{
+    width:1rem;height:1rem;flex:0 0 auto;border-radius:50%;
+    border:.14rem solid rgba(25,17,4,.28);border-top-color:#191104;
+    animation:spin .8s linear infinite;
+  }
+  .spinner[hidden]{display:none}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  .track-loading{
+    display:flex;align-items:center;gap:.6rem;margin:.9rem 0 0;
+    color:#d8d8e0;font-size:.84rem;font-weight:800;
+  }
+  .track-loading[hidden]{display:none}
+  .track-loading .spinner{border-color:rgba(216,178,92,.22);border-top-color:var(--gold)}
+
+  /* result head */
+  .track-head{display:flex;align-items:flex-start;justify-content:space-between;gap:.75rem;flex-wrap:wrap}
+  .track-kicker{
+    margin:0;font-size:.68rem;font-weight:800;letter-spacing:.1em;
+    text-transform:uppercase;color:#9a9aa4;
+  }
+  .track-order-no{
+    margin:.2rem 0 0;font-size:1.3rem;line-height:1.25;letter-spacing:-.01em;
+    overflow-wrap:anywhere;
+  }
+  .track-meta{margin:.65rem 0 0;color:var(--muted);font-size:.8rem;line-height:1.7}
+  .track-sub{margin:1.3rem 0 .7rem;font-size:.95rem;letter-spacing:-.01em}
+
+  /* status chips — admin.css palette, re-declared here (admin.css not loaded) */
+  .tchip{
+    display:inline-flex;align-items:center;gap:.4rem;
+    padding:.42rem .72rem;border-radius:999px;white-space:nowrap;
+    border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);
+    color:#e9e9ef;font-size:.76rem;font-weight:900;
+  }
+  .tchip.t-pending{color:#f7cd84;background:rgba(240,182,86,.12);border-color:rgba(240,182,86,.30)}
+  .tchip.t-confirmed{color:#9fc8ff;background:rgba(88,150,255,.13);border-color:rgba(88,150,255,.30)}
+  .tchip.t-packed{color:#ffe1a8;background:rgba(240,196,96,.16);border-color:rgba(240,196,96,.36)}
+  .tchip.t-shipped{color:#c4b5ff;background:rgba(150,120,255,.14);border-color:rgba(150,120,255,.30)}
+  .tchip.t-delivered{color:#8fe6c4;background:rgba(79,209,165,.13);border-color:rgba(79,209,165,.30)}
+  .tchip.t-cancelled{color:#ffb0ac;background:rgba(242,114,108,.13);border-color:rgba(242,114,108,.30)}
+
+  /* timeline */
+  .timeline{list-style:none;margin:0;padding:0}
+  .tl-step{
+    position:relative;display:grid;grid-template-columns:.9rem minmax(0,1fr);
+    gap:.75rem;padding:0 0 1.05rem;
+  }
+  .tl-step:last-child{padding-bottom:0}
+  .tl-step::before{
+    content:"";position:absolute;left:.33rem;top:1.05rem;bottom:0;width:.1rem;
+    background:linear-gradient(180deg,rgba(216,178,92,.45),rgba(255,255,255,.07));
+  }
+  .tl-step:last-child::before{display:none}
+  .tl-dot{
+    width:.75rem;height:.75rem;margin-top:.22rem;border-radius:50%;
+    background:#16161a;border:.12rem solid rgba(216,178,92,.45);
+    box-shadow:0 0 0 .2rem rgba(216,178,92,.05);
+  }
+  .tl-step.is-latest .tl-dot{
+    background:var(--gold);border-color:#f4d987;
+    box-shadow:0 0 0 .22rem rgba(216,178,92,.16),0 0 1rem rgba(216,178,92,.5);
+  }
+  .tl-title{margin:0;font-size:.88rem;font-weight:900;line-height:1.45}
+  .tl-step.is-latest .tl-title{color:#f4d987}
+  .tl-note{margin:.15rem 0 0;color:#c9c9d2;font-size:.79rem;line-height:1.6;overflow-wrap:anywhere}
+  .tl-time{margin:.2rem 0 0;color:#8b8b95;font-size:.72rem;font-weight:700;letter-spacing:.01em}
+
+  /* items */
+  .track-item{
+    display:grid;grid-template-columns:3.5rem minmax(0,1fr) auto;
+    gap:.75rem;align-items:center;padding:.65rem;
+    border:1px solid rgba(255,255,255,.09);border-radius:1rem;
+    background:rgba(255,255,255,.04);
+  }
+  .track-item + .track-item{margin-top:.55rem}
+  .track-thumb{
+    width:3.5rem;height:4.25rem;border-radius:.7rem;object-fit:cover;
+    background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.07);
+  }
+  .track-thumb-ph{
+    display:grid;place-items:center;text-align:center;padding:.25rem;
+    color:#8b8b95;font-size:.6rem;font-weight:800;line-height:1.3;
+  }
+  .track-item h4{margin:0 0 .22rem;font-size:.88rem;font-weight:800;line-height:1.4;overflow-wrap:anywhere}
+  .ti-meta{margin:0;color:var(--muted);font-size:.72rem;font-weight:700;line-height:1.6}
+  .ti-line{font-size:.9rem;font-weight:900;color:#f4d987;white-space:nowrap}
+  .track-items-empty{margin:0;color:#8f8f9a;font-size:.8rem}
+
+  /* money */
+  .money{
+    margin-top:1.1rem;padding:.95rem 1rem;border-radius:1rem;
+    border:1px solid rgba(255,255,255,.10);background:rgba(255,255,255,.035);
+    display:grid;gap:.5rem;
+  }
+  .money-row{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;font-size:.87rem;color:#d5d5dd}
+  .money-row b,.money-row > span:last-child{font-weight:900;color:#fff;white-space:nowrap}
+  .mr-label small{display:block;margin-top:.1rem;font-size:.68rem;font-weight:700;color:#8f8f9a}
+  .money-row.total{
+    margin-top:.15rem;padding-top:.65rem;border-top:1px dashed rgba(255,255,255,.16);
+    font-size:1rem;font-weight:900;color:#fff;
+  }
+  .money-row.total > span:last-child{color:#f4d987;font-size:1.12rem}
+  .money-row.discount > span:last-child{color:#8fe6c4}
+
+  .pay-line{
+    display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;
+    margin-top:1rem;padding:.8rem .95rem;border-radius:.9rem;
+    border:1px solid rgba(216,178,92,.22);background:rgba(216,178,92,.07);
+    font-size:.83rem;color:#e9d39c;font-weight:800;
+  }
+  .pay-line b{color:#fff;font-weight:900}
+  .pay-line .pay-method{color:#c9c9d2;font-weight:700}
+
+  /* ---------------- multiple orders ---------------- */
+  .tord-list{display:grid;gap:.85rem;margin-top:.9rem}
+  .tord{
+    border:1px solid rgba(255,255,255,.10);border-radius:1rem;
+    background:rgba(255,255,255,.035);padding:.95rem 1rem;
+  }
+  .tord.is-focus{border-color:rgba(216,178,92,.55);box-shadow:0 0 0 .18rem rgba(216,178,92,.10)}
+  .tord-head{display:flex;align-items:flex-start;justify-content:space-between;gap:.75rem;flex-wrap:wrap}
+  .tord-kicker{
+    margin:0;font-size:.64rem;font-weight:800;letter-spacing:.1em;
+    text-transform:uppercase;color:#9a9aa4;
+  }
+  .tord-no{
+    margin:.15rem 0 0;font-size:1.08rem;line-height:1.3;font-weight:900;
+    letter-spacing:-.01em;overflow-wrap:anywhere;
+  }
+  .tord-when{margin:.25rem 0 0;color:#8b8b95;font-size:.72rem;font-weight:700}
+  .tord-sum{
+    margin:.6rem 0 0;color:#d7d7df;font-size:.82rem;font-weight:800;line-height:1.6;
+  }
+  .tord-toggle{
+    display:flex;align-items:center;justify-content:space-between;gap:.5rem;
+    width:100%;margin-top:.7rem;padding:.62rem .8rem;border-radius:.75rem;
+    border:1px solid rgba(216,178,92,.24);background:rgba(216,178,92,.07);
+    color:#f4d987;font:900 .8rem/1.4 Inter,"Noto Sans Bengali","Hind Siliguri",Arial,sans-serif;
+    cursor:pointer;
+  }
+  .tord-toggle:hover{background:rgba(216,178,92,.12)}
+  .tord-caret{transition:transform .18s ease;display:inline-block}
+  .tord.is-open .tord-caret{transform:rotate(180deg)}
+  .tord-body{margin-top:.75rem;padding-top:.75rem;border-top:1px dashed rgba(255,255,255,.12)}
+  .tord-body[hidden]{display:none}
+  .tord-link{color:#f4d987;font-weight:800;text-decoration:underline}
+  .tord-body .track-sub:first-of-type{margin-top:.35rem}
+  .tord-body .track-sub--first{margin-top:.9rem}
+  .tord-body .tdet + .track-sub{margin-top:1.15rem}
+  /* ---- অর্ডার ডিটেইল গ্রিড (নাম / ফোন / বিভাগ / জেলা / ঠিকানা) ---- */
+  .tdet{
+    display:grid;grid-template-columns:1fr;gap:0;margin:.1rem 0 0;
+    border:1px solid rgba(255,255,255,.10);border-radius:.85rem;overflow:hidden;
+    background:rgba(255,255,255,.025)
+  }
+  .tdet-row{
+    display:grid;grid-template-columns:minmax(88px,30%) minmax(0,1fr);
+    gap:.55rem .8rem;align-items:start;padding:.55rem .85rem;
+    border-top:1px solid rgba(255,255,255,.065)
+  }
+  .tdet-row:first-child{border-top:0}
+  .tdet-k{
+    color:var(--muted);font-size:.68rem;font-weight:800;letter-spacing:.06em;
+    text-transform:uppercase;line-height:1.5;padding-top:.06rem
+  }
+  .tdet-v{color:#ededf2;font-size:.82rem;font-weight:700;line-height:1.6;overflow-wrap:anywhere;word-break:break-word}
+  .tdet-courier{margin-top:.75rem}
+  body.light-mode .tdet{background:rgba(0,0,0,.02);border-color:rgba(0,0,0,.10)}
+  body.light-mode .tdet-row{border-top-color:rgba(0,0,0,.07)}
+  body.light-mode .tdet-v{color:#14141a}
+  @media (min-width:640px){
+    .tdet-row{grid-template-columns:150px minmax(0,1fr)}
+  }
+  body.light-mode .tord{background:#fff;border-color:rgba(0,0,0,.1)}
+  body.light-mode .tord-no{color:#111}
+  body.light-mode .tord-sum{color:#333}
+  body.light-mode .tord-toggle{background:rgba(169,126,31,.08);color:#8a6415}
+
+  .privacy-note{
+    margin:1rem 0 0;padding-top:.85rem;border-top:1px solid rgba(255,255,255,.08);
+    color:#96969f;font-size:.75rem;line-height:1.65;
+  }
+
+  .track-help{display:grid;gap:.6rem}
+  .track-help p{margin:0;color:var(--muted);font-size:.82rem;line-height:1.65}
+  .track-help a{
+    display:inline-flex;align-items:center;justify-content:center;gap:.5rem;
+    padding:.8rem 1rem;border-radius:.85rem;text-decoration:none;
+    border:1px solid rgba(216,178,92,.28);background:rgba(216,178,92,.08);
+    color:#f4d987;font-weight:900;font-size:.85rem;
+  }
+  body.light-mode .field input{background:#fff;color:#111;border-color:rgba(0,0,0,.12)}
+  body.light-mode .field input::placeholder{color:#7a7a84}
+  body.light-mode .track-item{background:#fff;border-color:rgba(0,0,0,.1)}
+  body.light-mode .track-item h4,
+  body.light-mode .money-row{color:#222}
+  body.light-mode .money-row b,
+  body.light-mode .money-row > span:last-child,
+  body.light-mode .money-row.total{color:#111}
+  body.light-mode .money-row.total > span:last-child{color:#a97e1f}
+  body.light-mode .money{background:#faf7f0;border-color:rgba(0,0,0,.1)}
+  body.light-mode .tl-note{color:#444}
+</style>
+
+<!-- ShopNoz SEO / PWA (additions only; description + theme-color আগেই ছিল) -->
+<link rel="canonical" href="https://shopnoz.vercel.app/track">
+<link rel="manifest" href="manifest.webmanifest">
+<meta property="og:site_name" content="ShopNoz">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Order Tracking | ShopNoz">
+<meta property="og:description" content="Check the latest status and delivery updates for your ShopNoz order with your mobile number.">
+<meta property="og:url" content="https://shopnoz.vercel.app/track">
+<meta property="og:image" content="https://shopnoz.vercel.app/assets/img/shopnoz-premium-banner-1.webp">
+<meta property="og:image:alt" content="ShopNoz premium collection">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Order Tracking | ShopNoz">
+<meta name="twitter:description" content="Check the latest status and delivery updates for your ShopNoz order with your mobile number.">
+<meta name="twitter:image" content="https://shopnoz.vercel.app/assets/img/shopnoz-premium-banner-1.webp">
+<script type="application/ld+json" id="sn-ld-org" data-shopnoz-seo="baseline">{"@context":"https://schema.org","@type":"Organization","@id":"https://shopnoz.vercel.app/#organization","name":"ShopNoz","url":"https://shopnoz.vercel.app/","logo":"https://shopnoz.vercel.app/assets/img/shopnoz-logo.png","image":"https://shopnoz.vercel.app/assets/img/shopnoz-premium-banner-1.webp","description":"ShopNoz — an online collection of premium Pakistani and Indian dresses in Bangladesh.","contactPoint":[{"@type":"ContactPoint","telephone":"+8801719286390","contactType":"customer support","areaServed":"BD","availableLanguage":["bn","en"]}],"sameAs":["https://wa.me/8801719286390"]}</script>
+<script type="application/ld+json" id="sn-ld-website" data-shopnoz-seo="baseline">{"@context":"https://schema.org","@type":"WebSite","@id":"https://shopnoz.vercel.app/#website","name":"ShopNoz","url":"https://shopnoz.vercel.app/","inLanguage":"bn","publisher":{"@id":"https://shopnoz.vercel.app/#organization"},"potentialAction":{"@type":"SearchAction","target":{"@type":"EntryPoint","urlTemplate":"https://shopnoz.vercel.app/search.html?q={search_term_string}"},"query-input":"required name=search_term_string"}}</script>
+<script src="js/seo.js?v=3" defer></script>
+<script src="js/pwa.js?v=3" defer></script>
+<link rel="stylesheet" href="css/feedback.css?v=2">
+<link rel="stylesheet" href="css/nav-icons.css?v=2">
+<link rel="stylesheet" href="css/page-hero.css?v=2">
+<script src="js/sn-feedback.js?v=2"></script>
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/img/favicon-48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="assets/img/favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/img/favicon-192.png">
+<link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon-180.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&display=swap"></noscript>
+</head>
+<body><script>
+/* থিম ফ্ল্যাশ ফিক্স — পেইন্ট হওয়ার আগেই সেভ করা থিম বসানো হয় (কোনো কালো ঝলক নেই) */
+(function(){try{
+  var t=localStorage.getItem("shopnoz-theme");
+  if(t==="light"){
+    document.body.classList.add("light-mode");
+    document.documentElement.classList.add("light-mode");
+    document.documentElement.style.backgroundColor="#f5f5f7";
+    document.addEventListener("DOMContentLoaded",function(){
+      var b=document.querySelector(".theme-toggle");
+      if(b)b.textContent="\u2600";
+    });
+    document.documentElement.style.colorScheme="light";
+  }else{
+    document.documentElement.style.backgroundColor="#050505";
+    document.documentElement.style.colorScheme="dark";
+  }
+}catch(e){}})();
+</script>
+<div class="wrap">
+
+<header class="topbar">
+  <a aria-label='ShopNoz Home' class='sn-brand' href='index.html'>
+  <span class="sn-brand-mark"><img class="sn-brand-img" src="assets/img/shopnoz-logo-160.webp" alt="ShopNoz Logo" width="160" height="225" decoding="async" fetchpriority="high"></span>
+  <span class="sn-brand-text">Shop<span>Noz</span></span>
+</a><div class="icons">
+    <a class='icon' href='search.html' aria-label='Search'>⌕</a>
+    <button class="icon theme-toggle" type="button" onclick="toggleTheme(event)">☾</button>
+    <button class="icon menu" type="button" onclick="openPremiumMenu(event)">☰</button>
+  </div>
+</header>
+
+
+<section class="page-hero compact">
+  <div class="badge">Order Tracking</div>
+  <h1>Track Your <b>Order</b></h1>
+  <p class="sub">Just enter the mobile number you used to order — if there are multiple orders on this number, you will see the status, items and payment details for all of them together.</p>
+</section>
+
+<div class="track-layout track-layout--single" id="trackLayout">
+
+  <!-- ---------------------------------------------------------- form -->
+  <section class="page-card track-card" aria-labelledby="trackFormTitle">
+    <h2 class="section-title" id="trackFormTitle" style="margin-top:0;font-size:1.35rem">Enter Order Details</h2>
+
+    <form id="trackForm" novalidate autocomplete="off">
+      <label class="field" for="phone">
+        <span>Mobile Number <b class="field-req">*</b></span>
+        <input id="phone" name="phone" type="tel" inputmode="numeric"
+               placeholder="01XXXXXXXXX" autocomplete="tel" maxlength="16"
+               required aria-describedby="phoneError">
+      </label>
+      <p class="track-error" id="phoneError" role="alert" aria-live="polite"></p>
+
+      <button class="btn track-submit" id="trackBtn" type="submit">
+        <span class="spinner" id="trackSpinner" hidden aria-hidden="true"></span>
+        <span id="trackBtnLabel">Track Order</span>
+      </button>
+
+      <p class="track-hint">Enter the mobile number used to place the order. If there are multiple orders on the same number, all of them will be shown.</p>
+      <p class="track-last" id="orderNote" hidden></p>
+    </form>
+
+    <p class="track-loading" id="trackLoading" hidden aria-live="polite">
+      <span class="spinner" aria-hidden="true"></span>
+      <span>Looking up your order…</span>
+    </p>
+
+    <div class="track-alert" id="trackError" role="alert" aria-live="assertive" hidden></div>
+
+    <div class="page-card" id="trackEmpty" style="margin-top:1.1rem;padding:1rem;background:rgba(255,255,255,.03)">
+      <p class="track-hint" style="margin:0">Tracking starts as soon as the order is confirmed. For a brand-new order, please check again in a little while.</p>
+    </div>
+  </section>
+
+  <!-- --------------------------------------------------------- result -->
+  <section class="page-card track-card" id="trackResult" hidden aria-labelledby="resultTitle">
+    <div class="track-head">
+      <div>
+        <p class="track-kicker">Tracking Result</p>
+        <h2 class="track-order-no" id="resultTitle">Your Orders</h2>
+      </div>
+      <span class="tchip" id="resultCount" hidden></span>
+    </div>
+    <p class="track-meta" id="resultSummary"></p>
+
+    <div class="tord-list" id="trackOrders"></div>
+
+    <p class="privacy-note">🔒 For security, your name and address are partially hidden. Viewing someone else's orders with their phone number is not appropriate — please view only your own orders or orders you have permission to see.</p>
+  </section>
+
+  <!-- ----------------------------------------------------------- help -->
+  <section class="page-card track-card track-help" aria-label="Help">
+    <h2 class="section-title" style="margin-top:0;font-size:1.2rem">Need Help?</h2>
+    <p>Having trouble with tracking or need to change something in your order? Message us with your order number.</p>
+    <a href="https://wa.me/8801719286390" target="_blank" rel="noopener">Message Us on WhatsApp</a>
+  </section>
+
+</div>
+</div>
+
+<nav class="bottom">
+  <div class="bottom-inner">
+    <a class='navitem' href='index.html'><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10.6 12 4l8 6.6"/><path d="M6.2 9.9V19h11.6V9.9"/><path d="M10 19v-4.4h4V19"/></svg></i><span>Home</span></a>
+    <a class='navitem' href='products.html'><i><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3.6" y="3.6" width="7" height="7" rx="1.6"/><rect x="13.4" y="3.6" width="7" height="7" rx="1.6"/><rect x="3.6" y="13.4" width="7" height="7" rx="1.6"/><rect x="13.4" y="13.4" width="7" height="7" rx="1.6"/></svg></i><span>Category</span></a>
+    <a class="float" href="https://wa.me/8801719286390" aria-label="WhatsApp Message"></a>
+    <a class='navitem' href='cart.html'><span class="cart-nav-icon"><i><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6.2 8h11.6l1 11.2H5.2L6.2 8Z"/><path d="M9.2 8V6.4a2.8 2.8 0 0 1 5.6 0V8"/></svg></i><span id="cartCount">0</span></span><span>Cart</span></a>
+    <a class='navitem' href='profile.html'><i><svg class="profile-user-svg" viewBox="0 0 24 24" aria-hidden="true">
+  <path d="M12 12.4c2.35 0 4.25-1.9 4.25-4.25S14.35 3.9 12 3.9s-4.25 1.9-4.25 4.25 1.9 4.25 4.25 4.25Z"/>
+  <path d="M4.8 20.1c1.35-3.35 4-5.05 7.2-5.05s5.85 1.7 7.2 5.05"/>
+ </svg></i><span>Profile</span></a>
+  </div>
+</nav>
+
+
+
+<footer class="sn-footer" style="margin:34px 0 12px;padding-top:16px;border-top:1px solid rgba(127,127,127,.22)">
+  <nav class="sn-footer-links" aria-label="Information and Support" style="display:flex;flex-wrap:wrap;gap:6px 18px;justify-content:center;font-size:13px;line-height:1.9;text-align:center">
+    <a href="page.html?slug=about" style="color:inherit;opacity:.74;text-decoration:none">About Us</a>
+    <a href="page.html?slug=faq" style="color:inherit;opacity:.74;text-decoration:none">FAQ</a>
+    <a href="page.html?slug=contact" style="color:inherit;opacity:.74;text-decoration:none">Contact</a>
+    <a href="page.html?slug=policy" style="color:inherit;opacity:.74;text-decoration:none">Return Policy</a>
+    <a href="track.html" style="color:inherit;opacity:.74;text-decoration:none">Order Tracking</a>
+  </nav>
+</footer>
+
+<div class="premium-menu" id="premiumMenu">
+  <div class="menu-panel">
+    <div class="menu-head">
+      <h2>Menu</h2>
+      <button class="menu-close" type="button" onclick="closePremiumMenu(event)">×</button>
+    </div>
+    <div class="menu-links">
+      <a class='menu-link' href='index.html'>Home</a>
+      <a class='menu-link' href='products.html'>Collection</a>
+      <a class='menu-link' href='wishlist.html'>Wishlist <span class="menu-count" id="wishlistCount">0</span></a>
+      <a class='menu-link' href='cart.html'>Cart <span class="menu-count" id="menuCartCount">0</span></a>
+      <a class='menu-link' href='track.html'>Order Tracking</a>
+      <a class='menu-link' href='profile.html'>My Account</a>
+    </div>
+    <div class="menu-footer-brand">ShopNoz Premium Fashion</div>
+  </div>
+</div>
+
+<script src="js/toggletheme-2.js?v=4"></script>
+<script src="js/cart-wishlist-final-fix.js?v=5"></script>
+<script src="js/openpremiummenu-2.js"></script>
+<script src="js/admin-order-region.js?v=1" defer></script>
+<script type="module" src="js/track.js?v=8"></script>
+
+<script type="module" src="js/notice-bar.js?v=5"></script>
+<script type="module" src="js/social-footer.js?v=3"></script>
+</body>
+</html>

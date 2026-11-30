@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1.0"><link rel="preconnect" href="https://uqldklfumjopjzizdijb.supabase.co" crossorigin>
+<title>ShopNoz | Offline</title>
+<meta name="theme-color" content="#1b0d16">
+<meta name="robots" content="noindex,follow">
+<link rel="stylesheet" href="/css/main.css">
+<link rel="manifest" href="/manifest.webmanifest">
+<style>
+  .offline-wrap{max-width:560px;margin:0 auto;padding:48px 18px 120px}
+  .offline-logo{width:64px;height:64px;border-radius:18px;object-fit:cover;display:block;margin:0 auto 18px;border:1px solid rgba(216,178,92,.35);background:#1b0d16}
+  .offline-card{border:1px solid var(--line);background:linear-gradient(180deg,rgba(255,255,255,.07),rgba(255,255,255,.025));border-radius:26px;padding:26px 22px;text-align:center}
+  .offline-card h1{margin:0 0 10px;font-size:22px;letter-spacing:-.3px}
+  .offline-card p{margin:0 0 20px;color:var(--muted);line-height:1.7;font-size:15px}
+  .offline-btn{display:inline-block;padding:14px 26px;border-radius:15px;border:1px solid rgba(216,178,92,.35);background:rgba(216,178,92,.12);color:#f4d987;font-weight:900;text-decoration:none;cursor:pointer;font-size:15px}
+  .offline-home{display:block;margin-top:14px;color:var(--muted);text-decoration:none;font-size:13px}
+</style>
+<link rel="stylesheet" href="css/feedback.css?v=2">
+<link rel="stylesheet" href="css/nav-icons.css?v=2">
+<script src="js/sn-feedback.js?v=2"></script>
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="assets/img/favicon-48.png">
+<link rel="icon" type="image/png" sizes="96x96" href="assets/img/favicon-96.png">
+<link rel="icon" type="image/png" sizes="192x192" href="assets/img/favicon-192.png">
+<link rel="shortcut icon" type="image/x-icon" href="favicon.ico">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/img/apple-touch-icon-180.png">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600;700&display=swap"></noscript>
+</head>
+<body><script>
+/* থিম ফ্ল্যাশ ফিক্স — পেইন্ট হওয়ার আগেই সেভ করা থিম বসানো হয় (কোনো কালো ঝলক নেই) */
+(function(){try{
+  var t=localStorage.getItem("shopnoz-theme");
+  if(t==="light"){
+    document.body.classList.add("light-mode");
+    document.documentElement.classList.add("light-mode");
+    document.documentElement.style.backgroundColor="#f5f5f7";
+    document.addEventListener("DOMContentLoaded",function(){
+      var b=document.querySelector(".theme-toggle");
+      if(b)b.textContent="\u2600";
+    });
+    document.documentElement.style.colorScheme="light";
+  }else{
+    document.documentElement.style.backgroundColor="#050505";
+    document.documentElement.style.colorScheme="dark";
+  }
+}catch(e){}})();
+</script>
+<div class="offline-wrap">
+  <img class="offline-logo" src="/assets/img/shopnoz-logo.png" alt="ShopNoz Logo" decoding="async" loading="lazy">
+  <div class="offline-card">
+    <h1>No internet connection</h1>
+    <p>You are offline right now. Try again when your connection returns — your cart and wishlist will be saved.</p>
+    <a class="offline-btn" href="/offline.html" onclick="location.reload();return false;">Try Again</a>
+    <a class="offline-home" href="/">Back to Home</a>
+  </div>
+</div>
+<script>
+  document.addEventListener("DOMContentLoaded", function () {
+    try { window.addEventListener("online", function () { location.reload(); }); } catch (e) {}
+  });
+</script>
+</body>
+</html>
