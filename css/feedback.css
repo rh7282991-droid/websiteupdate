@@ -1,0 +1,173 @@
+/* ============================================================
+   ShopNoz — Premium feedback popup
+   ------------------------------------------------------------
+   Success / Failed / Notice — গ্লাস কার্ড, অ্যানিমেটেড আইকন,
+   প্রগ্রেস বার। সাইটের সব টোস্ট আর alert() এখান দিয়েই যায়।
+   ============================================================ */
+
+.sn-fb-wrap {
+  position: fixed;
+  top: max(16px, env(safe-area-inset-top, 16px));
+  left: 50%;
+  transform: translateX(-50%);
+  z-index: 10050;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 10px;
+  width: min(94vw, 430px);
+  pointer-events: none;
+}
+
+.sn-fb {
+  position: relative;
+  width: 100%;
+  display: flex;
+  align-items: flex-start;
+  gap: 12px;
+  padding: 14px 42px 15px 14px;
+  border-radius: 18px;
+  overflow: hidden;
+  pointer-events: auto;
+  background: linear-gradient(155deg, rgba(30, 21, 27, .97), rgba(13, 9, 13, .985));
+  border: 1px solid rgba(216, 178, 92, .30);
+  box-shadow:
+    0 24px 60px rgba(0, 0, 0, .58),
+    0 2px 0 rgba(255, 255, 255, .05) inset,
+    0 0 0 1px rgba(0, 0, 0, .35);
+  color: #f7ead0;
+  opacity: 0;
+  transform: translateY(-18px) scale(.97);
+  transition: opacity .30s ease, transform .42s cubic-bezier(.22, 1, .36, 1);
+  will-change: transform, opacity;
+}
+
+.sn-fb.is-in { opacity: 1; transform: none; }
+.sn-fb.is-out { opacity: 0; transform: translateY(-12px) scale(.98); }
+
+/* আইকন */
+.sn-fb-ico {
+  flex: 0 0 38px;
+  width: 38px;
+  height: 38px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  position: relative;
+}
+.sn-fb-ico svg { width: 21px; height: 21px; display: block; }
+.sn-fb-ico svg path,
+.sn-fb-ico svg circle {
+  stroke-width: 2.4;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  fill: none;
+  stroke: currentColor;
+  stroke-dasharray: 40;
+  stroke-dashoffset: 40;
+  animation: snFbDraw .55s .12s ease forwards;
+}
+@keyframes snFbDraw { to { stroke-dashoffset: 0; } }
+
+.sn-fb.is-ok .sn-fb-ico {
+  color: #9df3c6;
+  background: radial-gradient(circle at 30% 25%, rgba(140, 255, 200, .28), rgba(44, 168, 118, .16));
+  border: 1px solid rgba(86, 226, 164, .42);
+  box-shadow: 0 0 0 6px rgba(63, 211, 155, .08);
+}
+.sn-fb.is-err .sn-fb-ico {
+  color: #ffb3ad;
+  background: radial-gradient(circle at 30% 25%, rgba(255, 170, 165, .26), rgba(190, 58, 50, .18));
+  border: 1px solid rgba(242, 114, 108, .45);
+  box-shadow: 0 0 0 6px rgba(242, 114, 108, .09);
+}
+.sn-fb.is-info .sn-fb-ico {
+  color: #ffe0a3;
+  background: radial-gradient(circle at 30% 25%, rgba(255, 226, 160, .26), rgba(190, 150, 50, .16));
+  border: 1px solid rgba(216, 178, 92, .45);
+  box-shadow: 0 0 0 6px rgba(216, 178, 92, .08);
+}
+
+/* লেখা */
+.sn-fb-body { min-width: 0; flex: 1; }
+.sn-fb-title {
+  font: 800 13px/1.25 Inter, "Segoe UI", system-ui, sans-serif;
+  letter-spacing: .5px;
+  text-transform: uppercase;
+  color: #f3d69a;
+}
+.sn-fb.is-ok .sn-fb-title { color: #9df3c6; }
+.sn-fb.is-err .sn-fb-title { color: #ffb3ad; }
+
+.sn-fb-msg {
+  margin-top: 4px;
+  font: 500 13px/1.5 Inter, "Segoe UI", system-ui, sans-serif;
+  color: #efe6d6;
+  opacity: .92;
+  word-break: break-word;
+}
+
+/* বন্ধ */
+.sn-fb-x {
+  position: absolute;
+  top: 8px;
+  right: 8px;
+  width: 26px;
+  height: 26px;
+  padding: 0;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .06);
+  color: #cfc6b8;
+  font-size: 15px;
+  line-height: 1;
+  cursor: pointer;
+  transition: .2s;
+}
+.sn-fb-x:hover { background: rgba(255, 255, 255, .14); color: #fff; }
+
+/* প্রগ্রেস বার */
+.sn-fb-bar {
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 2px;
+  width: 100%;
+  transform-origin: left center;
+  background: linear-gradient(90deg, rgba(216, 178, 92, .35), #f0c169, rgba(216, 178, 92, .35));
+  animation: snFbBar linear forwards;
+}
+.sn-fb.is-ok .sn-fb-bar { background: linear-gradient(90deg, rgba(63, 211, 155, .35), #5ce2a4, rgba(63, 211, 155, .35)); }
+.sn-fb.is-err .sn-fb-bar { background: linear-gradient(90deg, rgba(242, 114, 108, .35), #f2726c, rgba(242, 114, 108, .35)); }
+@keyframes snFbBar { from { transform: scaleX(1); } to { transform: scaleX(0); } }
+
+/* light theme */
+body.light-mode .sn-fb,
+.light-mode .sn-fb {
+  background: linear-gradient(155deg, #fffdf8, #f7f1e6);
+  border-color: rgba(184, 138, 50, .34);
+  color: #3a2408;
+  box-shadow: 0 24px 54px rgba(68, 44, 12, .22), 0 1px 0 #fff inset;
+}
+body.light-mode .sn-fb-msg,
+.light-mode .sn-fb-msg { color: #4a3418; }
+body.light-mode .sn-fb-title,
+.light-mode .sn-fb-title { color: #8a5c10; }
+body.light-mode .sn-fb.is-ok .sn-fb-title,
+.light-mode .sn-fb.is-ok .sn-fb-title { color: #1f6b52; }
+body.light-mode .sn-fb.is-err .sn-fb-title,
+.light-mode .sn-fb.is-err .sn-fb-title { color: #a32d27; }
+body.light-mode .sn-fb-x,
+.light-mode .sn-fb-x { background: rgba(0, 0, 0, .05); color: #6b5640; }
+
+@media (max-width: 560px) {
+  .sn-fb-wrap { top: 12px; width: calc(100vw - 24px); }
+  .sn-fb { padding: 12px 38px 13px 12px; border-radius: 16px; }
+  .sn-fb-msg { font-size: 12.5px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .sn-fb, .sn-fb-bar, .sn-fb-ico svg path, .sn-fb-ico svg circle { animation: none !important; transition: none !important; }
+}

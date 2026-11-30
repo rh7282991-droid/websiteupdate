@@ -1,0 +1,121 @@
+/* ============================================================
+   ShopNoz — Quick Details ছবির গ্যালারি + থাম্বনেইল স্ট্রিপ
+   ------------------------------------------------------------
+   সাইটে আগে থেকেই .shopnoz-modal-gallery (মেইন ছবি + ‹ › তীর +
+   থাম্বনেইল) স্ক্রিপ্ট আছে, কিন্তু `.demo-modal-img img{width:100%}`
+   রুলটা স্পেসিফিসিটিতে বেশি হওয়ায় থাম্বনেইলগুলো পুরো প্রস্থ জুড়ে
+   বিশাল হয়ে যাচ্ছিল। এখানে শুধু গ্যালারির ভিতরের এলিমেন্টগুলো
+   সঠিক মাপে বাঁধা হয়েছে — মডালের বাকি কিছু বদলায় না।
+   ============================================================ */
+
+/* মেইন ছবির বক্স: উপরে বড় ছবি, নিচে ছোট ছবির স্ট্রিপ */
+.demo-modal-img .shopnoz-modal-gallery{
+  display:flex;
+  flex-direction:column;
+  height:100%;
+  gap:0;
+}
+
+.demo-modal-img .shopnoz-modal-gallery-main{
+  position:relative;
+  flex:1 1 auto;
+  min-height:0;
+  overflow:hidden;
+  border-radius:22px 22px 12px 12px;
+}
+
+.demo-modal-img .shopnoz-modal-gallery-main img,
+.demo-modal-img #shopnozGalleryMainImage{
+  width:100% !important;
+  height:100% !important;
+  max-height:none !important;
+  object-fit:cover;
+  display:block;
+}
+
+/* ---------- থাম্বনেইল স্ট্রিপ ---------- */
+.demo-modal-img .shopnoz-modal-gallery-thumbs{
+  flex:0 0 auto;
+  display:flex;
+  align-items:center;
+  gap:8px;
+  width:100%;
+  max-width:100%;
+  box-sizing:border-box;
+  margin:8px 0 0;
+  padding:2px 2px 8px;
+  overflow-x:auto;
+  overscroll-behavior-x:contain;
+  scrollbar-width:thin;
+  scrollbar-color:rgba(244,217,135,.55) transparent;
+  -webkit-overflow-scrolling:touch;
+}
+
+.demo-modal-img .shopnoz-modal-gallery-thumbs::-webkit-scrollbar{height:6px}
+.demo-modal-img .shopnoz-modal-gallery-thumbs::-webkit-scrollbar-thumb{
+  background:rgba(244,217,135,.5);
+  border-radius:99px;
+}
+
+.demo-modal-img .shopnoz-modal-gallery-thumb{
+  flex:0 0 auto !important;
+  width:64px !important;
+  height:84px !important;
+  max-height:84px !important;
+  border-radius:8px;
+  border:2px solid transparent;
+  object-fit:cover;
+  opacity:.78;
+  cursor:pointer;
+  display:block;
+  background:#1a1a1a;
+  transition:opacity .2s ease, border-color .2s ease, transform .2s ease;
+}
+
+.demo-modal-img .shopnoz-modal-gallery-thumb:hover{
+  opacity:1;
+  filter:brightness(1.08);
+}
+
+.demo-modal-img .shopnoz-modal-gallery-thumb:active{
+  transform:scale(.97);
+}
+
+.demo-modal-img .shopnoz-modal-gallery-thumb.active{
+  border-color:#f4d987;
+  opacity:1;
+}
+
+.demo-modal-img .shopnoz-modal-gallery-thumb:focus-visible{
+  outline:2px solid rgba(244,217,135,.85);
+  outline-offset:2px;
+}
+
+/* লাইট থিম */
+body.light-mode .demo-modal-img .shopnoz-modal-gallery-thumb{
+  background:#ececec;
+  opacity:.85;
+}
+body.light-mode .demo-modal-img .shopnoz-modal-gallery-thumb.active{
+  border-color:#c9a24a;
+  opacity:1;
+}
+
+/* ---------- ছোট স্ক্রিন ---------- */
+@media (max-width:640px){
+  .demo-modal-img .shopnoz-modal-gallery-thumb{
+    width:60px !important;
+    height:78px !important;
+    max-height:78px !important;
+  }
+}
+
+@media (max-width:480px){
+  .demo-modal-img .shopnoz-modal-gallery-thumb{
+    width:54px !important;
+    height:72px !important;
+    max-height:72px !important;
+    border-radius:7px;
+  }
+  .demo-modal-img .shopnoz-modal-gallery-thumbs{gap:6px}
+}

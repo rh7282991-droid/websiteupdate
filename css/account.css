@@ -1,0 +1,203 @@
+/* ============================================================
+   ShopNoz — Account panel (profile.html additions only)
+   ------------------------------------------------------------
+   Existing profile page-এর palette/typography অপরিবর্তিত।
+   শুধু নতুন অ্যাকাউন্ট ব্লকগুলোর layout — mobile-first (390px)।
+   ============================================================ */
+
+.acc-root{display:grid;gap:14px;margin-top:2px}
+.acc-root[hidden]{display:none!important}
+.acc-root [hidden]{display:none!important}
+
+.acc-card{
+  border:1px solid rgba(255,255,255,.09);
+  background:linear-gradient(180deg,rgba(255,255,255,.055),rgba(255,255,255,.025));
+  border-radius:24px;
+  padding:18px;
+  box-shadow:0 18px 44px rgba(0,0,0,.18);
+}
+.acc-card h3{margin:0;font-size:22px;letter-spacing:-.4px;line-height:1.25}
+.acc-head{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:6px}
+.acc-sub{margin:0 0 12px;color:#bdbdc6;font-size:14px;line-height:1.55}
+
+/* ---------------- summary ---------------- */
+.acc-summary-head{display:flex;align-items:center;gap:14px;flex-wrap:wrap}
+.acc-avatar{width:58px;height:58px;border-radius:19px;font-size:24px;flex:0 0 auto}
+.acc-who{min-width:0;flex:1 1 180px}
+.acc-who h3{margin:0 0 4px;font-size:22px;letter-spacing:-.4px;overflow-wrap:anywhere}
+.acc-who .acc-sub{margin:0;font-size:13px;overflow-wrap:anywhere}
+.acc-who .acc-sub + .acc-sub{opacity:.75;margin-top:2px}
+.acc-stats{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:14px}
+.acc-stat{
+  padding:11px 8px;border-radius:16px;text-align:center;
+  background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.08);
+}
+.acc-stat b{display:block;font-size:20px;letter-spacing:-.3px;line-height:1.2}
+.acc-stat span{display:block;margin-top:2px;font-size:11px;color:#bdbdc6;font-weight:800}
+.acc-stats-note{margin:8px 0 0;font-size:11.5px;color:#bdbdc6}
+
+/* ---------------- fields / buttons ---------------- */
+.acc-grid{display:grid;gap:11px}
+.acc-field{display:grid;gap:6px;min-width:0}
+.acc-field > span{font-size:12px;font-weight:800;letter-spacing:.2px;color:#cfcfd6}
+.acc-field .auth-input{margin:0}
+.acc-field select.auth-input{appearance:none;-webkit-appearance:none;padding-right:34px;line-height:52px}
+.acc-field textarea.auth-input{min-height:92px;height:auto;padding:13px 15px;line-height:1.55;resize:vertical}
+.acc-field .auth-input[readonly]{opacity:.72;cursor:default}
+.acc-note{margin:0;font-size:11.5px;line-height:1.5;color:#bdbdc6;font-weight:500}
+.acc-row{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:2px}
+.acc-row .acc-btn{flex:1 1 auto}
+
+.acc-btn{
+  min-height:46px;border:0;border-radius:14px;padding:10px 16px;
+  font-family:inherit;font-size:14px;font-weight:900;line-height:1.2;
+  color:#111;background:linear-gradient(180deg,#ffe18a,#c99a32);
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  cursor:pointer;text-decoration:none;text-align:center;
+}
+.acc-btn.block{width:100%}
+.acc-btn.dark{color:#fff;background:linear-gradient(180deg,#303033,#111114);border:1px solid rgba(255,255,255,.14)}
+.acc-btn.ghost{color:#fff;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.16)}
+.acc-btn.danger{color:#ffb4c5;background:rgba(255,79,123,.10);border:1px solid rgba(255,79,123,.28)}
+.acc-btn:disabled{opacity:.55;cursor:not-allowed}
+.acc-btn:focus-visible{outline:2px solid rgba(216,178,92,.75);outline-offset:2px}
+
+/* ---------------- addresses ---------------- */
+.acc-list{display:grid;gap:10px}
+.acc-addr{
+  border:1px solid rgba(255,255,255,.09);border-radius:18px;padding:14px;
+  background:rgba(255,255,255,.04);
+}
+.acc-addr.is-default{border-color:rgba(216,178,92,.36);background:rgba(216,178,92,.06)}
+.acc-addr-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.acc-addr-name{font-weight:900;font-size:15px;overflow-wrap:anywhere}
+.acc-addr-lines{margin:6px 0 11px;color:#c9c9d0;font-size:13.5px;line-height:1.6;white-space:pre-line;overflow-wrap:anywhere}
+.acc-addr .acc-row{margin-top:0}
+.acc-addr .acc-btn{min-height:40px;font-size:13px;padding:8px 12px}
+
+/* ---------------- chips / tabs pattern ---------------- */
+.acc-chip{
+  display:inline-flex;align-items:center;gap:5px;white-space:nowrap;
+  padding:4px 10px;border-radius:999px;font-size:11.5px;font-weight:900;
+  border:1px solid rgba(255,255,255,.16);background:rgba(255,255,255,.06);color:#e8e8ee;
+}
+.acc-chip.gold{color:#f4d987;border-color:rgba(216,178,92,.34);background:rgba(216,178,92,.10)}
+.acc-chip.st-pending{color:#f7cd84;background:rgba(240,182,86,.12);border-color:rgba(240,182,86,.30)}
+.acc-chip.st-confirmed{color:#9fc8ff;background:rgba(88,150,255,.13);border-color:rgba(88,150,255,.30)}
+.acc-chip.st-packed{color:#ffe1a8;background:rgba(240,196,96,.16);border-color:rgba(240,196,96,.36)}
+.acc-chip.st-shipped{color:#c4b5ff;background:rgba(150,120,255,.14);border-color:rgba(150,120,255,.30)}
+.acc-chip.st-delivered{color:#8fe6c4;background:rgba(79,209,165,.13);border-color:rgba(79,209,165,.30)}
+.acc-chip.st-cancelled{color:#ffb0ac;background:rgba(242,114,108,.13);border-color:rgba(242,114,108,.30)}
+.acc-chip.st-paid{color:#8fe6c4;background:rgba(79,209,165,.13);border-color:rgba(79,209,165,.30)}
+.acc-chip.st-unpaid{color:#f7cd84;background:rgba(240,182,86,.12);border-color:rgba(240,182,86,.30)}
+
+/* ---------------- orders ---------------- */
+.acc-order{
+  width:100%;display:grid;gap:8px;text-align:left;font-family:inherit;
+  padding:14px;border-radius:18px;cursor:pointer;color:inherit;
+  border:1px solid rgba(255,255,255,.09);background:rgba(255,255,255,.04);
+}
+.acc-order:hover,.acc-order:focus-visible{border-color:rgba(216,178,92,.34);background:rgba(216,178,92,.06);outline:none}
+.acc-order-top{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.acc-order-no{font-weight:900;font-size:14.5px;letter-spacing:.3px;overflow-wrap:anywhere}
+.acc-order-meta{display:flex;gap:4px 12px;flex-wrap:wrap;font-size:12.5px;color:#bdbdc6}
+.acc-order-meta b{color:#fff;font-size:14px}
+.acc-order-cta{font-size:11.5px;font-weight:900;color:#f4d987}
+.acc-order-detail{display:grid;gap:10px}
+.acc-od-head{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.acc-od-head h4{margin:0;font-size:18px;letter-spacing:-.2px;overflow-wrap:anywhere}
+
+.acc-items{display:grid;gap:0}
+.acc-item{display:grid;grid-template-columns:44px 1fr auto;gap:10px;align-items:center;padding:10px 0;border-top:1px solid rgba(255,255,255,.08)}
+.acc-item:first-child{border-top:0;padding-top:2px}
+.acc-item-thumb,.acc-item img{width:44px;height:54px;border-radius:10px;object-fit:cover;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.08);display:block}
+.acc-item-name{font-weight:800;font-size:13.5px;line-height:1.4;overflow-wrap:anywhere}
+.acc-item-sub{font-size:12px;color:#bdbdc6;margin-top:2px}
+.acc-item-total{font-weight:900;font-size:13px;white-space:nowrap}
+
+.acc-totals{display:grid;gap:6px;margin-top:4px;padding-top:10px;border-top:1px solid rgba(255,255,255,.09)}
+.acc-total-row{display:flex;justify-content:space-between;gap:10px;font-size:13.5px;color:#c9c9d0}
+.acc-total-row.grand{font-size:16px;font-weight:900;color:#fff;padding-top:8px;border-top:1px dashed rgba(255,255,255,.14)}
+.acc-kv{display:grid;grid-template-columns:auto 1fr;gap:7px 14px;font-size:13px;padding-top:10px;border-top:1px solid rgba(255,255,255,.09)}
+.acc-kv dt{color:#bdbdc6;font-weight:700}
+.acc-kv dd{margin:0;font-weight:800;overflow-wrap:anywhere}
+.acc-kv dd .acc-btn{min-height:34px;font-size:12px;padding:6px 10px;margin-left:2px}
+
+/* ---------------- notifications ---------------- */
+.acc-check{
+  display:flex;align-items:flex-start;gap:10px;padding:12px;
+  border-radius:14px;border:1px solid rgba(255,255,255,.08);
+  background:rgba(255,255,255,.04);cursor:pointer;
+}
+.acc-check input{width:18px;height:18px;margin:1px 0 0;accent-color:#d8b25c;flex:0 0 auto}
+.acc-check span{display:block;font-size:13.5px;font-weight:800}
+.acc-check small{display:block;margin-top:2px;font-size:11.5px;color:#bdbdc6;font-weight:500;line-height:1.5}
+
+/* ---------------- status lines ---------------- */
+.acc-msg{display:none;margin:8px 0 0;font-size:12px;font-weight:800;line-height:1.5}
+.acc-msg.show{display:block}
+.acc-msg.success{color:#b9ffcf}
+.acc-msg.error{color:#ffb4c5}
+.acc-msg.info{color:#f4d987}
+.acc-setup{
+  margin:8px 0 0;padding:10px 12px;border-radius:14px;
+  border:1px dashed rgba(216,178,92,.28);background:rgba(216,178,92,.06);
+  color:#e9d9ab;font-size:12px;line-height:1.55;
+}
+
+/* ---------------- toast ---------------- */
+#accToast{
+  position:fixed;left:50%;bottom:112px;z-index:90;
+  max-width:min(92vw,340px);padding:11px 16px;border-radius:14px;
+  background:#1b1b1f;border:1px solid rgba(255,255,255,.16);
+  color:#fff;font-size:13px;font-weight:800;text-align:center;
+  box-shadow:0 18px 46px rgba(0,0,0,.55);
+  transform:translate(-50%,12px);opacity:0;pointer-events:none;
+  transition:opacity .2s ease,transform .2s ease;
+}
+#accToast.show{opacity:1;transform:translate(-50%,0)}
+#accToast.error{border-color:rgba(255,79,123,.4)}
+
+/* ---------------- responsive ---------------- */
+@media (min-width:560px){
+  .acc-grid.two{grid-template-columns:1fr 1fr}
+  .acc-card{padding:20px}
+}
+@media (min-width:760px){
+  .acc-stats{max-width:420px}
+}
+
+/* ---------------- light mode ---------------- */
+body.light-mode .acc-card{background:rgba(255,255,255,.92);border-color:rgba(0,0,0,.08);box-shadow:0 18px 45px rgba(0,0,0,.12)}
+body.light-mode .acc-card h3,
+body.light-mode .acc-od-head h4{color:#111}
+body.light-mode .acc-sub,
+body.light-mode .acc-order-meta,
+body.light-mode .acc-note,
+body.light-mode .acc-stats-note,
+body.light-mode .acc-stat span,
+body.light-mode .acc-check small,
+body.light-mode .acc-total-row,
+body.light-mode .acc-kv dt{color:#555862}
+body.light-mode .acc-field > span{color:#4a4a52}
+body.light-mode .acc-avatar{color:#111}
+body.light-mode .acc-stat,
+body.light-mode .acc-addr,
+body.light-mode .acc-order,
+body.light-mode .acc-check{background:rgba(0,0,0,.035);border-color:rgba(0,0,0,.08)}
+body.light-mode .acc-addr.is-default{background:rgba(216,178,92,.12);border-color:rgba(216,178,92,.4)}
+body.light-mode .acc-addr-lines{color:#555862}
+body.light-mode .acc-order-meta b,
+body.light-mode .acc-total-row.grand{color:#111}
+body.light-mode .acc-btn.ghost{color:#111;background:rgba(0,0,0,.04);border-color:rgba(0,0,0,.14)}
+body.light-mode .acc-btn.dark{color:#fff}
+body.light-mode .acc-item{border-top-color:rgba(0,0,0,.08)}
+body.light-mode .acc-totals,
+body.light-mode .acc-kv{border-top-color:rgba(0,0,0,.08)}
+body.light-mode .acc-total-row.grand{border-top-color:rgba(0,0,0,.14)}
+body.light-mode .acc-setup{color:#7a5512;background:rgba(216,178,92,.14)}
+body.light-mode .acc-item-sub{color:#555862}
+body.light-mode .acc-msg.success{color:#0d7a3d}
+body.light-mode .acc-msg.error{color:#a31238}
+body.light-mode .acc-msg.info{color:#7a5512}
+body.light-mode #accToast{background:#fff;color:#111;border-color:rgba(0,0,0,.12)}

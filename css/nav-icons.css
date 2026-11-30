@@ -1,0 +1,31 @@
+/* ============================================================
+   ShopNoz — Bottom nav premium line icons
+   ------------------------------------------------------------
+   আগে Category আর Cart দুটোতেই একই "◇" গ্লিফ ছিল — দেখতে
+   আর্টিফিশিয়াল লাগত। এখন চারটে আলাদা SVG: বাড়ি, গ্রিড, ব্যাগ, ইউজার।
+   ============================================================ */
+
+.navitem i > svg:not(.profile-user-svg),
+.navitem .cart-nav-icon i > svg {
+  width: 21px;
+  height: 21px;
+  display: block;
+  fill: none;
+  stroke: currentColor;
+  stroke-width: 1.65;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+  transition: transform .28s ease;
+}
+
+.navitem:active i > svg { transform: scale(.9); }
+
+.navitem.active i > svg:not(.profile-user-svg),
+.navitem.active .cart-nav-icon i > svg {
+  stroke-width: 1.95;
+}
+
+@media (max-width: 430px) {
+  .navitem i > svg:not(.profile-user-svg),
+  .navitem .cart-nav-icon i > svg { width: 19px; height: 19px; }
+}

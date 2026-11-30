@@ -1,0 +1,521 @@
+/* ============================================================
+   ShopNoz — product extras + DB-driven home banner
+   ------------------------------------------------------------
+   এই ফাইল শুধু নতুন (px-*) ক্লাস যোগ করে। পুরনো design/class
+   কিছুই বদলায় না — ডেটা না থাকলে কিছুই রেন্ডার হয় না, তাই
+   পেজ হুবহু আগের মতোই থাকে। সব রঙ main.css-এর palette:
+   gold #d8b25c / rose #ff5b84 / dark card surface.
+   ============================================================ */
+
+/* ---------- quick-view / detail modal extras ---------- */
+.px-extras{margin:16px 0 4px;display:flex;flex-direction:column;gap:2px}
+.px-extras[hidden]{display:none!important}
+
+.px-tabs{display:flex;gap:6px;margin:0 0 12px;padding:5px;border-radius:999px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10)}
+.px-tab{flex:1;border:0;border-radius:999px;padding:9px 10px;background:transparent;color:#b7b7c0;font:inherit;font-size:13px;font-weight:900;cursor:pointer;transition:.25s ease}
+.px-tab.active{background:linear-gradient(180deg,rgba(216,178,92,.28),rgba(216,178,92,.10));color:#f4d987;box-shadow:inset 0 0 0 1px rgba(216,178,92,.32)}
+
+.px-block{margin:0 0 13px}
+.px-label{display:block;margin:0 0 8px;font-size:11.5px;font-weight:900;letter-spacing:.7px;text-transform:uppercase;color:#f4d987}
+
+.px-swatches{display:flex;flex-wrap:wrap;gap:10px}
+.px-swatch{width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.24);background:#1b1b20;cursor:pointer;padding:0;position:relative;box-shadow:inset 0 1px 0 rgba(255,255,255,.30);transition:.22s ease}
+.px-swatch:after{content:"";position:absolute;inset:0;border-radius:50%;box-shadow:inset 0 0 0 1px rgba(0,0,0,.18)}
+.px-swatch.active{box-shadow:0 0 0 3px rgba(216,178,92,.30),0 0 0 5px rgba(216,178,92,.10),inset 0 1px 0 rgba(255,255,255,.30)}
+.px-color-name{margin-top:7px;font-size:12px;font-weight:800;color:#b8b8c0}
+
+.px-row{display:flex;justify-content:space-between;align-items:baseline;gap:14px;padding:9px 0;border-bottom:1px dashed rgba(255,255,255,.10);font-size:13px}
+.px-row b{color:#f4d987;font-weight:900;white-space:nowrap}
+.px-row span{color:#d6d6dc;text-align:right;word-break:break-word}
+
+.px-specs{width:100%;border-collapse:collapse;margin:2px 0 0;font-size:13px}
+.px-specs th,.px-specs td{text-align:left;padding:8px 10px;border-bottom:1px solid rgba(255,255,255,.08);vertical-align:top;word-break:break-word}
+.px-specs th{width:42%;color:#f4d987;font-weight:900}
+.px-specs td{color:#d6d6dc}
+
+.px-link{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;max-width:100%;box-sizing:border-box;border:1px solid rgba(244,217,135,.45);border-radius:11px;background:rgba(244,217,135,.08);padding:11px 16px;color:#f4d987;font:inherit;font-size:15.5px;font-weight:900;line-height:1.2;letter-spacing:.3px;text-align:center;text-decoration:none;cursor:pointer;transition:.22s ease;-webkit-tap-highlight-color:transparent}
+.px-link:hover{color:#ffe9ab;border-color:rgba(255,233,171,.75);background:rgba(244,217,135,.14)}
+.px-link:active{background:rgba(244,217,135,.20);border-color:rgba(255,233,171,.85)}
+.px-link:focus-visible{outline:2px solid #ffe9ab;outline-offset:2px;border-color:rgba(255,233,171,.90)}
+
+.px-guide{margin-top:10px;padding:12px 13px;border-radius:16px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10);font-size:12.5px;line-height:1.65;color:#d6d6dc;white-space:pre-line;max-height:200px;overflow:auto}
+.px-guide[hidden]{display:none!important}
+.px-guide table{width:100%;border-collapse:collapse;white-space:normal;font-size:12.5px}
+.px-guide th,.px-guide td{padding:6px 8px;border-bottom:1px solid rgba(255,255,255,.08);text-align:left}
+.px-guide th{color:#f4d987;font-weight:900}
+
+.px-video{margin:0 0 12px;border-radius:24px;overflow:hidden;background:#111;border:1px solid rgba(255,255,255,.12);box-shadow:0 18px 44px rgba(0,0,0,.40)}
+.px-video[hidden]{display:none!important}
+.px-video iframe,.px-video video{display:block;width:100%;aspect-ratio:16/9;height:auto;border:0;background:#000;object-fit:cover}
+
+.px-actions{display:flex;flex-wrap:wrap;gap:10px;margin:14px 0 0}
+.px-actions .cart-btn{width:auto;flex:1;margin-top:0}
+.px-actions .demo-details-btn{width:auto;flex:1;margin-top:0}
+
+/* share pill reuses .demo-pill geometry so the meta row looks untouched */
+.demo-pill.px-share{font-family:inherit;cursor:pointer;color:#f4d987;border-color:rgba(216,178,92,.38);background:rgba(216,178,92,.08);transition:.22s ease}
+.demo-pill.px-share:hover{background:rgba(216,178,92,.18)}
+
+/* ---------- related products inside the modal ---------- */
+.px-related{margin-top:20px;padding-top:16px;border-top:1px solid rgba(255,255,255,.10)}
+.px-related-title{margin:0 0 12px;font-size:20px;letter-spacing:-.4px}
+.px-related-grid{grid-template-columns:repeat(4,1fr);gap:12px}
+.px-related-grid .photo{height:170px}
+.px-related-grid .pbody{padding:12px}
+.px-related-grid .pbody h3{font-size:15px}
+.px-related-grid .pdesc{display:none}
+@media(max-width:760px){
+  .px-related-grid{grid-template-columns:repeat(2,1fr);gap:10px}
+  .px-related-grid .photo{height:150px}
+}
+
+/* ---------- toast (share / cart feedback) ---------- */
+.px-toast{position:fixed;left:50%;bottom:calc(104px + env(safe-area-inset-bottom,0px));z-index:2000;max-width:min(86vw,420px);padding:12px 18px;border-radius:999px;background:linear-gradient(180deg,rgba(38,39,45,.98),rgba(12,12,15,.98));border:1px solid rgba(216,178,92,.38);color:#f6e4b0;font-size:13px;font-weight:900;text-align:center;box-shadow:0 18px 44px rgba(0,0,0,.60);opacity:0;transform:translate(-50%,14px);pointer-events:none;transition:opacity .26s ease,transform .26s ease}
+.px-toast.show{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- DB banner caption on the existing hero slider ---------- */
+.px-hero-caption{position:absolute;left:0;right:0;bottom:0;z-index:3;display:flex;flex-direction:column;align-items:flex-start;gap:6px;padding:12px 18px 46px;background:linear-gradient(180deg,transparent,rgba(0,0,0,.30) 38%,rgba(0,0,0,.74));pointer-events:none;color:#fff}
+.px-hero-caption h2{margin:0;max-width:min(620px,88%);font-size:clamp(18px,3.4vw,34px);line-height:1.12;letter-spacing:-.6px;font-weight:900;text-shadow:0 8px 26px rgba(0,0,0,.60)}
+.px-hero-caption p{margin:0;max-width:min(560px,84%);font-size:clamp(11px,2.1vw,15px);line-height:1.5;color:#e8e8ee;text-shadow:0 6px 20px rgba(0,0,0,.55)}
+.px-hero-caption .btn{margin-top:6px;min-height:0;padding:9px 16px;font-size:12.5px;border-radius:999px;pointer-events:auto}
+@media(max-width:420px){
+  .px-hero-caption{padding:8px 12px 40px;gap:4px}
+  .px-hero-caption h2{font-size:16px;line-height:1.16;letter-spacing:-.3px}
+  .px-hero-caption p{font-size:10.5px;line-height:1.4}
+  .px-hero-caption .btn{padding:7px 12px;font-size:11px;border-radius:999px}
+}
+
+/* ---------- DB subtitle under an existing section heading ---------- */
+.px-section-sub{margin:-8px 0 14px;font-size:15px;line-height:1.5;color:#b9b9c2}
+
+/* ---------- light mode parity ---------- */
+body.light-mode .px-tabs{background:rgba(0,0,0,.035);border-color:rgba(0,0,0,.08)}
+body.light-mode .px-tab{color:#5f5f68}
+body.light-mode .px-tab.active{color:#7a5512;background:linear-gradient(180deg,rgba(216,178,92,.30),rgba(216,178,92,.12));box-shadow:inset 0 0 0 1px rgba(216,178,92,.42)}
+body.light-mode .px-label,body.light-mode .px-row b,body.light-mode .px-specs th{color:#8a6116}
+body.light-mode .px-row{border-bottom-color:rgba(0,0,0,.08)}
+body.light-mode .px-row span,body.light-mode .px-specs td{color:#3d3d45}
+body.light-mode .px-specs th,body.light-mode .px-specs td{border-bottom-color:rgba(0,0,0,.08)}
+body.light-mode .px-guide{background:rgba(0,0,0,.035);border-color:rgba(0,0,0,.08);color:#3d3d45}
+body.light-mode .px-guide th{color:#8a6116}
+body.light-mode .px-guide th,body.light-mode .px-guide td{border-bottom-color:rgba(0,0,0,.08)}
+body.light-mode .px-link{color:#8a6116;border-color:rgba(216,178,92,.55);background:rgba(216,178,92,.10)}
+body.light-mode .px-link:hover{color:#7a5512;border-color:rgba(216,178,92,.85);background:rgba(216,178,92,.18)}
+body.light-mode .px-link:focus-visible{outline-color:#7a5512;border-color:rgba(216,178,92,.90)}
+body.light-mode .demo-pill.px-share{color:#7a5512;border-color:rgba(216,178,92,.45);background:rgba(216,178,92,.14)}
+body.light-mode .px-color-name{color:#5b5b66}
+body.light-mode .px-section-sub{color:#555862}
+body.light-mode .px-toast{background:linear-gradient(180deg,#fff,#f2f2f6);color:#7a5512;border-color:rgba(216,178,92,.5)}
+
+/* ---------- Quick details: color guidance + dynamic meta pills ---------- */
+.px-label-hint{
+  margin-left:6px;
+  font-size:10px;
+  font-weight:700;
+  letter-spacing:.2px;
+  text-transform:none;
+  color:#9a9aa4;
+}
+.px-guidance{
+  margin-top:7px;
+  padding:9px 11px;
+  border-radius:12px;
+  border:1px dashed rgba(216,178,92,.28);
+  background:rgba(216,178,92,.07);
+  font-size:12px;
+  line-height:1.55;
+  color:#e6dcc2;
+}
+.px-guidance:empty{display:none}
+
+/* meta pills — Size / Fabric / Delivery / COD / Product code */
+.demo-meta .demo-pill[data-meta="code"]{
+  font-family:ui-monospace,SFMono-Regular,Menlo,monospace;
+  letter-spacing:.03em;
+  color:#f4d987;
+  border-color:rgba(216,178,92,.42);
+  background:rgba(216,178,92,.10);
+}
+.demo-meta .demo-pill[data-meta="cod"]{
+  color:#b9f0c8;
+  border-color:rgba(52,199,89,.34);
+  background:rgba(52,199,89,.10);
+}
+.demo-meta .demo-pill[data-meta="cod"].is-off{
+  color:#ffb4c5;
+  border-color:rgba(255,91,132,.30);
+  background:rgba(255,91,132,.10);
+}
+
+body.light-mode .px-guidance{
+  color:#6b5233;
+  background:rgba(216,178,92,.16);
+  border-color:rgba(122,84,16,.28);
+}
+body.light-mode .px-label-hint{color:#8a7a63}
+body.light-mode .demo-meta .demo-pill[data-meta="code"]{
+  color:#7a4f08;
+  background:rgba(216,178,92,.18);
+  border-color:rgba(122,84,16,.30);
+}
+body.light-mode .demo-meta .demo-pill[data-meta="cod"]{
+  color:#0f7a44;
+  background:rgba(52,199,89,.14);
+  border-color:rgba(15,122,68,.28);
+}
+body.light-mode .demo-meta .demo-pill[data-meta="cod"].is-off{
+  color:#b3305a;
+  background:rgba(255,91,132,.14);
+  border-color:rgba(179,48,90,.28);
+}
+
+/* ============================================================
+   FULL-SCREEN IMAGE VIEWER (Quick Details ছবিতে ক্লিক)
+   ============================================================ */
+/* মোডালের ছবি ক্লিকযোগ্য বোঝানো */
+#demoModalImg,
+.demo-modal-img img{cursor:zoom-in}
+.demo-modal-img{position:relative}
+/* ⤢ কোণার আইকনটা সরানো হয়েছে — ছবিতে ক্লিক করলেই ফুল-স্ক্রিন খোলে */
+
+.sn-lightbox{
+  position:fixed;inset:0;z-index:9999;
+  display:none;
+  align-items:center;justify-content:center;
+  background:rgba(6,6,8,.96);
+  backdrop-filter:blur(4px);
+  padding:0;
+  overscroll-behavior:contain;
+}
+.sn-lightbox.is-open{display:flex}
+body.sn-lb-open{overflow:hidden}
+
+.sn-lb-stage{
+  width:100%;height:100%;
+  display:flex;align-items:center;justify-content:center;
+  padding:16px;
+  overflow:auto;
+  -webkit-overflow-scrolling:touch;
+  touch-action:pinch-zoom;
+}
+.sn-lb-img{
+  max-width:100%;
+  max-height:100%;
+  width:auto;height:auto;
+  object-fit:contain;
+  border-radius:8px;
+  box-shadow:0 24px 70px rgba(0,0,0,.65);
+  transition:transform .25s ease;
+  cursor:zoom-out;
+  touch-action:pinch-zoom;
+}
+.sn-lb-img.is-zoomed{
+  transform:scale(1.85);
+  cursor:zoom-in;
+}
+
+.sn-lb-close{
+  position:fixed;top:14px;right:14px;
+  width:46px;height:46px;border-radius:50%;
+  border:1px solid rgba(255,255,255,.26);
+  background:rgba(20,20,26,.75);
+  color:#fff;font-size:26px;line-height:1;
+  display:grid;place-items:center;cursor:pointer;
+  z-index:2;
+}
+.sn-lb-close:hover{background:rgba(226,19,110,.85)}
+
+.sn-lb-nav{
+  position:fixed;top:50%;transform:translateY(-50%);
+  width:46px;height:64px;
+  display:grid;place-items:center;
+  border:1px solid rgba(255,255,255,.20);
+  background:rgba(20,20,26,.65);
+  color:#fff;font-size:30px;line-height:1;
+  border-radius:14px;cursor:pointer;z-index:2;
+}
+.sn-lb-nav[hidden]{display:none}
+.sn-lb-prev{left:10px}
+.sn-lb-next{right:10px}
+.sn-lb-nav:hover{background:rgba(216,178,92,.85);color:#1b1206}
+
+.sn-lb-count{
+  position:fixed;bottom:16px;left:50%;transform:translateX(-50%);
+  padding:6px 14px;border-radius:999px;
+  background:rgba(20,20,26,.72);
+  border:1px solid rgba(255,255,255,.18);
+  color:#f4d987;font-size:12.5px;font-weight:800;letter-spacing:.4px;
+}
+.sn-lb-count:empty{display:none}
+
+@media (max-width:760px){
+  .sn-lb-stage{padding:6px}
+  .sn-lb-img{border-radius:0}
+  .sn-lb-close{top:10px;right:10px;width:42px;height:42px;font-size:23px}
+  .sn-lb-nav{width:38px;height:54px;font-size:25px}
+  .sn-lb-prev{left:4px}
+  .sn-lb-next{right:4px}
+}
+
+/* ============================================================
+   Quick Details খোলা থাকলে বটম নেভিগেশন / ফ্লোটিং বাটন লুকানো
+   (আগে নেভ বার মডালের নিচের অংশ ঢেকে দিত)
+   ============================================================ */
+body.px-modal-open .bottom,
+body.px-modal-open .bottom-inner,
+body.px-modal-open .sn-wa-float,
+body.px-modal-open .float,
+body:has(.demo-modal.active) .bottom,
+body:has(.demo-modal.active) .sn-wa-float{
+  display:none !important;
+}
+
+/* মডালের ভেতরে শেষ বাটন যেন কেটে না যায় */
+@media (max-width:760px){
+  .demo-modal{padding:10px}
+  .demo-modal-box{
+    max-height:96vh;
+    padding:14px 14px calc(18px + env(safe-area-inset-bottom, 0px));
+    border-radius:22px;
+  }
+}
+
+/* ---------- মোডালের ভেতরের "You may also like" — কমপ্যাক্ট ২ কলাম ---------- */
+#shopnozPxRelated{padding:16px 4px 6px;border-top:1px solid rgba(255,255,255,.08);margin-top:16px}
+#shopnozPxRelated .px-related-title{
+  font-family:"Playfair Display",Georgia,serif;
+  font-size:16px;font-weight:600;margin:0 0 12px;letter-spacing:-.2px;
+}
+#shopnozPxRelated .px-related-grid{
+  display:grid!important;
+  grid-template-columns:repeat(2,minmax(0,1fr))!important;
+  gap:10px!important;
+  margin:0!important;
+}
+#shopnozPxRelated .px-related-card{
+  cursor:pointer;
+  border-radius:14px!important;
+  overflow:hidden;
+  border:1px solid rgba(255,255,255,.10);
+  background:rgba(255,255,255,.04);
+  padding:0!important;
+}
+#shopnozPxRelated .px-related-card .photo{
+  height:auto!important;
+  aspect-ratio:3/4;
+  overflow:hidden;
+  background:transparent;
+}
+#shopnozPxRelated .px-related-card .photo img{
+  width:100%!important;height:100%!important;
+  object-fit:cover;object-position:top center;display:block;
+}
+#shopnozPxRelated .px-related-card .pbody{padding:8px 9px 10px!important}
+#shopnozPxRelated .px-related-card h3{
+  font-size:12px!important;line-height:1.35!important;font-weight:700!important;
+  margin:0 0 4px!important;
+  display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;
+  height:32px;
+}
+#shopnozPxRelated .px-related-card .price b{font-size:12.5px!important;color:#f4d987}
+#shopnozPxRelated .px-related-card .demo-wishlist,
+#shopnozPxRelated .px-related-card .demo-size-select,
+#shopnozPxRelated .px-related-card .order,
+#shopnozPxRelated .px-related-card .cart-btn,
+#shopnozPxRelated .px-related-card .demo-details-btn,
+#shopnozPxRelated .px-related-card .pdesc{display:none!important}
+
+body.light-mode #shopnozPxRelated{border-top-color:rgba(17,19,24,.10)}
+body.light-mode #shopnozPxRelated .px-related-card{background:#fff;border-color:rgba(17,19,24,.10)}
+body.light-mode #shopnozPxRelated .px-related-card h3{color:#14161a}
+body.light-mode #shopnozPxRelated .px-related-card .price b{color:#7a4f08}
+
+/* ============================================================
+   Size guide বাটন (Quick Details) — লেখা বড় ও মোটা
+   #snSizeBtn / .sn-size-btn (js/size-advisor.js বসায়)
+   ============================================================ */
+.demo-info .sn-size-btn{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  width:100%;
+  box-sizing:border-box;
+  font-size:19px;
+  line-height:1.2;
+  font-weight:900;
+  letter-spacing:.3px;
+  padding:13px 18px;
+  color:#f6e7b8;
+  background:rgba(244,217,135,.07);
+  border:1px solid rgba(244,217,135,.42);
+  border-radius:13px;
+  cursor:pointer;
+  transition:color .22s ease, border-color .22s ease, background .22s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.demo-info .sn-size-btn:hover{
+  color:#fff3cf;
+  border-color:rgba(255,233,171,.80);
+  background:rgba(244,217,135,.13);
+}
+.demo-info .sn-size-btn:active{background:rgba(244,217,135,.19)}
+.demo-info .sn-size-btn:focus-visible{outline:2px solid #ffe9ab;outline-offset:2px}
+
+body.light-mode .demo-info .sn-size-btn{
+  color:#7a5512;
+  background:rgba(216,178,92,.12);
+  border-color:rgba(201,162,74,.55);
+}
+body.light-mode .demo-info .sn-size-btn:hover{
+  color:#5f420e;
+  border-color:rgba(201,162,74,.85);
+  background:rgba(216,178,92,.20);
+}
+
+@media (max-width:640px){
+  .demo-info .sn-size-btn{font-size:18px;padding:12px 16px}
+}
+@media (max-width:400px){
+  .demo-info .sn-size-btn{font-size:16.5px;padding:11px 14px;border-radius:11px}
+}
+
+/* ============================================================
+   Order on WhatsApp — প্রিমিয়াম WhatsApp-গ্রিন বাটন
+   (Quick Details মডালের #demoModalWhatsApp)
+   ============================================================ */
+#demoModalWhatsApp.wa-order-btn{
+  margin-top:10px;
+  width:100%;
+  min-height:54px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  gap:0;
+  padding:15px 22px;
+  border-radius:15px;
+  border:1px solid rgba(255, 255, 255, .26);
+  background:linear-gradient(135deg, #25D366 0%, #14B45A 45%, #0B8046 100%);
+  color:#FFFFFF;
+  font-size:16px;
+  font-weight:900;
+  letter-spacing:.2px;
+  text-decoration:none;
+  text-shadow:0 1px 2px rgba(0,0,0,.28);
+  box-shadow:
+    0 10px 22px -10px rgba(37,211,102,.62),
+    0 2px 6px rgba(6,40,22,.28),
+    inset 0 1px 0 rgba(255,255,255,.40);
+  transition:transform .18s ease, box-shadow .22s ease, filter .22s ease;
+}
+#demoModalWhatsApp.wa-order-btn:hover{
+  filter:brightness(1.06) saturate(1.06);
+  box-shadow:
+    0 14px 28px -10px rgba(37,211,102,.75),
+    0 2px 8px rgba(6,40,22,.32),
+    inset 0 1px 0 rgba(255,255,255,.48);
+  transform:translateY(-1px);
+}
+#demoModalWhatsApp.wa-order-btn:active{
+  transform:translateY(0);
+  filter:brightness(.98);
+  box-shadow:0 6px 14px -8px rgba(37,211,102,.6), inset 0 2px 6px rgba(0,0,0,.18);
+}
+#demoModalWhatsApp.wa-order-btn:focus-visible{
+  outline:2px solid #7CF5AD;
+  outline-offset:3px;
+}
+
+/* লাইট থিম — একই সবুজ, একটু গাঢ় টেক্সট */
+body.light-mode #demoModalWhatsApp.wa-order-btn{
+  color:#FFFFFF;
+  border-color:rgba(18,140,126,.5);
+  background:linear-gradient(135deg, #25D366 0%, #128C7E 100%);
+  box-shadow:0 8px 18px -10px rgba(18,140,126,.55), inset 0 1px 0 rgba(255,255,255,.45);
+}
+
+@media (max-width:420px){
+  #demoModalWhatsApp.wa-order-btn{font-size:15px;min-height:50px;padding:13px 16px;border-radius:13px}
+}
+
+/* ============================================================
+   দাম — ডিসকাউন্ট থাকলে: কাটা পুরনো দাম → নতুন (বর্তমান) দাম → % ছাড়
+   ============================================================ */
+.price{flex-wrap:wrap;row-gap:4px}
+.price del{
+  font-size:13px;
+  color:#8b8b93;
+  text-decoration:line-through;
+  text-decoration-thickness:1.5px;
+  order:0;
+}
+.price b{order:1}
+.price .off{
+  order:2;
+  display:inline-flex;
+  align-items:center;
+  gap:2px;
+  font-size:10.5px;
+  font-weight:900;
+  letter-spacing:.2px;
+  line-height:1;
+  padding:4px 8px;
+  border-radius:999px;
+  color:#08331b;
+  background:linear-gradient(135deg,#8bf0b3,#25d366);
+  border:1px solid rgba(37,211,102,.5);
+  box-shadow:0 4px 12px -4px rgba(37,211,102,.55);
+  white-space:nowrap;
+}
+.price del:empty{display:none}
+.demo-info .price{row-gap:3px}
+.demo-info .price del{font-size:15px;color:#9a9aa4}
+.demo-info .price b{font-size:26px}
+.demo-info .price .off{font-size:11px;padding:5px 9px}
+body.light-mode .price del{color:#8a8a94}
+body.light-mode .price .off{color:#04301a;background:linear-gradient(135deg,#96f5bb,#22c95f);box-shadow:0 4px 12px -4px rgba(34,201,95,.45)}
+@media (max-width:420px){
+  .price del{font-size:12px}
+  .price b{font-size:19px}
+  .price .off{font-size:10px;padding:3px 6px}
+}
+
+/* ============================================================
+   Image Search — "Search Similar Products" বাটন (গোল্ডেন থিম)
+   ============================================================ */
+.image-box .btn.gold,
+.image-box .image-search-go{
+  background:linear-gradient(180deg,#f7e3a4 0%,#f4d987 38%,#d8b25c 72%,#b8892f 100%);
+  color:#2a1c05;
+  border:1px solid rgba(244,217,135,.65);
+  text-shadow:0 1px 0 rgba(255,255,255,.35);
+  box-shadow:
+    0 12px 26px -12px rgba(216,178,92,.75),
+    inset 0 1px 0 rgba(255,255,255,.55);
+  transition:transform .16s ease, box-shadow .22s ease, filter .22s ease;
+}
+.image-box .btn.gold:hover,
+.image-box .image-search-go:hover{
+  filter:brightness(1.05);
+  transform:translateY(-1px);
+  box-shadow:
+    0 16px 32px -12px rgba(216,178,92,.85),
+    inset 0 1px 0 rgba(255,255,255,.62);
+}
+.image-box .btn.gold:active,
+.image-box .image-search-go:active{
+  transform:translateY(0);
+  filter:brightness(.98);
+  box-shadow:0 6px 16px -10px rgba(216,178,92,.7), inset 0 2px 6px rgba(90,60,0,.25);
+}
+.image-box .btn.gold:focus-visible,
+.image-box .image-search-go:focus-visible{
+  outline:2px solid #ffe9a8;
+  outline-offset:3px;
+}
+body.light-mode .image-box .btn.gold,
+body.light-mode .image-box .image-search-go{
+  color:#3a2705;
+  background:linear-gradient(180deg,#fbeec0 0%,#f4d987 45%,#cfa64a 100%);
+  border-color:rgba(184,137,47,.55);
+  box-shadow:0 10px 22px -12px rgba(184,137,47,.65), inset 0 1px 0 rgba(255,255,255,.6);
+}

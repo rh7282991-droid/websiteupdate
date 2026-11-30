@@ -1,0 +1,989 @@
+/* ============================================================
+   ShopNoz — checkout extras
+   ------------------------------------------------------------
+   শুধু checkout পেজে লোড হয় (css/main.css-এর পরে)।
+   সব রঙ/টাইপোগ্রাফি main.css-এর ভ্যারিয়েবল থেকেই আসে,
+   তাই সাইটের আসল লুক বদলায় না।
+   ============================================================ */
+
+/* ---------- field + label + inline error ---------- */
+.co-field { margin-bottom: 12px; }
+
+.co-label {
+  display: block;
+  margin: 0 0 6px 4px;
+  font-size: 12px;
+  font-weight: 800;
+  letter-spacing: .3px;
+  color: var(--muted);
+}
+
+.co-req { color: var(--gold); font-weight: 900; }
+
+/* ইনপুটের গ্লোবাল মার্জিন এখানে ওয়াপার নেয়, তাই স্পেসিং সমান থাকে */
+.co-field input,
+.co-field select,
+.co-field textarea { margin-bottom: 0; }
+
+.co-field textarea.co-note-input { min-height: 74px; }
+
+.co-error {
+  margin: 6px 4px 0;
+  min-height: 0;
+  font-size: 12px;
+  font-weight: 800;
+  color: #ff8fab;
+  line-height: 1.45;
+}
+
+.co-error:empty { display: none; margin: 0; }
+
+.co-field input[aria-invalid="true"],
+.co-field select[aria-invalid="true"],
+.co-field textarea[aria-invalid="true"] {
+  border-color: rgba(255, 79, 123, .45);
+  box-shadow: 0 0 0 3px rgba(255, 79, 123, .10);
+}
+
+.co-subtitle {
+  margin: 20px 0 10px;
+  font-size: 16px;
+  letter-spacing: -.2px;
+}
+
+/* ---------- payment method cards ---------- */
+.co-pay-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 10px;
+}
+
+.co-pay-card {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: rgba(255, 255, 255, .045);
+  cursor: pointer;
+  transition: border-color .2s, background .2s, box-shadow .2s;
+}
+
+.co-pay-card input[type="radio"] {
+  width: 18px;
+  height: 18px;
+  margin: 0;
+  padding: 0;
+  flex: 0 0 auto;
+  accent-color: #d8b25c;
+  border-radius: 50%;
+}
+
+.co-pay-body { display: grid; gap: 2px; }
+.co-pay-body b { font-size: 14px; }
+.co-pay-body em { font-style: normal; font-size: 11px; color: var(--muted); }
+
+.co-pay-card:has(input:checked) {
+  border-color: rgba(216, 178, 92, .45);
+  background: rgba(216, 178, 92, .10);
+  box-shadow: inset 0 0 0 1px rgba(216, 178, 92, .18);
+}
+
+.co-pay-card:focus-within {
+  outline: 2px solid rgba(47, 134, 255, .45);
+  outline-offset: 2px;
+}
+
+.co-cod-notice {
+  margin: 12px 0 0;
+  font-size: 13px;
+}
+
+.co-cod-notice[hidden] { display: none; }
+
+/* ---------- submit + messages ---------- */
+.co-submit {
+  width: 100%;
+  margin-top: 14px;
+  padding: 15px;
+  font-size: 15px;
+}
+
+.co-submit[disabled] { opacity: .6; cursor: progress; }
+
+.co-msg {
+  margin: 10px 2px 0;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.55;
+}
+
+.co-msg:empty { display: none; }
+.co-msg.is-error { color: #ff8fab; }
+.co-msg.is-success { color: #b9ffcf; }
+.co-msg.is-info { color: #f4d987; }
+
+.co-wa { margin-top: 14px; }
+
+.co-wa-note { margin: 8px 2px 0; }
+
+.co-note {
+  margin: 8px 2px;
+  font-size: 12px;
+  line-height: 1.55;
+  color: var(--muted);
+}
+
+.co-server-note:empty { display: none; }
+
+/* ---------- summary ---------- */
+.co-summary-items {
+  max-height: 320px;
+  overflow: auto;
+}
+
+.co-summary-item {
+  display: grid;
+  grid-template-columns: 54px 1fr auto;
+  gap: 10px;
+  align-items: center;
+  border: 1px solid rgba(255, 255, 255, .09);
+  border-radius: 16px;
+  padding: 9px 10px;
+  background: rgba(255, 255, 255, .04);
+}
+
+.co-summary-item img {
+  width: 54px;
+  height: 64px;
+  border-radius: 12px;
+  object-fit: cover;
+  background: rgba(255, 255, 255, .06);
+}
+
+.co-summary-item h4 {
+  margin: 0 0 3px;
+  font-size: 13px;
+  font-weight: 900;
+  line-height: 1.35;
+}
+
+.co-summary-item small {
+  display: block;
+  font-size: 11px;
+  color: var(--muted);
+}
+
+.co-summary-item b {
+  font-size: 13px;
+  color: #f4d987;
+  white-space: nowrap;
+}
+
+.co-lines { margin-top: 14px; display: grid; gap: 8px; }
+
+.co-line {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  font-size: 13px;
+  color: var(--muted);
+}
+
+.co-line b { color: var(--text); font-weight: 900; }
+
+.co-line[hidden] { display: none; }
+
+.co-line-discount b { color: #b9ffcf; }
+
+/* ---------- coupon (auto-verify) ---------- */
+.co-coupon { margin-top: 16px; }
+
+.co-coupon-row {
+  position: relative;
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 8px;
+  align-items: stretch;
+}
+
+.co-coupon-row input {
+  margin-bottom: 0;
+  padding-right: 46px;            /* ক্লিয়ার (×) বাটনের জায়গা */
+  text-transform: uppercase;
+  letter-spacing: .04em;
+  font-weight: 700;
+  transition: border-color .18s ease, box-shadow .18s ease;
+}
+
+.co-coupon-row .outline-btn,
+.co-coupon-row .danger-btn {
+  padding: 0 16px;
+  font-size: 13px;
+  white-space: nowrap;
+}
+
+.co-coupon-row .outline-btn[hidden],
+.co-coupon-row .danger-btn[hidden] { display: none; }
+
+/* ভেতরে বসা ছোট × বাটন — ফাঁকা জায়গা নেয় না */
+.co-coupon-clear {
+  position: absolute;
+  top: 50%;
+  right: 10px;
+  transform: translateY(-50%);
+  width: 28px;
+  height: 28px;
+  display: grid;
+  place-items: center;
+  border: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, .10);
+  color: var(--text);
+  font-size: 18px;
+  line-height: 1;
+  cursor: pointer;
+  padding: 0;
+  transition: background .15s ease, color .15s ease;
+}
+.co-coupon-clear[hidden] { display: none; }
+.co-coupon-clear:hover { background: rgba(255, 90, 90, .22); color: #ffd6d6; }
+
+/* স্টেট অনুযায়ী বর্ডার */
+.co-coupon.is-valid .co-coupon-row input {
+  border-color: rgba(90, 220, 140, .65);
+  box-shadow: 0 0 0 3px rgba(90, 220, 140, .12);
+}
+
+/* খালি মেসেজে কোনো ফাঁকা জায়গা থাকবে না */
+.co-coupon-msg {
+  margin: 8px 0 0;
+  min-height: 0;
+  transition: color .18s ease;
+}
+.co-coupon-msg[hidden] { display: none; }
+.co-coupon-msg.is-ok { color: #8ff0b4; }
+.co-coupon-msg.is-err { color: #ff9c9c; }
+.co-coupon-msg.is-busy { color: var(--muted, #b9a98f); }
+
+.co-before { margin-top: 16px; font-size: 13px; }
+
+/* ---------- COD advance step ---------- */
+.co-cod-step {
+  margin-top: 18px;
+  padding: 16px;
+  border: 1px solid rgba(216, 178, 92, .28);
+  border-radius: 20px;
+  background: linear-gradient(180deg, rgba(216, 178, 92, .10), rgba(216, 178, 92, .03));
+}
+
+.co-cod-step h3 {
+  margin: 0 0 8px;
+  font-size: 17px;
+  letter-spacing: -.2px;
+}
+
+.co-cod-step p { margin: 0 0 12px; font-size: 13px; line-height: 1.6; color: var(--muted); }
+.co-cod-step p b { color: var(--text); }
+
+.co-accounts { display: grid; gap: 8px; margin: 0 0 14px; }
+
+.co-account {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 14px;
+  background: rgba(0, 0, 0, .30);
+}
+
+.co-account span { font-size: 12px; color: var(--muted); }
+.co-account b { display: block; font-size: 15px; letter-spacing: .5px; }
+
+.co-copy {
+  border: 1px solid rgba(216, 178, 92, .30);
+  background: rgba(216, 178, 92, .10);
+  color: #f4d987;
+  border-radius: 11px;
+  padding: 7px 11px;
+  font-size: 11px;
+  font-weight: 900;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.co-cod-step .form-row { margin-bottom: 4px; }
+
+.co-skip {
+  display: block;
+  width: 100%;
+  margin-top: 10px;
+  border: 0;
+  background: none;
+  color: var(--muted);
+  font: inherit;
+  font-size: 12px;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  cursor: pointer;
+  padding: 8px;
+}
+
+.co-step-ok { margin-top: 16px; padding: 16px; border-radius: 18px; border: 1px solid rgba(35, 214, 112, .28); background: rgba(35, 214, 112, .10); }
+.co-step-ok h3 { margin: 0 0 6px; color: #b9ffcf; font-size: 16px; }
+.co-step-ok p { margin: 0; font-size: 13px; color: #d6ffe2; line-height: 1.6; }
+
+/* ---------- wider screens ---------- */
+@media (min-width: 761px) {
+  .co-pay-grid { grid-template-columns: repeat(3, 1fr); }
+  .co-submit { width: auto; min-width: 240px; padding: 15px 26px; }
+}
+
+@media (max-width: 400px) {
+  .co-coupon-row { grid-template-columns: 1fr; }
+  .co-coupon-row .outline-btn,
+  .co-coupon-row .danger-btn { padding: 12px 14px; }
+}
+
+/* ---------- light mode ---------- */
+body.light-mode .co-pay-card,
+body.light-mode .co-summary-item,
+body.light-mode .co-account {
+  background: rgba(255, 255, 255, .94);
+  border-color: rgba(0, 0, 0, .08);
+}
+
+body.light-mode .co-pay-card:has(input:checked) {
+  background: rgba(216, 178, 92, .20);
+  border-color: rgba(216, 178, 92, .45);
+}
+
+body.light-mode .co-line { color: #555862; }
+body.light-mode .co-line b { color: #111; }
+body.light-mode .co-summary-item h4 { color: #111; }
+body.light-mode .co-label,
+body.light-mode .co-note,
+body.light-mode .co-cod-step p { color: #5b5f68; }
+body.light-mode .co-account b { color: #111; }
+body.light-mode .co-cod-step { background: rgba(216, 178, 92, .12); }
+
+/* ---- গেস্ট চেকআউট: ঐচ্ছিক অ্যাকাউন্ট তৈরি ---- */
+.co-check{
+  display:flex; align-items:flex-start; gap:10px;
+  font-size:13.5px; line-height:1.45; color:var(--muted, #c9b7c4);
+  cursor:pointer;
+}
+.co-check input[type="checkbox"]{
+  width:18px; height:18px; margin-top:2px; flex:0 0 auto;
+  accent-color: var(--gold, #e3c07a);
+}
+.co-hint{
+  margin:6px 0 0; font-size:12px; color:var(--muted, #b39aa8);
+}
+#createAccountFields{margin-top:10px}
+
+/* ডেলিভারি চার্জ এখনো নির্দিষ্ট হয়নি — প্রিভিউ দেখাই */
+.co-line b.is-pending,
+#summaryDelivery.is-pending{
+  color:var(--muted,#b9a98f);
+  font-weight:700;
+  font-size:12.5px;
+}
+
+/* ============================================================
+   SELECT / OPTION — ড্রপডাউনের অপশন যেন দেখা যায়
+   ------------------------------------------------------------
+   অন্ধকার পেজে ব্রাউজার নেটিভ পপআপ সাদা রঙে খোলে, কিন্তু লেখার রঙ
+   পেজ থেকে হালকা রঙ পায় → সাদার উপর সাদা → কিছুই দেখা যায় না।
+   (এটাই ছিল "জেলা বাছুন" খুললে ফাঁকা দেখানোর কারণ।)
+   ============================================================ */
+select{
+  color-scheme:dark;
+  background-color:#1b1116;
+  color:#f6ece3;
+}
+select option,
+select optgroup{
+  background-color:#1b1116;
+  color:#f6ece3;
+}
+select option:checked,
+select option:hover{
+  background-color:#3a2028;
+  color:#fff;
+}
+select:disabled{opacity:.55}
+
+/* হালকা থিমে উল্টো */
+body.light-mode select{
+  color-scheme:light;
+  background-color:#fff;
+  color:#221820;
+}
+body.light-mode select option,
+body.light-mode select optgroup{
+  background-color:#fff;
+  color:#221820;
+}
+body.light-mode select option:checked,
+body.light-mode select option:hover{
+  background-color:#f0e2c6;
+  color:#221820;
+}
+
+/* প্লেসহোল্ডার অপশনটা (value="") একটু হালকা দেখাই */
+select option[value=""]{color:#9d8d84}
+body.light-mode select option[value=""]{color:#8a7b74}
+
+/* খালি হিন্টে কোনো জায়গা না নেবে */
+.co-note[hidden]{display:none !important;margin:0}
+
+/* ============================================================
+   WhatsApp অর্ডার — উৎসাহদায়ক হাইলাইট
+   ============================================================ */
+.co-wa-note{
+  margin:12px 0 0;
+  padding:13px 15px;
+  border-radius:14px;
+  border:1px solid rgba(37,211,102,.34);
+  background:linear-gradient(135deg,rgba(37,211,102,.13),rgba(37,211,102,.05));
+}
+
+.co-wa-line{
+  margin:0;
+  display:flex;
+  gap:11px;
+  align-items:flex-start;
+  font:500 13px/1.65 Inter,Arial,sans-serif;
+  color:#d8f5e4;
+}
+
+.co-wa-line b{color:#8ff0b4;font-weight:800}
+.co-wa-ico{font-size:15px;line-height:1.5;flex:0 0 auto}
+
+/* হালকা থিমে */
+body.light-mode .co-wa-note{
+  border-color:rgba(20,150,80,.30);
+  background:linear-gradient(135deg,rgba(37,211,102,.14),rgba(255,255,255,.6));
+}
+body.light-mode .co-wa-line{color:#14532d}
+body.light-mode .co-wa-line b{color:#0f7a44}
+
+@media (max-width:520px){
+  .co-wa-note{padding:11px 12px;border-radius:12px}
+  .co-wa-line{font-size:12.5px;line-height:1.6}
+}
+
+/* ============================================================
+   Checkout — action area (অর্ডার কনফার্ম + WhatsApp)
+   ------------------------------------------------------------
+   আগে gold বাটন ছোট আর সবুজ বাটন পুরো চওড়া ছিল — দেখতে
+   ভারসাম্যহীন। এখন দুটোই সমান চওড়া, একই উচ্চতা; gold প্রাইমারি
+   (সাথে মোট টাকা), WhatsApp সেকেন্ডারি আউটলাইন। নিচের লম্বা
+   নির্দেশনা ভাঁজ করে <details>-এ রাখা — দরকার হলে খুলবে।
+   ============================================================ */
+
+.co-actions { margin-top: 18px; }
+
+/* ---- প্রাইমারি ---- */
+.co-actions .co-submit {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  width: 100% !important;
+  min-width: 0 !important;
+  margin: 0 !important;
+  padding: 16px 18px !important;
+  border-radius: 16px;
+  font-size: 15px;
+  font-weight: 800;
+  letter-spacing: .2px;
+  position: relative;
+  overflow: hidden;
+}
+
+.co-actions .co-submit .co-ico { width: 20px; height: 20px; flex: 0 0 20px; opacity: .9; }
+
+.co-submit-label { flex: 0 1 auto; }
+
+.co-submit-total {
+  margin-left: 4px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background: rgba(42, 21, 8, .16);
+  border: 1px solid rgba(42, 21, 8, .22);
+  font-size: 13px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+}
+
+body.light-mode .co-submit-total {
+  background: rgba(255, 255, 255, .55);
+  border-color: rgba(122, 84, 16, .22);
+}
+
+/* ---- বিভাজক ---- */
+.co-or {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  margin: 16px 0;
+  color: #8f8377;
+  font: 700 10.5px/1 Inter, Arial, sans-serif;
+  letter-spacing: 1.6px;
+  text-transform: uppercase;
+}
+.co-or::before,
+.co-or::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, .18), transparent);
+}
+body.light-mode .co-or { color: #8a7a63; }
+body.light-mode .co-or::before,
+body.light-mode .co-or::after { background: linear-gradient(90deg, transparent, rgba(122, 84, 16, .22), transparent); }
+
+/* ---- সেকেন্ডারি (WhatsApp) ---- */
+.co-actions .co-wa {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 9px;
+  width: 100% !important;
+  margin: 0 !important;
+  padding: 15px 18px !important;
+  border-radius: 16px !important;
+  background: rgba(37, 211, 102, .10) !important;
+  border: 1.5px solid rgba(37, 211, 102, .45) !important;
+  color: #a8f0c4 !important;
+  font-size: 14px;
+  font-weight: 800;
+  box-shadow: none !important;
+  transition: background .2s ease, border-color .2s ease, transform .15s ease;
+}
+.co-actions .co-wa .co-ico { width: 19px; height: 19px; flex: 0 0 19px; }
+.co-actions .co-wa:hover {
+  background: rgba(37, 211, 102, .18) !important;
+  border-color: rgba(37, 211, 102, .7) !important;
+  color: #d6ffe6 !important;
+}
+.co-actions .co-wa:active { transform: translateY(1px); }
+
+body.light-mode .co-actions .co-wa {
+  background: rgba(37, 211, 102, .12) !important;
+  border-color: rgba(15, 122, 68, .42) !important;
+  color: #0f6b3c !important;
+}
+
+/* ---- ভাঁজ করা নির্দেশনা ---- */
+.co-help {
+  margin-top: 14px;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, .09);
+  background: rgba(255, 255, 255, .03);
+  overflow: hidden;
+}
+.co-help summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 11px 14px;
+  font: 700 12.5px/1.4 Inter, Arial, sans-serif;
+  color: #c9bda9;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  user-select: none;
+}
+.co-help summary::-webkit-details-marker { display: none; }
+.co-help summary::before {
+  content: "?";
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  border: 1px solid rgba(216, 178, 92, .5);
+  color: #e8c98d;
+  font-size: 11px;
+  font-weight: 900;
+  flex: 0 0 18px;
+}
+.co-help summary::after {
+  content: "›";
+  margin-left: auto;
+  transform: rotate(90deg);
+  transition: transform .22s ease;
+  color: #8f8377;
+  font-size: 15px;
+}
+.co-help[open] summary::after { transform: rotate(-90deg); }
+.co-help summary:hover { color: #efe4d2; }
+
+.co-help p {
+  margin: 0;
+  padding: 0 14px 13px;
+  font: 500 12.5px/1.7 Inter, Arial, sans-serif;
+  color: #b9ad9c;
+}
+.co-help p b { color: #f0d9a7; font-weight: 800; }
+
+body.light-mode .co-help { border-color: rgba(122, 84, 16, .18); background: rgba(255, 255, 255, .55); }
+body.light-mode .co-help summary { color: #6b5640; }
+body.light-mode .co-help p { color: #6d5940; }
+body.light-mode .co-help p b { color: #7a5410; }
+
+@media (max-width: 420px) {
+  .co-actions .co-submit { font-size: 14px; padding: 15px 12px !important; gap: 8px; }
+  .co-submit-total { font-size: 12px; padding: 3px 8px; }
+  .co-actions .co-wa { font-size: 13px; }
+}
+
+/* ---------- White theme: ফর্ম ফিল্ডের বর্ডার স্পষ্ট করা ----------
+   base CSS-এ --line = rgba(255,255,255,.10) — সাদা থিমে বর্ডার প্রায়
+   অদৃশ্য হয়ে যাচ্ছিল, তাই ফিল্ড দেখা যেত না। */
+body.light-mode input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+body.light-mode textarea,
+body.light-mode select{
+  background:#ffffff;
+  color:#111318;
+  border:1px solid rgba(17,19,24,.22);
+  box-shadow:0 1px 2px rgba(17,19,24,.05);
+}
+body.light-mode input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):hover,
+body.light-mode textarea:hover,
+body.light-mode select:hover{
+  border-color:rgba(17,19,24,.34);
+}
+body.light-mode input:not([type="checkbox"]):not([type="radio"]):not([type="file"]):focus,
+body.light-mode textarea:focus,
+body.light-mode select:focus{
+  outline:none;
+  border-color:#c99a32;
+  box-shadow:0 0 0 3px rgba(216,178,92,.20);
+}
+body.light-mode input::placeholder,
+body.light-mode textarea::placeholder{
+  color:#8d8d99;
+  opacity:1;
+}
+
+/* কার্ড / পিল / হেল্প ব্লক — সাদা থিমে সীমানা একটু বেশি চোখে পড়ার মতো */
+body.light-mode .co-pay-card,
+body.light-mode .co-summary-item,
+body.light-mode .co-account,
+body.light-mode .co-help,
+body.light-mode .co-coupon,
+body.light-mode .page-card{
+  border:1px solid rgba(17,19,24,.12);
+}
+body.light-mode .notice.co-before{
+  background:rgba(216,178,92,.14);
+  border:1px solid rgba(122,84,16,.22);
+  color:#6b5233;
+}
+
+/* White theme: "Delivery charge must be paid in advance" নোটের কনট্রাস্ট */
+body.light-mode .co-server-note,
+body.light-mode #summaryNotice{
+  color:#5b4a2e;
+  background:rgba(216,178,92,.16);
+  border:1px solid rgba(122,84,16,.22);
+  border-radius:12px;
+  padding:10px 12px;
+}
+body.light-mode #summaryNotice b,
+body.light-mode #summaryNotice #codAdvanceAmount{color:#7a4f08}
+
+/* পেজ বদলানোর সময় যেন ডার্ক ব্যাকগ্রাউন্ড ঝলক না আসে */
+html.light-mode:has(body.light-mode){background:#f5f5f7}
+html.light-mode body.light-mode{background:#f5f5f7}
+
+/* ============================================================
+   WHITE THEME — চেকআউট ফর্ম পরিষ্কার দেখানোর ডিজাইন
+   (শুধু body.light-mode-এ সক্রিয়, ডার্ক থিম অপরিবর্তিত)
+   ============================================================ */
+
+/* হেডার — আধা-স্বচ্ছ থাকায় নিচের লেখা ভেতরে দেখা যেত */
+body.light-mode .topbar{
+  background:#ffffff;
+  border-color:rgba(17,19,24,.10);
+  box-shadow:0 10px 30px rgba(17,19,24,.10);
+  backdrop-filter:none;
+}
+
+/* পেজের কার্ড / সেকশন */
+body.light-mode .page-grid{ gap:18px; }
+body.light-mode .page-card{
+  background:#ffffff;
+  border:1px solid rgba(17,19,24,.10);
+  border-radius:20px;
+  box-shadow:0 10px 30px rgba(17,19,24,.07);
+  padding:20px 18px 22px;
+}
+body.light-mode .section-title{
+  color:#141519;
+  font-weight:900;
+  letter-spacing:-.4px;
+  margin:0 0 16px;
+  padding-bottom:12px;
+  border-bottom:1px solid rgba(17,19,24,.08);
+}
+
+/* লেবেল — স্পষ্ট, গা dark */
+body.light-mode .co-label,
+body.light-mode .settings-form label,
+body.light-mode .co-field > label{
+  color:#2b3038;
+  font-size:12.5px;
+  font-weight:800;
+  letter-spacing:.15px;
+}
+body.light-mode .co-req{ color:#b8860b; }
+
+/* ইনপুট / সিলেক্ট / টেক্সটএরিয়া — সাদা কার্ডের উপর হালকা ধূসর ফিল্ড */
+body.light-mode .co-field input:not([type="checkbox"]):not([type="radio"]),
+body.light-mode .co-field select,
+body.light-mode .co-field textarea,
+body.light-mode .checkout-input,
+body.light-mode .auth-input{
+  background:#f7f8fa;
+  color:#14161a;
+  border:1.5px solid #d3d8e0;
+  border-radius:13px;
+  min-height:50px;
+  padding:14px 14px;
+  font-size:14.5px;
+  font-weight:600;
+  box-shadow:inset 0 1px 2px rgba(17,19,24,.04);
+  transition:border-color .15s ease, background .15s ease, box-shadow .15s ease;
+}
+body.light-mode .co-field input::placeholder,
+body.light-mode .co-field textarea::placeholder,
+body.light-mode .checkout-input::placeholder,
+body.light-mode .auth-input::placeholder{
+  color:#939aa6;
+  font-weight:500;
+}
+body.light-mode .co-field input:hover,
+body.light-mode .co-field select:hover,
+body.light-mode .co-field textarea:hover{
+  border-color:#b9c0cb;
+  background:#ffffff;
+}
+body.light-mode .co-field input:focus,
+body.light-mode .co-field select:focus,
+body.light-mode .co-field textarea:focus{
+  outline:none;
+  background:#ffffff;
+  border-color:#c99a32;
+  box-shadow:0 0 0 4px rgba(201,154,50,.16);
+}
+body.light-mode .co-field select{
+  appearance:none;
+  background-image:linear-gradient(45deg,transparent 49%,#6b7280 50%),linear-gradient(-45deg,transparent 49%,#6b7280 50%);
+  background-position:calc(100% - 20px) 22px, calc(100% - 14px) 22px;
+  background-size:6px 6px,6px 6px;
+  background-repeat:no-repeat;
+  padding-right:40px;
+}
+body.light-mode .co-field select:disabled{
+  background-color:#eef0f3;
+  color:#98a0ab;
+  border-color:#e0e4ea;
+}
+body.light-mode .co-field textarea{ min-height:92px; }
+
+/* ভুল থাকলে */
+body.light-mode .co-field input[aria-invalid="true"],
+body.light-mode .co-field select[aria-invalid="true"],
+body.light-mode .co-field textarea[aria-invalid="true"]{
+  border-color:#e0405f;
+  background:#fff7f9;
+  box-shadow:0 0 0 3px rgba(224,64,95,.12);
+}
+
+/* চেকবক্স — লাইট থিমে কালো বর্গাকার ব্লক দেখাত */
+body.light-mode .co-check{
+  color:#3b414b;
+  font-weight:600;
+  line-height:1.5;
+}
+body.light-mode .co-check input[type="checkbox"]{
+  appearance:none;
+  -webkit-appearance:none;
+  width:22px;height:22px;
+  min-width:22px;
+  border-radius:7px;
+  border:1.8px solid #b9c0cb;
+  background:#ffffff;
+  display:grid;place-items:center;
+  cursor:pointer;
+  box-shadow:inset 0 1px 2px rgba(17,19,24,.06);
+  transition:.15s ease;
+}
+body.light-mode .co-check input[type="checkbox"]:checked{
+  border-color:#c99a32;
+  background:linear-gradient(180deg,#ffe18a,#d3a53c);
+}
+body.light-mode .co-check input[type="checkbox"]:checked::after{
+  content:"";
+  width:11px;height:6px;
+  border-left:2.4px solid #3a2a05;
+  border-bottom:2.4px solid #3a2a05;
+  transform:rotate(-45deg) translateY(-1px);
+}
+
+/* পেমেন্ট অপশন কার্ড */
+body.light-mode .co-pay-card{
+  background:#ffffff;
+  border:1.5px solid #dde1e8;
+  border-radius:14px;
+  box-shadow:0 1px 2px rgba(17,19,24,.04);
+}
+body.light-mode .co-pay-card:has(input:checked){
+  background:#fffbef;
+  border-color:#d3a53c;
+  box-shadow:0 0 0 3px rgba(201,154,50,.14);
+}
+body.light-mode .co-pay-body b{ color:#14161a; }
+body.light-mode .co-pay-body em{ color:#6b7280; }
+
+/* অর্ডার সামারি */
+body.light-mode .co-summary-item{
+  background:#f8f9fb;
+  border:1px solid #e3e7ed;
+  border-radius:14px;
+}
+body.light-mode .co-summary-item h4{ color:#14161a; font-weight:800; }
+body.light-mode .co-line{ color:#4b5563; font-weight:600; }
+body.light-mode .co-line b{ color:#14161a; }
+body.light-mode .drawer-total{
+  background:#fffbef;
+  border:1.5px solid rgba(201,154,50,.35);
+  border-radius:14px;
+  font-weight:900;
+}
+body.light-mode .drawer-total span:last-child{ color:#8a5a06; }
+
+/* কুপন + বাটন */
+body.light-mode .co-coupon input{
+  background:#f7f8fa;
+  border:1.5px solid #d3d8e0;
+  border-radius:13px;
+  font-weight:700;
+}
+body.light-mode .co-help{
+  background:#eef1f5;
+  border:1px solid #e0e4ea;
+  border-radius:14px;
+}
+body.light-mode .co-help summary{ color:#2b3038; }
+
+/* মোবাইলে স্পেসিং আরেকটু আরামদায়ক */
+@media (max-width:760px){
+  body.light-mode .page-card{ padding:16px 14px 18px; border-radius:18px; }
+  body.light-mode .co-field input:not([type="checkbox"]):not([type="radio"]),
+  body.light-mode .co-field select{ min-height:52px; font-size:15px; }
+}
+
+/* সেকশন হেডিং বেশি বড় হয়ে যাচ্ছিল — ঠিক মাপে আনা */
+body.light-mode .page-card .section-title{
+  font-size:21px;
+  font-weight:800;
+  letter-spacing:-.25px;
+  margin:0 0 14px;
+  padding-bottom:11px;
+}
+@media (max-width:760px){
+  body.light-mode .page-card .section-title{ font-size:18.5px; }
+  /* ফিক্সড বটম নেভ যেন শেষ ফিল্ড ঢেকে না দেয় */
+  body.light-mode .page-grid{ padding-bottom:104px; }
+}
+
+/* ---------- নোটিশ বক্স: লাইট থিমে পড়া যাওয়ার মতো কনট্রাস্ট ----------
+   আগে সোনালি লেখা (#f4d987) হালকা ক্রিম ব্যাকগ্রাউন্ডে বসত → প্রায় অদৃশ্য।
+   এখন গাঢ় বাদামি লেখা + স্পষ্ট বর্ডার। */
+body.light-mode .notice,
+body.light-mode .co-cod-notice,
+body.light-mode .notice.co-before{
+  color:#4a3410;
+  background:#fff6de;
+  border:1.5px solid rgba(163,114,16,.38);
+  border-radius:13px;
+  font-weight:800;
+  line-height:1.55;
+  padding:12px 14px;
+}
+body.light-mode .notice b,
+body.light-mode .co-cod-notice b,
+body.light-mode #codAdvanceAmount{
+  color:#8a4a00;
+  font-weight:900;
+}
+
+/* ---------- পেমেন্ট অপশনের ব্র্যান্ড লোগো ---------- */
+.co-pay-logo{
+  display:block;
+  width:86px;
+  height:auto;
+  margin:0 0 5px;
+  border-radius:6px;
+}
+.co-pay-card .co-pay-body{ display:flex; flex-direction:column; gap:2px; }
+body.light-mode .co-pay-card .co-pay-logo{ box-shadow:0 2px 8px rgba(17,19,24,.10); }
+
+
+/* ============================================================
+   প্রিমিয়াম টাইপোগ্রাফি — 섹শন হেডিং এখন ডিসপ্লে সেরিফ (Playfair)
+   ইন্টার বসডি টেক্সটেই থাকে, শুধু বড় হেডিংগুলো এলিগ্যান্ট হয়
+   ============================================================ */
+.section-title,
+.sn-recent-title,
+.sn-smart-title,
+.shops-title,
+h2.section-title,
+h3.section-title{
+  font-family:"Playfair Display", Georgia, "Times New Roman", serif !important;
+  font-weight:600 !important;
+  letter-spacing:-.5px !important;
+  line-height:1.2 !important;
+}
+.section-title b,
+.sn-recent-title b,
+.sn-smart-title b{ font-weight:700 !important; }
+
+/* পেজ হিরো টাইটেলও একই পরিবারে */
+.page-hero h1,
+.hero h1{
+  font-family:"Playfair Display", Georgia, "Times New Roman", serif !important;
+  font-weight:600 !important;
+  letter-spacing:-.8px !important;
+}
+
+/* মোবাইলে সাইজ একটু ব্যালান্সড */
+@media (max-width:430px){
+  .section-title{ font-size:clamp(20px, 6.2vw, 26px) !important; }
+}
+
+/* মোবাইলে সামারি কার্ড ফর্মের ভেতরে এলে দেখতে যেন এলোমেলো না লাগে */
+.co-summary-card.is-inline{
+  margin:18px 0 14px;
+  border:1px solid rgba(216,178,92,.18);
+  background:rgba(255,255,255,.03);
+  border-radius:20px;
+  padding:16px 16px 14px;
+}
+.co-summary-card.is-inline .section-title{font-size:20px;margin:0 0 10px}
+.co-summary-card.is-inline .co-coupon{margin-top:14px}
+@media (max-width:768px){
+  /* ডেস্কটপের স্টিকি/কলাম আচরণ মোবাইলে দরকার নেই */
+  .co-summary-card.is-inline{position:static;top:auto}
+}

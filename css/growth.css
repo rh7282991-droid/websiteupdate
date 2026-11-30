@@ -1,0 +1,494 @@
+/* ============================================================
+   ShopNoz — growth / marketing UI (flash sale, popup, stock
+   alert, recently viewed). সব রঙ/ফন্ট সাইটের বিদ্যমান
+   --gold / --line / Inter টোকেন থেকেই নেওয়া।
+   ============================================================ */
+
+/* ---------- ১. ফ্ল্যাশ সেল স্ট্রিপ ---------- */
+.sn-flash-slot:empty { display: none; }
+
+.sn-flash {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 10px 12px;
+  margin: 0 0 18px;
+  padding: 11px 14px;
+  border: 1px solid rgba(216, 178, 92, .30);
+  border-radius: 18px;
+  background:
+    radial-gradient(120% 180% at 0% 0%, rgba(216, 178, 92, .16), transparent 55%),
+    linear-gradient(180deg, rgba(255, 255, 255, .07), rgba(255, 255, 255, .02));
+  box-shadow: 0 14px 34px rgba(0, 0, 0, .32);
+  min-height: 0;
+}
+
+.sn-flash-main {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex: 1 1 auto;
+  min-width: 0;
+}
+
+.sn-flash-bolt {
+  display: inline-grid;
+  place-items: center;
+  width: 26px;
+  height: 26px;
+  flex: 0 0 auto;
+  border-radius: 9px;
+  background: linear-gradient(180deg, #ffe18a, #c99a32);
+  color: #1b0d16;
+  font-size: 14px;
+  line-height: 1;
+}
+
+.sn-flash-title {
+  font-size: 14px;
+  font-weight: 900;
+  letter-spacing: -.1px;
+  color: #fff;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  min-width: 0;
+}
+
+.sn-flash-off {
+  flex: 0 0 auto;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid rgba(216, 178, 92, .42);
+  background: rgba(216, 178, 92, .14);
+  color: #f4d987;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: .3px;
+}
+
+.sn-flash-side {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin-left: auto;
+  flex: 0 0 auto;
+}
+
+.sn-flash-clock {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 5px 9px;
+  border-radius: 10px;
+  border: 1px solid rgba(255, 255, 255, .10);
+  background: rgba(0, 0, 0, .40);
+  color: #f4d987;
+  font-size: 14px;
+  font-weight: 900;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: .6px;
+  white-space: nowrap;
+}
+
+.sn-flash-clock::before {
+  content: "";
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: #ff6b6b;
+  box-shadow: 0 0 0 0 rgba(255, 107, 107, .5);
+  animation: snPulse 1.6s ease-out infinite;
+}
+
+@keyframes snPulse {
+  0%   { box-shadow: 0 0 0 0 rgba(255, 107, 107, .55); }
+  70%  { box-shadow: 0 0 0 7px rgba(255, 107, 107, 0); }
+  100% { box-shadow: 0 0 0 0 rgba(255, 107, 107, 0); }
+}
+
+.sn-flash-btn {
+  flex: 0 0 auto;
+  min-height: 34px;
+  padding: 7px 14px;
+  border: 1px solid rgba(216, 178, 92, .55);
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ffe18a, #c99a32);
+  color: #1b0d16;
+  font-family: inherit;
+  font-size: 12px;
+  font-weight: 900;
+  letter-spacing: .4px;
+  cursor: pointer;
+  transition: transform .25s ease, box-shadow .25s ease;
+}
+
+.sn-flash-btn:hover {
+  transform: translateY(-1px);
+  box-shadow: 0 8px 18px rgba(216, 178, 92, .22);
+}
+
+/* ---------- ২. ফ্ল্যাশ সেল ডিসকাউন্ট চিপ ---------- */
+.sn-off {
+  position: absolute;
+  top: 10px;
+  left: 10px;
+  z-index: 2;
+  padding: 4px 9px;
+  border-radius: 999px;
+  background: linear-gradient(180deg, #ffe18a, #c99a32);
+  color: #1b0d16;
+  font-size: 11px;
+  font-weight: 900;
+  letter-spacing: .3px;
+  box-shadow: 0 6px 16px rgba(0, 0, 0, .35);
+  pointer-events: none;
+}
+
+/* ---------- ৩. স্টক শেষ — জানান ---------- */
+.sn-stock-wrap { margin-top: 9px; }
+
+.sn-stock-btn {
+  width: 100%;
+  padding: 12px;
+  border: 1px dashed rgba(216, 178, 92, .45);
+  border-radius: 13px;
+  background: rgba(216, 178, 92, .08);
+  color: #f4d987;
+  font-family: inherit;
+  font-weight: 900;
+  font-size: 13px;
+  cursor: pointer;
+  transition: .3s ease;
+}
+
+.sn-stock-btn:hover {
+  border-color: rgba(216, 178, 92, .65);
+  background: rgba(216, 178, 92, .14);
+}
+
+.sn-stock-form {
+  display: grid;
+  gap: 8px;
+  margin-top: 9px;
+}
+
+.sn-stock-form[hidden] { display: none; }
+
+.sn-stock-input {
+  margin: 0;
+  padding: 10px 12px;
+  border-radius: 11px;
+  font-family: inherit;
+  font-size: 13px;
+}
+
+.sn-stock-send {
+  min-height: 42px;
+  padding: 10px 14px;
+  border: 0;
+  border-radius: 11px;
+  background: linear-gradient(180deg, #ffe18a, #c99a32);
+  color: #1b0d16;
+  font-family: inherit;
+  font-size: 13px;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.sn-stock-send:disabled {
+  opacity: .6;
+  cursor: default;
+}
+
+.sn-stock-note {
+  margin: 0;
+  font-size: 12px;
+  color: #ff9d9d;
+  line-height: 1.4;
+}
+
+.sn-stock-done {
+  margin: 9px 0 0;
+  padding: 10px 12px;
+  border: 1px solid rgba(216, 178, 92, .30);
+  border-radius: 11px;
+  background: rgba(216, 178, 92, .08);
+  color: #f4d987;
+  font-size: 13px;
+  font-weight: 800;
+  line-height: 1.4;
+}
+
+/* ---------- ৪. সম্প্রতি দেখা ---------- */
+.sn-recent {
+  display: none;
+  margin-top: 34px;
+}
+
+.sn-recent.is-on { display: block; }
+
+.sn-recent-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.sn-recent-title {
+  margin: 0;
+  font-size: 22px;
+  letter-spacing: -.6px;
+}
+
+.sn-recent-title b { color: var(--gold); }
+
+.sn-recent-list {
+  display: flex;
+  gap: 12px;
+  overflow-x: auto;
+  padding-bottom: 8px;
+  -webkit-overflow-scrolling: touch;
+}
+
+.sn-recent-card {
+  flex: 0 0 132px;
+  width: 132px;
+  display: block;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: linear-gradient(180deg, rgba(255, 255, 255, .075), rgba(255, 255, 255, .025));
+  color: inherit;
+  text-decoration: none;
+  transition: .3s ease;
+}
+
+.sn-recent-card:hover {
+  transform: translateY(-3px);
+  border-color: rgba(216, 178, 92, .35);
+}
+
+.sn-recent-card .photo {
+  position: relative;
+  height: auto;
+  background: #111;
+}
+
+.sn-recent-card img {
+  width: 100%;
+  height: 150px;
+  object-fit: cover;
+  display: block;
+  background: #111;
+}
+
+.sn-recent-body { padding: 9px 10px 11px; }
+
+.sn-recent-name {
+  display: -webkit-box;
+  -webkit-line-clamp: 2;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+  min-height: 32px;
+  font-size: 12px;
+  font-weight: 800;
+  line-height: 1.35;
+}
+
+.sn-recent-price {
+  margin-top: 5px;
+  color: var(--gold);
+  font-size: 13px;
+  font-weight: 900;
+}
+
+/* ---------- ৫. পপআপ ---------- */
+html.sn-lock,
+body.sn-lock {
+  overflow: hidden !important;
+}
+
+.sn-pop-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1200;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: rgba(3, 3, 5, .74);
+  -webkit-backdrop-filter: blur(6px);
+  backdrop-filter: blur(6px);
+  animation: snFade .22s ease both;
+}
+
+@keyframes snFade {
+  from { opacity: 0; }
+  to   { opacity: 1; }
+}
+
+.sn-pop {
+  position: relative;
+  width: min(420px, 100%);
+  max-height: calc(100vh - 36px);
+  max-height: calc(100dvh - 36px);
+  overflow: auto;
+  border: 1px solid rgba(216, 178, 92, .28);
+  border-radius: 24px;
+  background: linear-gradient(180deg, #17141a, #0a0a0c);
+  box-shadow: 0 30px 80px rgba(0, 0, 0, .65);
+  animation: snRise .26s ease both;
+}
+
+@keyframes snRise {
+  from { transform: translateY(10px) scale(.985); opacity: 0; }
+  to   { transform: none; opacity: 1; }
+}
+
+.sn-pop-media {
+  display: block;
+  width: 100%;
+  height: 190px;
+  object-fit: cover;
+  background: #111;
+}
+
+.sn-pop-body { padding: 18px 18px 18px; }
+
+.sn-pop-title {
+  margin: 0 0 8px;
+  font-size: 22px;
+  line-height: 1.25;
+  letter-spacing: -.5px;
+  color: #fff;
+}
+
+.sn-pop-text {
+  margin: 0;
+  color: #cfcfd6;
+  font-size: 14px;
+  line-height: 1.65;
+  white-space: pre-line;
+}
+
+.sn-pop-cta {
+  margin-top: 16px;
+  min-height: 50px;
+  padding: 14px 18px;
+  border-radius: 14px;
+  font-size: 15px;
+}
+
+.sn-pop-x {
+  position: absolute;
+  top: 10px;
+  right: 10px;
+  z-index: 2;
+  width: 34px;
+  height: 34px;
+  display: grid;
+  place-items: center;
+  padding: 0;
+  border: 1px solid rgba(255, 255, 255, .22);
+  border-radius: 50%;
+  background: rgba(0, 0, 0, .55);
+  color: #fff;
+  font-family: inherit;
+  font-size: 20px;
+  line-height: 1;
+  cursor: pointer;
+}
+
+.sn-pop-x:hover { border-color: rgba(216, 178, 92, .55); color: #f4d987; }
+
+/* ---------- ৬. লাইট মোড ---------- */
+body.light-mode .sn-flash-title { color: #111; }
+body.light-mode .sn-flash {
+  background:
+    radial-gradient(120% 180% at 0% 0%, rgba(216, 178, 92, .22), transparent 55%),
+    linear-gradient(180deg, rgba(255, 255, 255, .96), rgba(248, 246, 240, .94));
+  box-shadow: 0 12px 30px rgba(0, 0, 0, .10);
+}
+body.light-mode .sn-flash-clock,
+body.light-mode .sn-off { background: rgba(0, 0, 0, .72); }
+body.light-mode .sn-pop {
+  background: #fff;
+  border-color: rgba(216, 178, 92, .40);
+}
+body.light-mode .sn-pop-title { color: #111; }
+body.light-mode .sn-pop-text { color: #555862; }
+body.light-mode .sn-recent-card {
+  background: rgba(255, 255, 255, .9);
+  border-color: rgba(0, 0, 0, .08);
+}
+body.light-mode .sn-recent-name { color: #111; }
+body.light-mode .sn-stock-btn { color: #7a5512; }
+
+/* ---------- ৭. মোবাইল (390px) ---------- */
+@media (max-width: 430px) {
+  .sn-flash {
+    padding: 10px 12px;
+    gap: 8px 10px;
+  }
+  .sn-flash-title { font-size: 13px; }
+  .sn-flash-clock { font-size: 13px; padding: 4px 8px; }
+  .sn-flash-btn { min-height: 32px; padding: 6px 12px; font-size: 11px; }
+  .sn-flash-side { margin-left: auto; }
+  .sn-recent-title { font-size: 19px; }
+  .sn-recent-card { flex-basis: 118px; width: 118px; }
+  .sn-recent-card img { height: 132px; }
+  .sn-pop-body { padding: 16px; }
+  .sn-pop-title { font-size: 19px; }
+  .sn-pop-media { height: 160px; }
+}
+
+/* ---------- ৮. রিডিউসড মোশন ---------- */
+@media (prefers-reduced-motion: reduce) {
+  .sn-flash-clock::before { animation: none; }
+  .sn-pop,
+  .sn-pop-overlay,
+  .sn-flash-btn,
+  .sn-recent-card { animation: none !important; transition: none !important; }
+}
+
+/* ---------- Recently viewed strip (products/search) — ক্লিপিং ফিক্স ---------- */
+.sn-recent{
+  overflow:visible;
+}
+.sn-recent-list{
+  align-items:stretch;
+  padding:2px 2px 14px;
+  scroll-snap-type:x proximity;
+}
+.sn-recent-card{
+  display:flex;
+  flex-direction:column;
+  height:auto;
+  scroll-snap-align:start;
+}
+.sn-recent-card .photo{
+  height:auto!important;
+  overflow:hidden;
+  background:transparent;
+}
+.sn-recent-card img{
+  height:150px;
+  object-position:top center;
+}
+.sn-recent-body{
+  display:flex;
+  flex-direction:column;
+  gap:4px;
+  flex:1;
+}
+.sn-recent-name{
+  min-height:34px;
+  overflow:hidden;
+}
+body.light-mode .sn-recent-card{
+  background:#fff;
+  border-color:rgba(0,0,0,.10);
+}
+body.light-mode .sn-recent-name{color:#16161a}
+body.light-mode .sn-recent-price{color:#7a4f08}

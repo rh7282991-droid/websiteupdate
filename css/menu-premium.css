@@ -1,0 +1,285 @@
+/* ============================================================
+   ShopNoz — PREMIUM SLIDE-OUT MENU
+   ------------------------------------------------------------
+   আগে: প্রতিটা লিংক একটা মোটা বর্ডার-বক্স, ৯০০ ওয়েট লেখা —
+   ভারী আর সস্তা দেখাত।
+   এখন: বর্ডারহীন সারি, আইকন + লেবেল + শেভরন, চুলের মতো সরু দাগ,
+   মৃদু সোনালি wash, নরম স্লাইড অ্যানিমেশন — লাক্সারি ফিল।
+
+   ফাইলটা সবার শেষে লোড হয়, তাই index.css-এর !important
+   রুলগুলোও সহজে অতিক্রম করা যায়।
+   ============================================================ */
+
+/* ---------------- backdrop ---------------- */
+.premium-menu{
+  position:fixed !important;
+  inset:0 !important;
+  z-index:3200 !important;
+  display:none;
+  background:rgba(5,4,7,.58) !important;
+  -webkit-backdrop-filter:blur(18px) saturate(120%);
+  backdrop-filter:blur(18px) saturate(120%);
+  opacity:0;
+  transition:opacity .28s ease;
+}
+.premium-menu.active{
+  display:block !important;
+  opacity:1;
+}
+
+/* ---------------- panel ---------------- */
+.menu-panel{
+  position:absolute !important;
+  top:0 !important; right:0 !important; bottom:0 !important;
+  width:min(374px,92vw) !important;
+  padding:0 !important;
+  display:flex;
+  flex-direction:column;
+  overflow:auto !important;
+  border-left:1px solid rgba(216,178,92,.14) !important;
+  background:
+    radial-gradient(120% 60% at 100% 0%, rgba(216,178,92,.10), transparent 62%),
+    linear-gradient(180deg, #16131a 0%, #0b0a0e 60%, #080709 100%) !important;
+  box-shadow:-28px 0 70px rgba(0,0,0,.55) !important;
+  transform:translateX(14px);
+  animation:snMenuIn .34s cubic-bezier(.22,.8,.28,1) forwards;
+}
+@keyframes snMenuIn{ to{ transform:translateX(0) } }
+@media (prefers-reduced-motion:reduce){
+  .menu-panel{animation:none;transform:none}
+  .premium-menu{transition:none}
+}
+
+/* ---------------- header ---------------- */
+.menu-head{
+  display:flex !important;
+  align-items:center !important;
+  justify-content:space-between !important;
+  gap:12px;
+  margin:0 !important;
+  padding:22px 20px 18px !important;
+  border-bottom:1px solid rgba(255,255,255,.07) !important;
+}
+
+.menu-head h2{
+  margin:0 !important;
+  display:flex;
+  flex-direction:column;
+  gap:5px;
+  font:600 12px/1 Inter, Arial, sans-serif !important;
+  letter-spacing:.38em !important;
+  text-transform:uppercase !important;
+  color:#e6c67f !important;
+}
+.menu-head h2::after{
+  content:"ShopNoz";
+  font:400 15px/1 "Playfair Display", Georgia, serif;
+  letter-spacing:.04em;
+  text-transform:none;
+  color:rgba(255,255,255,.42);
+}
+
+.menu-close{
+  flex:0 0 38px;
+  width:38px !important;
+  height:38px !important;
+  display:grid !important;
+  place-items:center !important;
+  border-radius:50% !important;
+  border:1px solid rgba(255,255,255,.10) !important;
+  background:rgba(255,255,255,.045) !important;
+  color:rgba(255,255,255,.72) !important;
+  font:400 20px/1 Inter, Arial, sans-serif !important;
+  cursor:pointer !important;
+  transition:background .18s ease, border-color .18s ease, color .18s ease, transform .18s ease;
+}
+.menu-close:hover{
+  background:rgba(216,178,92,.16) !important;
+  border-color:rgba(216,178,92,.40) !important;
+  color:#f3dda6 !important;
+  transform:rotate(90deg);
+}
+.menu-close:focus-visible{outline:2px solid #d8b25c;outline-offset:2px}
+
+/* ---------------- links ---------------- */
+.menu-links{
+  display:flex !important;
+  flex-direction:column !important;
+  gap:0 !important;
+  padding:8px 10px 0 !important;
+}
+
+.menu-link{
+  position:relative !important;
+  width:100% !important;
+  min-height:0 !important;
+  display:flex !important;
+  align-items:center !important;
+  gap:13px !important;
+  padding:15px 12px !important;
+  border:0 !important;
+  border-radius:12px !important;
+  background:transparent !important;
+  box-shadow:none !important;
+  color:rgba(255,255,255,.86) !important;
+  text-decoration:none !important;
+  text-align:left !important;
+  font:600 14.5px/1.2 Inter, Arial, sans-serif !important;
+  letter-spacing:.1px !important;
+  cursor:pointer !important;
+  transition:background .18s ease, color .18s ease, padding-left .18s ease;
+  font-family:Inter, Arial, sans-serif !important;
+}
+
+/* চুলের মতো সরু বিভাজক */
+.menu-link + .menu-link::before{
+  content:"";
+  position:absolute;
+  top:0; left:50px; right:12px;
+  height:1px;
+  background:linear-gradient(90deg, rgba(255,255,255,.08), rgba(255,255,255,.02));
+}
+
+/* আইকন — CSS mask, কোনো এক্সট্রা ফাইল/ফন্ট লাগে না */
+.menu-link::after{
+  /* ডিফল্ট: শেভরন */
+  content:"";
+  position:absolute;
+  right:14px; top:50%;
+  width:7px; height:7px;
+  border-right:1.5px solid currentColor;
+  border-top:1.5px solid currentColor;
+  transform:translateY(-50%) rotate(45deg);
+  opacity:.26;
+  transition:opacity .18s ease, right .18s ease;
+}
+
+/* আইকন আলাদা প্লে-হোল্ডার — :has() ছাড়া করতে <i> দরকার;
+   তাই ::marker-এর বদলে ব্যাকগ্রাউন্ড-মাস্ক যোগ করছি প্রথম চাইল্ডে */
+.menu-link > *{display:none !important}
+
+.menu-link{
+  background-image:var(--sn-ico, none) !important;
+  background-repeat:no-repeat !important;
+  background-position:12px center !important;
+  background-size:18px 18px !important;
+  padding-left:44px !important;
+}
+
+/* ---- প্রতি লিংকের আইকন ---- */
+.menu-link[href="index.html"]{
+  --sn-ico:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23a99d8e'><path d='M12 3 2 12h3v9h6v-6h2v6h6v-9h3z'/></svg>");
+}
+.menu-link[href="products.html"]{
+  --sn-ico:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23a99d8e'><path d='M4 5h7v7H4zM13 5h7v7h-7zM4 14h7v5H4zM13 14h7v5h-7z'/></svg>");
+}
+.menu-link[href="wishlist.html"]{
+  --sn-ico:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23a99d8e'><path d='M12 20.5S3.5 15.6 3.5 9.9A4.4 4.4 0 0 1 12 7.6a4.4 4.4 0 0 1 8.5 2.3c0 5.7-8.5 10.6-8.5 10.6z'/></svg>");
+}
+.menu-link[href="cart.html"]{
+  --sn-ico:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23a99d8e'><path d='M7 7V6a5 5 0 0 1 10 0v1h3l-1 13H5L4 7h3zm2 0h6V6a3 3 0 0 0-6 0v1z'/></svg>");
+}
+.menu-link[href="track.html"]{
+  --sn-ico:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23a99d8e'><path d='M3 6h11v9H3zM14 9h4l3 3v3h-7z'/><circle cx='6.5' cy='17.5' r='1.8'/><circle cx='17.5' cy='17.5' r='1.8'/></svg>");
+}
+.menu-link[href="profile.html"]{
+  --sn-ico:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%23a99d8e'><path d='M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8zm-8 8c0-4 3.6-6 8-6s8 2 8 6z'/></svg>");
+}
+.menu-link[onclick*="ImageSearch"]{
+  --sn-ico:url("data:image/svg+xml;utf8,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23a99d8e' stroke-width='1.8' stroke-linecap='round'><path d='M4 8V5a1 1 0 0 1 1-1h3M20 8V5a1 1 0 0 0-1-1h-3M4 16v3a1 1 0 0 0 1 1h3M20 16v3a1 1 0 0 1-1 1h-3M3 12h18'/></svg>");
+}
+
+/* hover / focus — সোনালি wash, হালকা সরা */
+.menu-link:hover,
+.menu-link:focus-visible{
+  background-color:rgba(216,178,92,.10) !important;
+  color:#f2d79c !important;
+  padding-left:48px !important;
+  transform:none !important;
+  outline:none;
+}
+.menu-link:hover::after,
+.menu-link:focus-visible::after{
+  opacity:.75;
+  right:11px;
+}
+.menu-link:hover::before,
+.menu-link:hover + .menu-link::before{opacity:0}
+
+.menu-link:active{background-color:rgba(216,178,92,.16) !important}
+
+/* ---------------- footer ---------------- */
+.menu-footer-brand{
+  margin:auto 10px 0 !important;
+  padding:18px 12px 26px !important;
+  border-top:1px solid rgba(255,255,255,.07);
+  font:500 10.5px/1.5 Inter, Arial, sans-serif;
+  letter-spacing:.24em;
+  text-transform:uppercase;
+  color:rgba(255,255,255,.30) !important;
+  text-align:left;
+}
+
+/* ---------------- light theme ---------------- */
+body.light-mode .premium-menu{background:rgba(60,45,35,.34) !important}
+body.light-mode .menu-panel{
+  border-left-color:rgba(184,138,50,.22) !important;
+  background:
+    radial-gradient(120% 60% at 100% 0%, rgba(216,178,92,.20), transparent 62%),
+    linear-gradient(180deg,#fffaf3 0%,#fdf3e6 100%) !important;
+  box-shadow:-28px 0 70px rgba(90,60,20,.20) !important;
+}
+body.light-mode .menu-head{border-bottom-color:rgba(72,38,55,.10) !important}
+body.light-mode .menu-head h2{color:#8a6a25 !important}
+body.light-mode .menu-head h2::after{color:rgba(40,25,20,.42)}
+body.light-mode .menu-close{
+  border-color:rgba(72,38,55,.14) !important;
+  background:rgba(72,38,55,.05) !important;
+  color:#3a2b22 !important;
+}
+body.light-mode .menu-link{color:#2a1b23 !important}
+body.light-mode .menu-link + .menu-link::before{
+  background:linear-gradient(90deg, rgba(72,38,55,.14), rgba(72,38,55,.04));
+}
+body.light-mode .menu-link:hover,
+body.light-mode .menu-link:focus-visible{
+  background-color:rgba(184,138,50,.14) !important;
+  color:#7a4f08 !important;
+}
+body.light-mode .menu-footer-brand{
+  border-top-color:rgba(72,38,55,.10);
+  color:rgba(40,25,20,.40) !important;
+}
+
+/* ---------------- ছোট স্ক্রিন ---------------- */
+@media (max-width:380px){
+  .menu-panel{width:100% !important}
+  .menu-link{font-size:14px !important;padding:14px 12px !important;padding-left:42px !important}
+}
+
+/* ---- আইকন যেন hover/focus-এও টিকে থাকে ----
+   index.css-এর `background: linear-gradient(...)` shorthand আইকন
+   মুছে দিত, তাই প্রতিটা স্টেটে আলাদা করে বসাচ্ছি। */
+.menu-link,
+.menu-link:hover,
+.menu-link:focus-visible,
+.menu-link:active{
+  background-image:var(--sn-ico, none) !important;
+  background-repeat:no-repeat !important;
+  background-position:12px center !important;
+  background-size:18px 18px !important;
+}
+
+/* hover-এ আইকনটা সোনালি আভায় */
+.menu-link:hover{ background-blend-mode:normal }
+
+/* menu count badge (cart / wishlist) */
+.menu-link .menu-count{
+  display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;
+  margin-left:8px;padding:0 7px;border-radius:999px;background:#e11d48;color:#fff;
+  font:700 12px/1 -apple-system,Segoe UI,sans-serif;vertical-align:middle;
+}
+.menu-link .menu-count[data-empty="true"]{display:none}
+.wish-size.size-missing{outline:2px solid #e11d48;outline-offset:2px}
+.page-actions .wish-size{flex:0 0 118px;width:118px;min-width:118px;margin-left:auto}
+@media(max-width:520px){.page-actions .wish-size{width:100%;flex:1 1 100%;margin-left:0}}
