@@ -1,0 +1,659 @@
+[
+  {
+    "name": "Azure Snow Pakistani Set",
+    "category": "Pakistani 3 Piece",
+    "tags": [
+      "new",
+      "pakistani"
+    ],
+    "image": "assets/img/azure-snow-pakistani-set.webp",
+    "alt": "Azure Snow Pakistani Set",
+    "price": 3490,
+    "old_price": 4500,
+    "description": "White and blue printed Pakistani three piece with elegant dupatta.",
+    "badge": "New Arrival",
+    "sizes": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "slug": "azure-snow-pakistani-set",
+    "sku": "SN-001"
+  },
+  {
+    "name": "Rose Heart Casual Co-Ord",
+    "category": "Daily Wear",
+    "tags": [
+      "daily"
+    ],
+    "image": "assets/img/rose-heart-casual-co-ord.webp",
+    "alt": "Rose Heart Casual Co-Ord",
+    "price": 1990,
+    "old_price": 2650,
+    "description": "Rose pink short kurti and wide palazzo casual co-ord set.",
+    "badge": "Daily Pick",
+    "sizes": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "slug": "rose-heart-casual-co-ord",
+    "sku": "SN-002"
+  },
+  {
+    "name": "Amber Royale Chiffon",
+    "category": "Premium Party Wear",
+    "tags": [
+      "chiffon",
+      "festive",
+      "party"
+    ],
+    "image": "assets/img/amber-royale-chiffon.webp",
+    "alt": "Amber Royale Chiffon",
+    "price": 5990,
+    "old_price": 7500,
+    "description": "Orange chiffon embroidered party outfit with luxury festive look.",
+    "badge": "Premium",
+    "sizes": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "slug": "amber-royale-chiffon",
+    "sku": "SN-003"
+  },
+  {
+    "name": "Emerald Heritage Suit",
+    "category": "Pakistani 3 Piece",
+    "tags": [
+      "pakistani"
+    ],
+    "image": "assets/img/emerald-heritage-suit.webp",
+    "alt": "Emerald Heritage Suit",
+    "price": 3790,
+    "old_price": 4850,
+    "description": "Deep green printed Pakistani suit with detailed border dupatta.",
+    "badge": "Best Seller",
+    "sizes": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "slug": "emerald-heritage-suit",
+    "sku": "SN-004"
+  },
+  {
+    "name": "Burgundy Luxury Frock",
+    "category": "Luxury Party Wear",
+    "tags": [
+      "luxury",
+      "party"
+    ],
+    "image": "assets/img/burgundy-luxury-frock.webp",
+    "alt": "Burgundy Luxury Frock",
+    "price": 6490,
+    "old_price": 8200,
+    "description": "Burgundy embroidered frock style outfit with premium dupatta work.",
+    "badge": "Luxury",
+    "sizes": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "slug": "burgundy-luxury-frock",
+    "sku": "SN-005"
+  },
+  {
+    "name": "Golden Noor Formal Set",
+    "category": "Festive Wear",
+    "tags": [
+      "festive",
+      "luxury"
+    ],
+    "image": "assets/img/golden-noor-formal-set.webp",
+    "alt": "Golden Noor Formal Set",
+    "price": 7490,
+    "old_price": 9300,
+    "description": "Golden formal dress set with rich embroidery and festive finish.",
+    "badge": "Festive",
+    "sizes": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "slug": "golden-noor-formal-set",
+    "sku": "SN-006"
+  },
+  {
+    "name": "Maroon Crystal Chiffon",
+    "category": "Chiffon Collection",
+    "tags": [
+      "chiffon",
+      "party"
+    ],
+    "image": "assets/img/maroon-crystal-chiffon.webp",
+    "alt": "Maroon Crystal Chiffon",
+    "price": 5790,
+    "old_price": 7100,
+    "description": "Maroon chiffon party wear with sequins, tassel and graceful flow.",
+    "badge": "Trending",
+    "sizes": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "slug": "maroon-crystal-chiffon",
+    "sku": "SN-007"
+  },
+  {
+    "name": "Tea Pink Embroidered Suit",
+    "category": "Elegant Party Wear",
+    "tags": [
+      "luxury",
+      "party"
+    ],
+    "image": "assets/img/tea-pink-embroidered-suit.webp",
+    "alt": "Tea Pink Embroidered Suit",
+    "price": 4990,
+    "old_price": 6250,
+    "description": "Tea pink embroidered suit with contrast green dupatta and premium detailing.",
+    "badge": "Elegant",
+    "sizes": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "slug": "tea-pink-embroidered-suit",
+    "sku": "SN-008"
+  },
+  {
+    "name": "Soft Pink Floral Co-Ord",
+    "category": "Daily Wear",
+    "tags": [
+      "daily",
+      "new"
+    ],
+    "image": "assets/img/soft-pink-floral-co-ord.webp",
+    "alt": "Soft Pink Floral Co-Ord",
+    "price": 2490,
+    "old_price": 3250,
+    "description": "Soft pink floral co-ord with embroidered sleeves and relaxed everyday comfort.",
+    "badge": "20% OFF",
+    "sizes": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "slug": "soft-pink-floral-co-ord",
+    "sku": "SN-009"
+  },
+  {
+    "name": "Mocha Luxe Formal",
+    "category": "Luxury Formal",
+    "tags": [
+      "luxury",
+      "party"
+    ],
+    "image": "assets/img/mocha-luxe-formal.webp",
+    "alt": "Mocha Luxe Formal",
+    "price": 5990,
+    "old_price": 7500,
+    "description": "Mocha brown formal set with detailed embroidery and elegant net dupatta.",
+    "badge": "Limited",
+    "sizes": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "slug": "mocha-luxe-formal",
+    "sku": "SN-010"
+  },
+  {
+    "name": "Blush Pearl Embroidery",
+    "category": "Premium Chiffon",
+    "tags": [
+      "chiffon",
+      "party"
+    ],
+    "image": "assets/img/blush-pearl-embroidery.webp",
+    "alt": "Blush Pearl Embroidery",
+    "price": 5490,
+    "old_price": 6950,
+    "description": "Blush pink embroidered chiffon suit with pearl details and graceful finishing.",
+    "badge": "Premium",
+    "sizes": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "slug": "blush-pearl-embroidery",
+    "sku": "SN-011"
+  },
+  {
+    "name": "Rose Crystal Glam",
+    "category": "Party Wear",
+    "tags": [
+      "new",
+      "party"
+    ],
+    "image": "assets/img/rose-crystal-glam.webp",
+    "alt": "Rose Crystal Glam",
+    "price": 4990,
+    "old_price": 6300,
+    "description": "Rose pink crystal work outfit with soft shine and premium party vibe.",
+    "badge": "New Arrival",
+    "sizes": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "slug": "rose-crystal-glam",
+    "sku": "SN-012"
+  },
+  {
+    "name": "Sage Elegance Suit",
+    "category": "Pakistani 3 Piece",
+    "tags": [
+      "festive",
+      "pakistani"
+    ],
+    "image": "assets/img/sage-elegance-suit.webp",
+    "alt": "Sage Elegance Suit",
+    "price": 4290,
+    "old_price": 5500,
+    "description": "Sage green embroidered three piece with soft dupatta and elegant traditional look.",
+    "badge": "Elegant",
+    "sizes": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "slug": "sage-elegance-suit",
+    "sku": "SN-013"
+  },
+  {
+    "name": "Ivory Bloom Gharara",
+    "category": "Festive Wear",
+    "tags": [
+      "festive",
+      "party"
+    ],
+    "image": "assets/img/ivory-bloom-gharara.webp",
+    "alt": "Ivory Bloom Gharara",
+    "price": 5290,
+    "old_price": 6700,
+    "description": "Ivory floral gharara set with pearl borders and festive graceful styling.",
+    "badge": "Festive",
+    "sizes": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "slug": "ivory-bloom-gharara",
+    "sku": "SN-014"
+  },
+  {
+    "name": "Royal Orchid Chiffon",
+    "category": "Premium Chiffon",
+    "tags": [
+      "chiffon",
+      "luxury",
+      "party"
+    ],
+    "image": "assets/img/royal-orchid-chiffon.webp",
+    "alt": "Royal Orchid Chiffon",
+    "price": 6490,
+    "old_price": 8200,
+    "description": "Royal purple chiffon outfit with gold work and luxury party finish.",
+    "badge": "Best Seller",
+    "sizes": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "slug": "royal-orchid-chiffon",
+    "sku": "SN-015"
+  },
+  {
+    "name": "Crimson Heritage Suit",
+    "category": "Pakistani 3 Piece",
+    "tags": [
+      "festive",
+      "pakistani"
+    ],
+    "image": "assets/img/crimson-heritage-suit.webp",
+    "alt": "Crimson Heritage Suit",
+    "price": 4790,
+    "old_price": 6100,
+    "description": "Crimson heritage Pakistani suit with rich print and ethnic detailing.",
+    "badge": "Eid Special",
+    "sizes": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "slug": "crimson-heritage-suit",
+    "sku": "SN-016"
+  },
+  {
+    "name": "Mustard Festive Set",
+    "category": "Daily Wear",
+    "tags": [
+      "daily",
+      "festive"
+    ],
+    "image": "assets/img/mustard-festive-set.webp",
+    "alt": "Mustard Festive Set",
+    "price": 2990,
+    "old_price": 3850,
+    "description": "Mustard festive co-ord with dupatta and soft traditional detailing.",
+    "badge": "Festive",
+    "sizes": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "slug": "mustard-festive-set",
+    "sku": "SN-017"
+  },
+  {
+    "name": "Caramel Grace Gown",
+    "category": "Luxury Formal",
+    "tags": [
+      "luxury",
+      "party"
+    ],
+    "image": "assets/img/caramel-grace-gown.webp",
+    "alt": "Caramel Grace Gown",
+    "price": 5790,
+    "old_price": 7200,
+    "description": "Caramel brown graceful gown with lace details and premium ethnic styling.",
+    "badge": "Luxury",
+    "sizes": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "slug": "caramel-grace-gown",
+    "sku": "SN-018"
+  },
+  {
+    "name": "Lavender Ombre Set",
+    "category": "New Arrival",
+    "tags": [
+      "daily",
+      "new"
+    ],
+    "image": "assets/img/lavender-ombre-set.webp",
+    "alt": "Lavender Ombre Set",
+    "price": 3690,
+    "old_price": 4800,
+    "description": "Cream and lavender ombre set with embroidered details and trendy relaxed fit.",
+    "badge": "New Arrival",
+    "sizes": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "slug": "lavender-ombre-set",
+    "sku": "SN-019"
+  },
+  {
+    "name": "Blush Gold Bridal Lehenga",
+    "category": "Luxury Bridal",
+    "tags": [
+      "bridal",
+      "festive",
+      "luxury"
+    ],
+    "image": "assets/img/blush-gold-bridal-lehenga.webp",
+    "alt": "Blush Gold Bridal Lehenga",
+    "price": 12990,
+    "old_price": 16500,
+    "description": "Blush gold bridal lehenga with heavy embroidery and premium ceremonial finish.",
+    "badge": "Bridal",
+    "sizes": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "slug": "blush-gold-bridal-lehenga",
+    "sku": "SN-020"
+  },
+  {
+    "name": "Burgundy Premium Frock",
+    "category": "Luxury Party Wear",
+    "tags": [
+      "luxury",
+      "party"
+    ],
+    "image": "assets/img/burgundy-premium-frock.webp",
+    "alt": "Burgundy Premium Frock",
+    "price": 6490,
+    "old_price": 8200,
+    "description": "Burgundy embroidered frock style outfit with statement dupatta and premium details.",
+    "badge": "Luxury",
+    "sizes": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "slug": "burgundy-premium-frock",
+    "sku": "SN-021"
+  },
+  {
+    "name": "Denim Bloom Formal",
+    "category": "Premium Chiffon",
+    "tags": [
+      "chiffon",
+      "new",
+      "party"
+    ],
+    "image": "assets/img/denim-bloom-formal.webp",
+    "alt": "Denim Bloom Formal",
+    "price": 5790,
+    "old_price": 7250,
+    "description": "Denim tone formal outfit with floral embroidery, pearl details and modern traditional look.",
+    "badge": "New Arrival",
+    "sizes": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "slug": "denim-bloom-formal",
+    "sku": "SN-022"
+  },
+  {
+    "name": "Deep Purple Ball Gown",
+    "category": "Luxury Formal",
+    "tags": [
+      "bridal",
+      "luxury",
+      "party"
+    ],
+    "image": "assets/img/deep-purple-ball-gown.webp",
+    "alt": "Deep Purple Ball Gown",
+    "price": 8990,
+    "old_price": 11500,
+    "description": "Deep purple ball gown with embroidered bodice and dramatic premium flare.",
+    "badge": "Limited",
+    "sizes": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "slug": "deep-purple-ball-gown",
+    "sku": "SN-023"
+  },
+  {
+    "name": "Mauve Crystal Set",
+    "category": "Premium Chiffon",
+    "tags": [
+      "chiffon",
+      "party"
+    ],
+    "image": "assets/img/mauve-crystal-set.webp",
+    "alt": "Mauve Crystal Set",
+    "price": 5490,
+    "old_price": 6900,
+    "description": "Mauve crystal work chiffon set with elegant dupatta and soft luxury glow.",
+    "badge": "Trending",
+    "sizes": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "slug": "mauve-crystal-set",
+    "sku": "SN-024"
+  },
+  {
+    "name": "Sage Gold Royal Gown",
+    "category": "Luxury Bridal",
+    "tags": [
+      "bridal",
+      "luxury"
+    ],
+    "image": "assets/img/sage-gold-royal-gown.webp",
+    "alt": "Sage Gold Royal Gown",
+    "price": 9990,
+    "old_price": 12900,
+    "description": "Sage green and champagne gold royal gown with heavy embellishment and grand silhouette.",
+    "badge": "Royal",
+    "sizes": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "slug": "sage-gold-royal-gown",
+    "sku": "SN-025"
+  },
+  {
+    "name": "Maroon Gold Flare Dress",
+    "category": "Party Wear",
+    "tags": [
+      "festive",
+      "luxury",
+      "party"
+    ],
+    "image": "assets/img/maroon-gold-flare-dress.webp",
+    "alt": "Maroon Gold Flare Dress",
+    "price": 7490,
+    "old_price": 9300,
+    "description": "Deep maroon and antique gold flared dress with festive premium embroidery.",
+    "badge": "Premium",
+    "sizes": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "slug": "maroon-gold-flare-dress",
+    "sku": "SN-026"
+  },
+  {
+    "name": "Ethereal Bloom Gown",
+    "category": "Luxury Formal",
+    "tags": [
+      "festive",
+      "luxury"
+    ],
+    "image": "assets/img/ethereal-bloom-gown.webp",
+    "alt": "Ethereal Bloom Gown",
+    "price": 8490,
+    "old_price": 10800,
+    "description": "Soft sage designer gown with floral applique details and graceful layered style.",
+    "badge": "Designer",
+    "sizes": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "slug": "ethereal-bloom-gown",
+    "sku": "SN-027"
+  },
+  {
+    "name": "Chocolate Royal Gown",
+    "category": "Luxury Formal",
+    "tags": [
+      "luxury",
+      "party"
+    ],
+    "image": "assets/img/chocolate-royal-gown.webp",
+    "alt": "Chocolate Royal Gown",
+    "price": 8790,
+    "old_price": 11000,
+    "description": "Chocolate brown royal gown with high-neck embroidery and elegant evening look.",
+    "badge": "Luxury",
+    "sizes": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "slug": "chocolate-royal-gown",
+    "sku": "SN-028"
+  },
+  {
+    "name": "Black Royal Print Suit",
+    "category": "Pakistani 3 Piece",
+    "tags": [
+      "pakistani",
+      "party"
+    ],
+    "image": "assets/img/black-royal-print-suit.webp",
+    "alt": "Black Royal Print Suit",
+    "price": 4990,
+    "old_price": 6200,
+    "description": "Black printed Pakistani suit with red detailing and sophisticated traditional vibe.",
+    "badge": "Best Seller",
+    "sizes": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "slug": "black-royal-print-suit",
+    "sku": "SN-029"
+  },
+  {
+    "name": "Teal Royal Lehenga",
+    "category": "Luxury Bridal",
+    "tags": [
+      "bridal",
+      "luxury",
+      "party"
+    ],
+    "image": "assets/img/teal-royal-lehenga.webp",
+    "alt": "Teal Royal Lehenga",
+    "price": 11990,
+    "old_price": 15500,
+    "description": "Teal and ivory royal lehenga with jacket style overlay and heavy embroidery.",
+    "badge": "Bridal",
+    "sizes": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "slug": "teal-royal-lehenga",
+    "sku": "SN-030"
+  },
+  {
+    "name": "Grey Silver Luxe",
+    "category": "Premium Chiffon",
+    "tags": [
+      "chiffon",
+      "luxury",
+      "party"
+    ],
+    "image": "assets/img/grey-silver-luxe.webp",
+    "alt": "Grey Silver Luxe",
+    "price": 6290,
+    "old_price": 7950,
+    "description": "Dark grey premium outfit with heavy silver embroidery and elegant net dupatta.",
+    "badge": "Premium",
+    "sizes": [
+      "M",
+      "L",
+      "XL"
+    ],
+    "slug": "grey-silver-luxe",
+    "sku": "SN-031"
+  }
+]

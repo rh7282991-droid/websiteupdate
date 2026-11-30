@@ -1,0 +1,74 @@
+[
+  {
+    "updatedAt": "2026-06-12T14:57:12.698Z",
+    "active": true,
+    "slug": "pakistani-gown",
+    "createdAt": "2026-06-12T14:57:12.698Z",
+    "name": "Pakistani Gown",
+    "order": 1,
+    "id": "3cWwDsFyiMq7MpuQ1T5b"
+  },
+  {
+    "updatedAt": "2026-06-12T14:57:12.796Z",
+    "active": true,
+    "order": 2,
+    "createdAt": "2026-06-12T14:57:12.796Z",
+    "name": "Indian Gown",
+    "slug": "indian-gown",
+    "id": "FsBqrnvodgyDrOFIUYZv"
+  },
+  {
+    "createdAt": "2026-06-12T14:57:12.891Z",
+    "name": "Three Piece",
+    "slug": "three-piece",
+    "order": 3,
+    "active": true,
+    "updatedAt": "2026-06-12T14:57:12.891Z",
+    "id": "OXfiIb7QwUfGLalfhSRM"
+  },
+  {
+    "order": 5,
+    "name": "Festive Wear",
+    "updatedAt": "2026-06-12T14:57:13.090Z",
+    "slug": "festive-wear",
+    "createdAt": "2026-06-12T14:57:13.090Z",
+    "active": true,
+    "id": "OhnRCvHuZYwEiUlvFWbP"
+  },
+  {
+    "active": true,
+    "createdAt": "2026-06-12T14:57:12.991Z",
+    "updatedAt": "2026-06-12T14:57:12.991Z",
+    "slug": "daily-wear",
+    "name": "Daily Wear",
+    "order": 4,
+    "id": "SE6FtEh9DsrvrPneXFMK"
+  },
+  {
+    "order": 8,
+    "createdAt": "2026-06-12T14:57:13.385Z",
+    "name": "New Arrival",
+    "slug": "new-arrival",
+    "active": true,
+    "updatedAt": "2026-06-12T14:57:13.385Z",
+    "id": "Tm5DFBCCxaAEY8HMZhM6"
+  },
+  {
+    "slug": "luxury-formal",
+    "order": 6,
+    "name": "Luxury Formal",
+    "createdAt": "2026-06-12T14:57:13.183Z",
+    "active": true,
+    "updatedAt": "2026-06-12T14:57:13.183Z",
+    "id": "jHWHCXNX2NbiZihKYi7a"
+  },
+  {
+    "createdAt": "2026-06-12T14:57:13.284Z",
+    "active": true,
+    "order": 7,
+    "slug": "luxury-bridal",
+    "name": "Luxury Bridal",
+    "updatedAt": "2026-06-12T14:57:13.284Z",
+    "id": "wUtVOsEK8YUazdiH2PcL"
+  }
+]
